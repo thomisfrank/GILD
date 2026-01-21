@@ -1,0 +1,91 @@
+[gd_scene load_steps=5 format=3 uid="uid://bxxvefkm710a3"]
+
+[ext_resource type="Texture2D" uid="uid://bbgoemfonljlq" path="res://assets/UI/GoldBag.png" id="1_4p8nw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vn61a"]
+content_margin_left = 38.0
+bg_color = Color(0.25882354, 0.25882354, 0.25882354, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5o74p"]
+content_margin_left = 38.0
+bg_color = Color(0.25882354, 0.25882354, 0.25882354, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mxpbt"]
+content_margin_left = 38.0
+bg_color = Color(0.25882354, 0.25882354, 0.25882354, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[node name="Date&Money" type="Control"]
+layout_mode = 3
+anchor_right = 0.20344289
+anchor_bottom = 0.055555556
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Date" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_top = 7.0
+offset_right = 244.0
+offset_bottom = 82.0
+
+[node name="Day" type="RichTextLabel" parent="Date"]
+texture_filter = 1
+custom_minimum_size = Vector2(110, 75)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 48
+text = "Day"
+
+[node name="Day2" type="RichTextLabel" parent="Date"]
+texture_filter = 1
+custom_minimum_size = Vector2(130, 75)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 48
+text = "01/30"
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 15.0
+offset_right = 272.0
+offset_bottom = 70.0
+
+[node name="Wallet" type="Button" parent="."]
+custom_minimum_size = Vector2(260, 80)
+layout_mode = 0
+offset_left = 301.0
+offset_right = 561.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_vn61a")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5o74p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mxpbt")
+text = "$$$"
+icon = ExtResource("1_4p8nw")

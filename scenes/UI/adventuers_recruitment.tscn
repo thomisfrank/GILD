@@ -1,0 +1,139 @@
+[gd_scene load_steps=6 format=3 uid="uid://d3yk3uqq626q1"]
+
+[ext_resource type="PackedScene" uid="uid://c8ccdm73yexjn" path="res://scenes/UI/adevturer_filter_menu.tscn" id="1_t87ic"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dvo6"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_padjd"]
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gjyxd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_llvss"]
+bg_color = Color(0.15686275, 0.15686275, 0.15686275, 0.47843137)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[node name="AdventurersRecruitment" type="Panel"]
+custom_minimum_size = Vector2(2050, 1350)
+anchors_preset = -1
+anchor_right = 0.80203444
+anchor_bottom = 0.9375
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7dvo6")
+metadata/_edit_use_anchors_ = true
+metadata/_edit_vertical_guides_ = [100.0]
+
+[node name="AdevturerFilterMenu" parent="." instance=ExtResource("1_t87ic")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.048780486
+anchor_top = 0.115555555
+anchor_right = 0.31731707
+anchor_bottom = 0.88185185
+offset_right = 0.0
+offset_bottom = 0.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Nav" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(355, 45)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -178.0
+offset_top = 50.0
+offset_right = 178.0
+offset_bottom = 95.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+
+[node name="NavOption_Recruitment" type="Button" parent="Nav"]
+custom_minimum_size = Vector2(170, 42)
+layout_mode = 2
+flat = true
+
+[node name="Recruitment" type="RichTextLabel" parent="Nav/NavOption_Recruitment"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 42)
+layout_mode = 0
+offset_right = 169.0
+offset_bottom = 42.0
+theme_override_font_sizes/normal_font_size = 28
+text = "Recruitment"
+
+[node name="Indicator" type="ColorRect" parent="Nav/NavOption_Recruitment/Recruitment"]
+layout_mode = 0
+offset_top = 34.0
+offset_right = 169.0
+offset_bottom = 41.0
+
+[node name="notif" type="Panel" parent="Nav/NavOption_Recruitment"]
+visible = false
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 0
+offset_left = 167.0
+offset_top = 2.0
+offset_right = 182.0
+offset_bottom = 17.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_padjd")
+
+[node name="HSeparator" type="HSeparator" parent="Nav"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_gjyxd")
+
+[node name="NavOption_Roster" type="Button" parent="Nav"]
+custom_minimum_size = Vector2(170, 42)
+layout_mode = 2
+flat = true
+
+[node name="Roster" type="RichTextLabel" parent="Nav/NavOption_Roster"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 42)
+layout_mode = 0
+offset_right = 169.0
+offset_bottom = 42.0
+theme_override_font_sizes/normal_font_size = 28
+text = "   Roster"
+
+[node name="Indicator" type="ColorRect" parent="Nav/NavOption_Roster/Roster"]
+visible = false
+layout_mode = 0
+offset_top = 34.0
+offset_right = 169.0
+offset_bottom = 41.0
+
+[node name="Counter" type="Panel" parent="Nav/NavOption_Roster/Roster"]
+layout_mode = 0
+offset_left = 122.0
+offset_right = 156.0
+offset_bottom = 34.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_llvss")
+
+[node name="Count" type="RichTextLabel" parent="Nav/NavOption_Roster/Roster/Counter"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 34.0
+offset_bottom = 34.0
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="notif" type="Panel" parent="Nav/NavOption_Roster"]
+visible = false
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 0
+offset_left = 167.0
+offset_top = 2.0
+offset_right = 182.0
+offset_bottom = 17.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_padjd")
