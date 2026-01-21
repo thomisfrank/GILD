@@ -219,10 +219,9 @@ anchors_preset = -1
 anchor_left = 0.048780486
 anchor_top = 0.115555555
 anchor_right = 0.31731707
-anchor_bottom = 0.88185185
+anchor_bottom = 0.97333336
 offset_right = 0.0
 offset_bottom = 0.0
-metadata/_edit_vertical_guides_ = [550.0, 50.0]
 metadata/_edit_horizontal_guides_ = [50.0]
 metadata/_edit_use_anchors_ = true
 
@@ -368,24 +367,24 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_nu7wx")
 icon = ExtResource("11_ajnb3")
 icon_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="Content" type="VBoxContainer" parent="."]
 layout_mode = 0
 offset_left = 726.0
 offset_top = 154.0
 offset_right = 1965.0
 offset_bottom = 1314.0
 
-[node name="ViewFilter" type="HBoxContainer" parent="VBoxContainer"]
+[node name="ViewFilter" type="HBoxContainer" parent="Content"]
 custom_minimum_size = Vector2(1205, 50)
 layout_mode = 2
 alignment = 1
 
-[node name="NumberofApplicants" type="Panel" parent="VBoxContainer/ViewFilter"]
+[node name="NumberofApplicants" type="Panel" parent="Content/ViewFilter"]
 custom_minimum_size = Vector2(955, 50)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_23qjf")
 
-[node name="ApplicantsLabel" type="RichTextLabel" parent="VBoxContainer/ViewFilter/NumberofApplicants"]
+[node name="ApplicantsLabel" type="RichTextLabel" parent="Content/ViewFilter/NumberofApplicants"]
 texture_filter = 1
 custom_minimum_size = Vector2(955, 50)
 layout_mode = 0
@@ -396,17 +395,17 @@ text = "10 Applicants"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ViewFilter"]
+[node name="HSeparator" type="HSeparator" parent="Content/ViewFilter"]
 custom_minimum_size = Vector2(20, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_05dfx")
 
-[node name="List" type="Panel" parent="VBoxContainer/ViewFilter"]
+[node name="List" type="Panel" parent="Content/ViewFilter"]
 custom_minimum_size = Vector2(60, 48)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_23qjf")
 
-[node name="ListIcon" type="Panel" parent="VBoxContainer/ViewFilter/List"]
+[node name="ListIcon" type="Panel" parent="Content/ViewFilter/List"]
 texture_filter = 1
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 1
@@ -423,23 +422,23 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_4gmad")
 
-[node name="HSeparator2" type="HSeparator" parent="VBoxContainer/ViewFilter"]
+[node name="HSeparator2" type="HSeparator" parent="Content/ViewFilter"]
 custom_minimum_size = Vector2(20, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_05dfx")
 
-[node name="Cards" type="Panel" parent="VBoxContainer/ViewFilter"]
+[node name="Cards" type="Panel" parent="Content/ViewFilter"]
 custom_minimum_size = Vector2(150, 48)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gttox")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/ViewFilter/Cards"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/ViewFilter/Cards"]
 custom_minimum_size = Vector2(145, 35)
 layout_mode = 0
 offset_right = 145.0
 offset_bottom = 50.0
 
-[node name="ListIcon" type="Panel" parent="VBoxContainer/ViewFilter/Cards/HBoxContainer"]
+[node name="ListIcon" type="Panel" parent="Content/ViewFilter/Cards/HBoxContainer"]
 texture_filter = 1
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
@@ -447,7 +446,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxTexture_2fxuc")
 
-[node name="ApplicantsLabel" type="RichTextLabel" parent="VBoxContainer/ViewFilter/Cards/HBoxContainer"]
+[node name="ApplicantsLabel" type="RichTextLabel" parent="Content/ViewFilter/Cards/HBoxContainer"]
 texture_filter = 1
 custom_minimum_size = Vector2(105, 50)
 layout_mode = 2
@@ -456,20 +455,20 @@ text = "Cards"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VSeparator" type="VSeparator" parent="VBoxContainer"]
+[node name="VSeparator" type="VSeparator" parent="Content"]
 custom_minimum_size = Vector2(4, 21)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_702i6")
 
-[node name="AdventurerList" type="VBoxContainer" parent="VBoxContainer"]
+[node name="AdventurerList" type="VBoxContainer" parent="Content"]
 custom_minimum_size = Vector2(1230, 1000)
 layout_mode = 2
 
-[node name="ApplicantCard" type="Control" parent="VBoxContainer/AdventurerList"]
+[node name="ApplicantCard" type="Control" parent="Content/AdventurerList"]
 custom_minimum_size = Vector2(1230, 335)
 layout_mode = 2
 
-[node name="EconmicCard" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard"]
+[node name="EconmicCard" type="Panel" parent="Content/AdventurerList/ApplicantCard"]
 custom_minimum_size = Vector2(133, 145)
 layout_mode = 0
 offset_top = 181.0
@@ -477,7 +476,7 @@ offset_right = 1230.0
 offset_bottom = 326.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_hd5pm")
 
-[node name="AdvntuererCosts" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard/EconmicCard"]
+[node name="AdvntuererCosts" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard/EconmicCard"]
 custom_minimum_size = Vector2(1200, 85)
 layout_mode = 1
 anchors_preset = 8
@@ -492,12 +491,12 @@ offset_bottom = 48.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="RetainerFee" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard/EconmicCard/AdvntuererCosts"]
+[node name="RetainerFee" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard/EconmicCard/AdvntuererCosts"]
 custom_minimum_size = Vector2(230, 40)
 layout_mode = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="RetainerFee" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard/EconmicCard/AdvntuererCosts/RetainerFee"]
+[node name="RetainerFee" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard/EconmicCard/AdvntuererCosts/RetainerFee"]
 custom_minimum_size = Vector2(175, 40)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -506,12 +505,12 @@ text = "Retainer Fee"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard/EconmicCard/AdvntuererCosts/RetainerFee"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard/EconmicCard/AdvntuererCosts/RetainerFee"]
 custom_minimum_size = Vector2(24, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_1l25k")
 
-[node name="RetainerValue" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard/EconmicCard/AdvntuererCosts/RetainerFee"]
+[node name="RetainerValue" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard/EconmicCard/AdvntuererCosts/RetainerFee"]
 custom_minimum_size = Vector2(60, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 28
@@ -519,35 +518,35 @@ text = "000"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BagIcon" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard/EconmicCard/AdvntuererCosts/RetainerFee"]
+[node name="BagIcon" type="Panel" parent="Content/AdventurerList/ApplicantCard/EconmicCard/AdvntuererCosts/RetainerFee"]
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxTexture_uwflb")
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard/EconmicCard/AdvntuererCosts"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard/EconmicCard/AdvntuererCosts"]
 custom_minimum_size = Vector2(477, 43)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_c83gq")
 
-[node name="Buttons" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard/EconmicCard/AdvntuererCosts"]
+[node name="Buttons" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard/EconmicCard/AdvntuererCosts"]
 custom_minimum_size = Vector2(405, 85)
 layout_mode = 2
 
-[node name="RejectButton" type="Button" parent="VBoxContainer/AdventurerList/ApplicantCard/EconmicCard/AdvntuererCosts/Buttons"]
+[node name="RejectButton" type="Button" parent="Content/AdventurerList/ApplicantCard/EconmicCard/AdvntuererCosts/Buttons"]
 custom_minimum_size = Vector2(180, 80)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("StyleBoxFlat_8ea3a")
 text = "Reject"
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard/EconmicCard/AdvntuererCosts/Buttons"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard/EconmicCard/AdvntuererCosts/Buttons"]
 custom_minimum_size = Vector2(48, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_ltwqb")
 
-[node name="HireButton" type="Button" parent="VBoxContainer/AdventurerList/ApplicantCard/EconmicCard/AdvntuererCosts/Buttons"]
+[node name="HireButton" type="Button" parent="Content/AdventurerList/ApplicantCard/EconmicCard/AdvntuererCosts/Buttons"]
 custom_minimum_size = Vector2(180, 80)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
@@ -556,7 +555,7 @@ text = "Hire
 000"
 icon = ExtResource("4_gttox")
 
-[node name="AdventurerInfoCard" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard"]
+[node name="AdventurerInfoCard" type="Panel" parent="Content/AdventurerList/ApplicantCard"]
 custom_minimum_size = Vector2(1133, 150)
 layout_mode = 0
 offset_top = 1.0
@@ -564,7 +563,7 @@ offset_right = 1230.0
 offset_bottom = 204.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_5hvkl")
 
-[node name="AdventurerImage" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard"]
+[node name="AdventurerImage" type="Panel" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard"]
 custom_minimum_size = Vector2(112, 100)
 layout_mode = 1
 anchors_preset = 8
@@ -580,7 +579,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_0oufa")
 
-[node name="NameSlots" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard"]
+[node name="NameSlots" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard"]
 custom_minimum_size = Vector2(423, 40)
 layout_mode = 0
 offset_left = 217.0
@@ -588,25 +587,25 @@ offset_top = 26.0
 offset_right = 640.0
 offset_bottom = 66.0
 
-[node name="AdventurerName" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/NameSlots"]
+[node name="AdventurerName" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/NameSlots"]
 custom_minimum_size = Vector2(125, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 text = "Name"
 
-[node name="AdventurerSurname" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/NameSlots"]
+[node name="AdventurerSurname" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/NameSlots"]
 custom_minimum_size = Vector2(125, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 text = "Surname"
 
-[node name="AdventurerTitle" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/NameSlots"]
+[node name="AdventurerTitle" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/NameSlots"]
 custom_minimum_size = Vector2(165, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 text = "Title"
 
-[node name="ClassSlot" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard"]
+[node name="ClassSlot" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard"]
 custom_minimum_size = Vector2(125, 30)
 layout_mode = 0
 offset_left = 218.0
@@ -614,25 +613,25 @@ offset_top = 67.0
 offset_right = 345.0
 offset_bottom = 107.0
 
-[node name="ClassIcon" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/ClassSlot"]
+[node name="ClassIcon" type="Panel" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/ClassSlot"]
 texture_filter = 1
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_jmrx8")
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/ClassSlot"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/ClassSlot"]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_sshva")
 
-[node name="ClassLabel" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/ClassSlot"]
+[node name="ClassLabel" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/ClassSlot"]
 texture_filter = 1
 custom_minimum_size = Vector2(88, 30)
 layout_mode = 2
 text = "Class"
 vertical_alignment = 1
 
-[node name="Skill_Item_Slots" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard"]
+[node name="Skill_Item_Slots" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard"]
 custom_minimum_size = Vector2(320, 50)
 layout_mode = 0
 offset_left = 216.0
@@ -640,12 +639,12 @@ offset_top = 123.0
 offset_right = 536.0
 offset_bottom = 173.0
 
-[node name="Skill_Item_Slot" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/Skill_Item_Slots"]
+[node name="Skill_Item_Slot" type="Panel" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/Skill_Item_Slots"]
 custom_minimum_size = Vector2(145, 50)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_1r62s")
 
-[node name="Skill_Item_Label" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/Skill_Item_Slots/Skill_Item_Slot"]
+[node name="Skill_Item_Label" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/Skill_Item_Slots/Skill_Item_Slot"]
 custom_minimum_size = Vector2(145, 50)
 layout_mode = 0
 offset_right = 144.0
@@ -654,17 +653,17 @@ text = "Skill | Item"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/Skill_Item_Slots"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/Skill_Item_Slots"]
 custom_minimum_size = Vector2(20, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_hvpo4")
 
-[node name="Skill_Item_Slot2" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/Skill_Item_Slots"]
+[node name="Skill_Item_Slot2" type="Panel" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/Skill_Item_Slots"]
 custom_minimum_size = Vector2(145, 50)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_1r62s")
 
-[node name="Skill_Item_Label" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/Skill_Item_Slots/Skill_Item_Slot2"]
+[node name="Skill_Item_Label" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/Skill_Item_Slots/Skill_Item_Slot2"]
 custom_minimum_size = Vector2(145, 50)
 layout_mode = 0
 offset_right = 144.0
@@ -673,28 +672,28 @@ text = "Skill | Item"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SynergySlots" type="VBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard"]
+[node name="SynergySlots" type="VBoxContainer" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard"]
 layout_mode = 0
 offset_left = 616.0
 offset_top = 28.0
 offset_right = 811.0
 offset_bottom = 174.0
 
-[node name="PersonalitySlot" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots"]
+[node name="PersonalitySlot" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots"]
 custom_minimum_size = Vector2(195, 40)
 layout_mode = 2
 
-[node name="PersonalityIcon" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots/PersonalitySlot"]
+[node name="PersonalityIcon" type="Panel" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots/PersonalitySlot"]
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_xukhw")
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots/PersonalitySlot"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots/PersonalitySlot"]
 custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_16lps")
 
-[node name="PersonalityLabel" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots/PersonalitySlot"]
+[node name="PersonalityLabel" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots/PersonalitySlot"]
 custom_minimum_size = Vector2(135, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
@@ -702,59 +701,59 @@ text = "Personality"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VSeparator" type="VSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots"]
+[node name="VSeparator" type="VSeparator" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots"]
 custom_minimum_size = Vector2(0, 5)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_ro6nr")
 
-[node name="StyleSlot" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots"]
+[node name="StyleSlot" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots"]
 custom_minimum_size = Vector2(195, 40)
 layout_mode = 2
 
-[node name="StyleIcon" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots/StyleSlot"]
+[node name="StyleIcon" type="Panel" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots/StyleSlot"]
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_wi06c")
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots/StyleSlot"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots/StyleSlot"]
 custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_16lps")
 
-[node name="StyleLabel" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots/StyleSlot"]
+[node name="StyleLabel" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots/StyleSlot"]
 custom_minimum_size = Vector2(135, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 text = "Style"
 vertical_alignment = 1
 
-[node name="VSeparator2" type="VSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots"]
+[node name="VSeparator2" type="VSeparator" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots"]
 custom_minimum_size = Vector2(0, 5)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_ro6nr")
 
-[node name="MotivationSlot" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots"]
+[node name="MotivationSlot" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots"]
 custom_minimum_size = Vector2(195, 40)
 layout_mode = 2
 
-[node name="MotivationIcon" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots/MotivationSlot"]
+[node name="MotivationIcon" type="Panel" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots/MotivationSlot"]
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_ngo0k")
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots/MotivationSlot"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots/MotivationSlot"]
 custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_16lps")
 
-[node name="MotivationLabel" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots/MotivationSlot"]
+[node name="MotivationLabel" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/SynergySlots/MotivationSlot"]
 custom_minimum_size = Vector2(135, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 text = "Motivation"
 vertical_alignment = 1
 
-[node name="PowerSlots" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard"]
+[node name="PowerSlots" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard"]
 custom_minimum_size = Vector2(340, 145)
 layout_mode = 0
 offset_left = 879.0
@@ -762,12 +761,12 @@ offset_top = 26.0
 offset_right = 1216.0
 offset_bottom = 170.0
 
-[node name="AdventurerRank" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/PowerSlots"]
+[node name="AdventurerRank" type="Panel" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/PowerSlots"]
 custom_minimum_size = Vector2(160, 145)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ae2yr")
 
-[node name="RankLabel" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/PowerSlots/AdventurerRank"]
+[node name="RankLabel" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/PowerSlots/AdventurerRank"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -786,17 +785,17 @@ horizontal_alignment = 1
 vertical_alignment = 1
 justification_flags = 162
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/PowerSlots"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/PowerSlots"]
 custom_minimum_size = Vector2(9, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_7gfpe")
 
-[node name="AdventurerLevel" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/PowerSlots"]
+[node name="AdventurerLevel" type="Panel" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/PowerSlots"]
 custom_minimum_size = Vector2(160, 145)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_uaosu")
 
-[node name="LevelLabel" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard/AdventurerInfoCard/PowerSlots/AdventurerLevel"]
+[node name="LevelLabel" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard/AdventurerInfoCard/PowerSlots/AdventurerLevel"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -815,11 +814,11 @@ horizontal_alignment = 1
 vertical_alignment = 1
 justification_flags = 162
 
-[node name="ApplicantCard2" type="Control" parent="VBoxContainer/AdventurerList"]
+[node name="ApplicantCard2" type="Control" parent="Content/AdventurerList"]
 custom_minimum_size = Vector2(1230, 335)
 layout_mode = 2
 
-[node name="EconmicCard" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard2"]
+[node name="EconmicCard" type="Panel" parent="Content/AdventurerList/ApplicantCard2"]
 custom_minimum_size = Vector2(133, 145)
 layout_mode = 0
 offset_top = 181.0
@@ -827,7 +826,7 @@ offset_right = 1230.0
 offset_bottom = 326.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_hd5pm")
 
-[node name="AdvntuererCosts" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard2/EconmicCard"]
+[node name="AdvntuererCosts" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard2/EconmicCard"]
 custom_minimum_size = Vector2(1200, 85)
 layout_mode = 1
 anchors_preset = 8
@@ -842,12 +841,12 @@ offset_bottom = 48.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="RetainerFee" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard2/EconmicCard/AdvntuererCosts"]
+[node name="RetainerFee" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard2/EconmicCard/AdvntuererCosts"]
 custom_minimum_size = Vector2(230, 40)
 layout_mode = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="RetainerFee" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard2/EconmicCard/AdvntuererCosts/RetainerFee"]
+[node name="RetainerFee" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard2/EconmicCard/AdvntuererCosts/RetainerFee"]
 custom_minimum_size = Vector2(175, 40)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -856,12 +855,12 @@ text = "Retainer Fee"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard2/EconmicCard/AdvntuererCosts/RetainerFee"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard2/EconmicCard/AdvntuererCosts/RetainerFee"]
 custom_minimum_size = Vector2(24, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_1l25k")
 
-[node name="RetainerValue" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard2/EconmicCard/AdvntuererCosts/RetainerFee"]
+[node name="RetainerValue" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard2/EconmicCard/AdvntuererCosts/RetainerFee"]
 custom_minimum_size = Vector2(60, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 28
@@ -869,35 +868,35 @@ text = "000"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BagIcon" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard2/EconmicCard/AdvntuererCosts/RetainerFee"]
+[node name="BagIcon" type="Panel" parent="Content/AdventurerList/ApplicantCard2/EconmicCard/AdvntuererCosts/RetainerFee"]
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxTexture_uwflb")
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard2/EconmicCard/AdvntuererCosts"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard2/EconmicCard/AdvntuererCosts"]
 custom_minimum_size = Vector2(477, 43)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_c83gq")
 
-[node name="Buttons" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard2/EconmicCard/AdvntuererCosts"]
+[node name="Buttons" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard2/EconmicCard/AdvntuererCosts"]
 custom_minimum_size = Vector2(405, 85)
 layout_mode = 2
 
-[node name="RejectButton" type="Button" parent="VBoxContainer/AdventurerList/ApplicantCard2/EconmicCard/AdvntuererCosts/Buttons"]
+[node name="RejectButton" type="Button" parent="Content/AdventurerList/ApplicantCard2/EconmicCard/AdvntuererCosts/Buttons"]
 custom_minimum_size = Vector2(180, 80)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("StyleBoxFlat_8ea3a")
 text = "Reject"
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard2/EconmicCard/AdvntuererCosts/Buttons"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard2/EconmicCard/AdvntuererCosts/Buttons"]
 custom_minimum_size = Vector2(48, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_ltwqb")
 
-[node name="HireButton" type="Button" parent="VBoxContainer/AdventurerList/ApplicantCard2/EconmicCard/AdvntuererCosts/Buttons"]
+[node name="HireButton" type="Button" parent="Content/AdventurerList/ApplicantCard2/EconmicCard/AdvntuererCosts/Buttons"]
 custom_minimum_size = Vector2(180, 80)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
@@ -906,7 +905,7 @@ text = "Hire
 000"
 icon = ExtResource("4_gttox")
 
-[node name="AdventurerInfoCard" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard2"]
+[node name="AdventurerInfoCard" type="Panel" parent="Content/AdventurerList/ApplicantCard2"]
 custom_minimum_size = Vector2(1133, 150)
 layout_mode = 0
 offset_top = 1.0
@@ -914,7 +913,7 @@ offset_right = 1230.0
 offset_bottom = 204.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_5hvkl")
 
-[node name="AdventurerImage" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard"]
+[node name="AdventurerImage" type="Panel" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard"]
 custom_minimum_size = Vector2(112, 100)
 layout_mode = 1
 anchors_preset = 8
@@ -930,7 +929,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_0oufa")
 
-[node name="NameSlots" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard"]
+[node name="NameSlots" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard"]
 custom_minimum_size = Vector2(423, 40)
 layout_mode = 0
 offset_left = 217.0
@@ -938,25 +937,25 @@ offset_top = 26.0
 offset_right = 640.0
 offset_bottom = 66.0
 
-[node name="AdventurerName" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/NameSlots"]
+[node name="AdventurerName" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/NameSlots"]
 custom_minimum_size = Vector2(125, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 text = "Name"
 
-[node name="AdventurerSurname" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/NameSlots"]
+[node name="AdventurerSurname" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/NameSlots"]
 custom_minimum_size = Vector2(125, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 text = "Surname"
 
-[node name="AdventurerTitle" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/NameSlots"]
+[node name="AdventurerTitle" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/NameSlots"]
 custom_minimum_size = Vector2(165, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 text = "Title"
 
-[node name="ClassSlot" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard"]
+[node name="ClassSlot" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard"]
 custom_minimum_size = Vector2(125, 30)
 layout_mode = 0
 offset_left = 218.0
@@ -964,25 +963,25 @@ offset_top = 67.0
 offset_right = 345.0
 offset_bottom = 107.0
 
-[node name="ClassIcon" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/ClassSlot"]
+[node name="ClassIcon" type="Panel" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/ClassSlot"]
 texture_filter = 1
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_jmrx8")
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/ClassSlot"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/ClassSlot"]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_sshva")
 
-[node name="ClassLabel" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/ClassSlot"]
+[node name="ClassLabel" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/ClassSlot"]
 texture_filter = 1
 custom_minimum_size = Vector2(88, 30)
 layout_mode = 2
 text = "Class"
 vertical_alignment = 1
 
-[node name="Skill_Item_Slots" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard"]
+[node name="Skill_Item_Slots" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard"]
 custom_minimum_size = Vector2(320, 50)
 layout_mode = 0
 offset_left = 216.0
@@ -990,12 +989,12 @@ offset_top = 123.0
 offset_right = 536.0
 offset_bottom = 173.0
 
-[node name="Skill_Item_Slot" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/Skill_Item_Slots"]
+[node name="Skill_Item_Slot" type="Panel" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/Skill_Item_Slots"]
 custom_minimum_size = Vector2(145, 50)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_1r62s")
 
-[node name="Skill_Item_Label" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/Skill_Item_Slots/Skill_Item_Slot"]
+[node name="Skill_Item_Label" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/Skill_Item_Slots/Skill_Item_Slot"]
 custom_minimum_size = Vector2(145, 50)
 layout_mode = 0
 offset_right = 144.0
@@ -1004,17 +1003,17 @@ text = "Skill | Item"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/Skill_Item_Slots"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/Skill_Item_Slots"]
 custom_minimum_size = Vector2(20, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_hvpo4")
 
-[node name="Skill_Item_Slot2" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/Skill_Item_Slots"]
+[node name="Skill_Item_Slot2" type="Panel" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/Skill_Item_Slots"]
 custom_minimum_size = Vector2(145, 50)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_1r62s")
 
-[node name="Skill_Item_Label" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/Skill_Item_Slots/Skill_Item_Slot2"]
+[node name="Skill_Item_Label" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/Skill_Item_Slots/Skill_Item_Slot2"]
 custom_minimum_size = Vector2(145, 50)
 layout_mode = 0
 offset_right = 144.0
@@ -1023,28 +1022,28 @@ text = "Skill | Item"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SynergySlots" type="VBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard"]
+[node name="SynergySlots" type="VBoxContainer" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard"]
 layout_mode = 0
 offset_left = 616.0
 offset_top = 28.0
 offset_right = 811.0
 offset_bottom = 174.0
 
-[node name="PersonalitySlot" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots"]
+[node name="PersonalitySlot" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots"]
 custom_minimum_size = Vector2(195, 40)
 layout_mode = 2
 
-[node name="PersonalityIcon" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots/PersonalitySlot"]
+[node name="PersonalityIcon" type="Panel" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots/PersonalitySlot"]
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_xukhw")
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots/PersonalitySlot"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots/PersonalitySlot"]
 custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_16lps")
 
-[node name="PersonalityLabel" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots/PersonalitySlot"]
+[node name="PersonalityLabel" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots/PersonalitySlot"]
 custom_minimum_size = Vector2(135, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
@@ -1052,59 +1051,59 @@ text = "Personality"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VSeparator" type="VSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots"]
+[node name="VSeparator" type="VSeparator" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots"]
 custom_minimum_size = Vector2(0, 5)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_ro6nr")
 
-[node name="StyleSlot" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots"]
+[node name="StyleSlot" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots"]
 custom_minimum_size = Vector2(195, 40)
 layout_mode = 2
 
-[node name="StyleIcon" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots/StyleSlot"]
+[node name="StyleIcon" type="Panel" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots/StyleSlot"]
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_wi06c")
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots/StyleSlot"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots/StyleSlot"]
 custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_16lps")
 
-[node name="StyleLabel" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots/StyleSlot"]
+[node name="StyleLabel" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots/StyleSlot"]
 custom_minimum_size = Vector2(135, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 text = "Style"
 vertical_alignment = 1
 
-[node name="VSeparator2" type="VSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots"]
+[node name="VSeparator2" type="VSeparator" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots"]
 custom_minimum_size = Vector2(0, 5)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_ro6nr")
 
-[node name="MotivationSlot" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots"]
+[node name="MotivationSlot" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots"]
 custom_minimum_size = Vector2(195, 40)
 layout_mode = 2
 
-[node name="MotivationIcon" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots/MotivationSlot"]
+[node name="MotivationIcon" type="Panel" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots/MotivationSlot"]
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_ngo0k")
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots/MotivationSlot"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots/MotivationSlot"]
 custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_16lps")
 
-[node name="MotivationLabel" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots/MotivationSlot"]
+[node name="MotivationLabel" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/SynergySlots/MotivationSlot"]
 custom_minimum_size = Vector2(135, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 text = "Motivation"
 vertical_alignment = 1
 
-[node name="PowerSlots" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard"]
+[node name="PowerSlots" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard"]
 custom_minimum_size = Vector2(340, 145)
 layout_mode = 0
 offset_left = 879.0
@@ -1112,12 +1111,12 @@ offset_top = 26.0
 offset_right = 1216.0
 offset_bottom = 170.0
 
-[node name="AdventurerRank" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/PowerSlots"]
+[node name="AdventurerRank" type="Panel" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/PowerSlots"]
 custom_minimum_size = Vector2(160, 145)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ae2yr")
 
-[node name="RankLabel" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/PowerSlots/AdventurerRank"]
+[node name="RankLabel" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/PowerSlots/AdventurerRank"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1136,17 +1135,17 @@ horizontal_alignment = 1
 vertical_alignment = 1
 justification_flags = 162
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/PowerSlots"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/PowerSlots"]
 custom_minimum_size = Vector2(9, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_7gfpe")
 
-[node name="AdventurerLevel" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/PowerSlots"]
+[node name="AdventurerLevel" type="Panel" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/PowerSlots"]
 custom_minimum_size = Vector2(160, 145)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_uaosu")
 
-[node name="LevelLabel" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard2/AdventurerInfoCard/PowerSlots/AdventurerLevel"]
+[node name="LevelLabel" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard2/AdventurerInfoCard/PowerSlots/AdventurerLevel"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1165,11 +1164,11 @@ horizontal_alignment = 1
 vertical_alignment = 1
 justification_flags = 162
 
-[node name="ApplicantCard3" type="Control" parent="VBoxContainer/AdventurerList"]
+[node name="ApplicantCard3" type="Control" parent="Content/AdventurerList"]
 custom_minimum_size = Vector2(1230, 335)
 layout_mode = 2
 
-[node name="EconmicCard" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard3"]
+[node name="EconmicCard" type="Panel" parent="Content/AdventurerList/ApplicantCard3"]
 custom_minimum_size = Vector2(133, 145)
 layout_mode = 0
 offset_top = 181.0
@@ -1177,7 +1176,7 @@ offset_right = 1230.0
 offset_bottom = 326.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_hd5pm")
 
-[node name="AdvntuererCosts" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard3/EconmicCard"]
+[node name="AdvntuererCosts" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard3/EconmicCard"]
 custom_minimum_size = Vector2(1200, 85)
 layout_mode = 1
 anchors_preset = 8
@@ -1192,12 +1191,12 @@ offset_bottom = 48.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="RetainerFee" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard3/EconmicCard/AdvntuererCosts"]
+[node name="RetainerFee" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard3/EconmicCard/AdvntuererCosts"]
 custom_minimum_size = Vector2(230, 40)
 layout_mode = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="RetainerFee" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard3/EconmicCard/AdvntuererCosts/RetainerFee"]
+[node name="RetainerFee" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard3/EconmicCard/AdvntuererCosts/RetainerFee"]
 custom_minimum_size = Vector2(175, 40)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -1206,12 +1205,12 @@ text = "Retainer Fee"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard3/EconmicCard/AdvntuererCosts/RetainerFee"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard3/EconmicCard/AdvntuererCosts/RetainerFee"]
 custom_minimum_size = Vector2(24, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_1l25k")
 
-[node name="RetainerValue" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard3/EconmicCard/AdvntuererCosts/RetainerFee"]
+[node name="RetainerValue" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard3/EconmicCard/AdvntuererCosts/RetainerFee"]
 custom_minimum_size = Vector2(60, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 28
@@ -1219,35 +1218,35 @@ text = "000"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BagIcon" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard3/EconmicCard/AdvntuererCosts/RetainerFee"]
+[node name="BagIcon" type="Panel" parent="Content/AdventurerList/ApplicantCard3/EconmicCard/AdvntuererCosts/RetainerFee"]
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxTexture_uwflb")
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard3/EconmicCard/AdvntuererCosts"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard3/EconmicCard/AdvntuererCosts"]
 custom_minimum_size = Vector2(477, 43)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_c83gq")
 
-[node name="Buttons" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard3/EconmicCard/AdvntuererCosts"]
+[node name="Buttons" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard3/EconmicCard/AdvntuererCosts"]
 custom_minimum_size = Vector2(405, 85)
 layout_mode = 2
 
-[node name="RejectButton" type="Button" parent="VBoxContainer/AdventurerList/ApplicantCard3/EconmicCard/AdvntuererCosts/Buttons"]
+[node name="RejectButton" type="Button" parent="Content/AdventurerList/ApplicantCard3/EconmicCard/AdvntuererCosts/Buttons"]
 custom_minimum_size = Vector2(180, 80)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("StyleBoxFlat_8ea3a")
 text = "Reject"
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard3/EconmicCard/AdvntuererCosts/Buttons"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard3/EconmicCard/AdvntuererCosts/Buttons"]
 custom_minimum_size = Vector2(48, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_ltwqb")
 
-[node name="HireButton" type="Button" parent="VBoxContainer/AdventurerList/ApplicantCard3/EconmicCard/AdvntuererCosts/Buttons"]
+[node name="HireButton" type="Button" parent="Content/AdventurerList/ApplicantCard3/EconmicCard/AdvntuererCosts/Buttons"]
 custom_minimum_size = Vector2(180, 80)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
@@ -1256,7 +1255,7 @@ text = "Hire
 000"
 icon = ExtResource("4_gttox")
 
-[node name="AdventurerInfoCard" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard3"]
+[node name="AdventurerInfoCard" type="Panel" parent="Content/AdventurerList/ApplicantCard3"]
 custom_minimum_size = Vector2(1133, 150)
 layout_mode = 0
 offset_top = 1.0
@@ -1264,7 +1263,7 @@ offset_right = 1230.0
 offset_bottom = 204.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_5hvkl")
 
-[node name="AdventurerImage" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard"]
+[node name="AdventurerImage" type="Panel" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard"]
 custom_minimum_size = Vector2(112, 100)
 layout_mode = 1
 anchors_preset = 8
@@ -1280,7 +1279,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_0oufa")
 
-[node name="NameSlots" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard"]
+[node name="NameSlots" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard"]
 custom_minimum_size = Vector2(423, 40)
 layout_mode = 0
 offset_left = 217.0
@@ -1288,25 +1287,25 @@ offset_top = 26.0
 offset_right = 640.0
 offset_bottom = 66.0
 
-[node name="AdventurerName" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/NameSlots"]
+[node name="AdventurerName" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/NameSlots"]
 custom_minimum_size = Vector2(125, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 text = "Name"
 
-[node name="AdventurerSurname" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/NameSlots"]
+[node name="AdventurerSurname" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/NameSlots"]
 custom_minimum_size = Vector2(125, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 text = "Surname"
 
-[node name="AdventurerTitle" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/NameSlots"]
+[node name="AdventurerTitle" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/NameSlots"]
 custom_minimum_size = Vector2(165, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 text = "Title"
 
-[node name="ClassSlot" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard"]
+[node name="ClassSlot" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard"]
 custom_minimum_size = Vector2(125, 30)
 layout_mode = 0
 offset_left = 218.0
@@ -1314,25 +1313,25 @@ offset_top = 67.0
 offset_right = 345.0
 offset_bottom = 107.0
 
-[node name="ClassIcon" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/ClassSlot"]
+[node name="ClassIcon" type="Panel" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/ClassSlot"]
 texture_filter = 1
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_jmrx8")
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/ClassSlot"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/ClassSlot"]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_sshva")
 
-[node name="ClassLabel" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/ClassSlot"]
+[node name="ClassLabel" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/ClassSlot"]
 texture_filter = 1
 custom_minimum_size = Vector2(88, 30)
 layout_mode = 2
 text = "Class"
 vertical_alignment = 1
 
-[node name="Skill_Item_Slots" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard"]
+[node name="Skill_Item_Slots" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard"]
 custom_minimum_size = Vector2(320, 50)
 layout_mode = 0
 offset_left = 216.0
@@ -1340,12 +1339,12 @@ offset_top = 123.0
 offset_right = 536.0
 offset_bottom = 173.0
 
-[node name="Skill_Item_Slot" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/Skill_Item_Slots"]
+[node name="Skill_Item_Slot" type="Panel" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/Skill_Item_Slots"]
 custom_minimum_size = Vector2(145, 50)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_1r62s")
 
-[node name="Skill_Item_Label" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/Skill_Item_Slots/Skill_Item_Slot"]
+[node name="Skill_Item_Label" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/Skill_Item_Slots/Skill_Item_Slot"]
 custom_minimum_size = Vector2(145, 50)
 layout_mode = 0
 offset_right = 144.0
@@ -1354,17 +1353,17 @@ text = "Skill | Item"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/Skill_Item_Slots"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/Skill_Item_Slots"]
 custom_minimum_size = Vector2(20, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_hvpo4")
 
-[node name="Skill_Item_Slot2" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/Skill_Item_Slots"]
+[node name="Skill_Item_Slot2" type="Panel" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/Skill_Item_Slots"]
 custom_minimum_size = Vector2(145, 50)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_1r62s")
 
-[node name="Skill_Item_Label" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/Skill_Item_Slots/Skill_Item_Slot2"]
+[node name="Skill_Item_Label" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/Skill_Item_Slots/Skill_Item_Slot2"]
 custom_minimum_size = Vector2(145, 50)
 layout_mode = 0
 offset_right = 144.0
@@ -1373,28 +1372,28 @@ text = "Skill | Item"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SynergySlots" type="VBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard"]
+[node name="SynergySlots" type="VBoxContainer" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard"]
 layout_mode = 0
 offset_left = 616.0
 offset_top = 28.0
 offset_right = 811.0
 offset_bottom = 174.0
 
-[node name="PersonalitySlot" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots"]
+[node name="PersonalitySlot" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots"]
 custom_minimum_size = Vector2(195, 40)
 layout_mode = 2
 
-[node name="PersonalityIcon" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots/PersonalitySlot"]
+[node name="PersonalityIcon" type="Panel" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots/PersonalitySlot"]
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_xukhw")
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots/PersonalitySlot"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots/PersonalitySlot"]
 custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_16lps")
 
-[node name="PersonalityLabel" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots/PersonalitySlot"]
+[node name="PersonalityLabel" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots/PersonalitySlot"]
 custom_minimum_size = Vector2(135, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
@@ -1402,59 +1401,59 @@ text = "Personality"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VSeparator" type="VSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots"]
+[node name="VSeparator" type="VSeparator" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots"]
 custom_minimum_size = Vector2(0, 5)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_ro6nr")
 
-[node name="StyleSlot" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots"]
+[node name="StyleSlot" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots"]
 custom_minimum_size = Vector2(195, 40)
 layout_mode = 2
 
-[node name="StyleIcon" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots/StyleSlot"]
+[node name="StyleIcon" type="Panel" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots/StyleSlot"]
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_wi06c")
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots/StyleSlot"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots/StyleSlot"]
 custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_16lps")
 
-[node name="StyleLabel" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots/StyleSlot"]
+[node name="StyleLabel" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots/StyleSlot"]
 custom_minimum_size = Vector2(135, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 text = "Style"
 vertical_alignment = 1
 
-[node name="VSeparator2" type="VSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots"]
+[node name="VSeparator2" type="VSeparator" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots"]
 custom_minimum_size = Vector2(0, 5)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_ro6nr")
 
-[node name="MotivationSlot" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots"]
+[node name="MotivationSlot" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots"]
 custom_minimum_size = Vector2(195, 40)
 layout_mode = 2
 
-[node name="MotivationIcon" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots/MotivationSlot"]
+[node name="MotivationIcon" type="Panel" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots/MotivationSlot"]
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_ngo0k")
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots/MotivationSlot"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots/MotivationSlot"]
 custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_16lps")
 
-[node name="MotivationLabel" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots/MotivationSlot"]
+[node name="MotivationLabel" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/SynergySlots/MotivationSlot"]
 custom_minimum_size = Vector2(135, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 text = "Motivation"
 vertical_alignment = 1
 
-[node name="PowerSlots" type="HBoxContainer" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard"]
+[node name="PowerSlots" type="HBoxContainer" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard"]
 custom_minimum_size = Vector2(340, 145)
 layout_mode = 0
 offset_left = 879.0
@@ -1462,12 +1461,12 @@ offset_top = 26.0
 offset_right = 1216.0
 offset_bottom = 170.0
 
-[node name="AdventurerRank" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/PowerSlots"]
+[node name="AdventurerRank" type="Panel" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/PowerSlots"]
 custom_minimum_size = Vector2(160, 145)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ae2yr")
 
-[node name="RankLabel" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/PowerSlots/AdventurerRank"]
+[node name="RankLabel" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/PowerSlots/AdventurerRank"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1486,17 +1485,17 @@ horizontal_alignment = 1
 vertical_alignment = 1
 justification_flags = 162
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/PowerSlots"]
+[node name="HSeparator" type="HSeparator" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/PowerSlots"]
 custom_minimum_size = Vector2(9, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_7gfpe")
 
-[node name="AdventurerLevel" type="Panel" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/PowerSlots"]
+[node name="AdventurerLevel" type="Panel" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/PowerSlots"]
 custom_minimum_size = Vector2(160, 145)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_uaosu")
 
-[node name="LevelLabel" type="RichTextLabel" parent="VBoxContainer/AdventurerList/ApplicantCard3/AdventurerInfoCard/PowerSlots/AdventurerLevel"]
+[node name="LevelLabel" type="RichTextLabel" parent="Content/AdventurerList/ApplicantCard3/AdventurerInfoCard/PowerSlots/AdventurerLevel"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1515,7 +1514,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 justification_flags = 162
 
-[node name="VSeparator2" type="VSeparator" parent="VBoxContainer"]
+[node name="VSeparator2" type="VSeparator" parent="Content"]
 custom_minimum_size = Vector2(4, 8)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_702i6")

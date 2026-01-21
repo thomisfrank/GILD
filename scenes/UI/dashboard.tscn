@@ -1,6 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://cmkrtaq8t63lk"]
+[gd_scene load_steps=5 format=3 uid="uid://cmkrtaq8t63lk"]
 
 [ext_resource type="PackedScene" uid="uid://drsds02w5px8w" path="res://scenes/UI/active_panel.tscn" id="1_xcbic"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xcbic"]
+bg_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xcbic"]
 
@@ -16,44 +19,36 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[node name="Dashboard" type="Control"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+[node name="Dashboard" type="Panel"]
+custom_minimum_size = Vector2(2050, 1350)
+anchors_preset = -1
+anchor_right = 0.80203444
+anchor_bottom = 0.9375
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xcbic")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="PageTitle" type="RichTextLabel" parent="VBoxContainer"]
-custom_minimum_size = Vector2(310, 80)
-layout_mode = 2
-theme_override_font_sizes/normal_font_size = 56
-text = "Dashboard"
-metadata/_edit_use_anchors_ = true
-
-[node name="VSeparator" type="VSeparator" parent="VBoxContainer"]
-custom_minimum_size = Vector2(300, 85)
-layout_mode = 2
-theme_override_styles/separator = SubResource("StyleBoxEmpty_xcbic")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+[node name="Content" type="HBoxContainer" parent="."]
 custom_minimum_size = Vector2(2005, 1140)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 44.0
+offset_top = -570.0
+offset_right = 2049.0
+offset_bottom = 570.0
+grow_vertical = 2
+
+[node name="ActivePanel" parent="Content" instance=ExtResource("1_xcbic")]
 layout_mode = 2
 
-[node name="ActivePanel" parent="VBoxContainer/HBoxContainer" instance=ExtResource("1_xcbic")]
-layout_mode = 2
-
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/HBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="Content"]
 custom_minimum_size = Vector2(50, 120)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_xcbic")
 
-[node name="PlaceholderPanel" type="Panel" parent="VBoxContainer/HBoxContainer"]
+[node name="PlaceholderPanel" type="Panel" parent="Content"]
 custom_minimum_size = Vector2(1255, 1140)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ymkpp")

@@ -1,6 +1,7 @@
-[gd_scene load_steps=22 format=3 uid="uid://c8ccdm73yexjn"]
+[gd_scene load_steps=36 format=3 uid="uid://c8ccdm73yexjn"]
 
 [ext_resource type="Texture2D" uid="uid://cmb5ue875cg5e" path="res://assets/UI/Class.png" id="1_dbjub"]
+[ext_resource type="Script" uid="uid://1jgrs4vc2t8u" path="res://scripts/UI/adevturer_filter_menu.gd" id="1_yopj1"]
 [ext_resource type="Texture2D" uid="uid://camek467f8415" path="res://assets/UI/Warrior.png" id="2_ktffx"]
 [ext_resource type="Texture2D" uid="uid://vdjlojp1ikhi" path="res://assets/UI/Ranger.png" id="3_o58x7"]
 [ext_resource type="Texture2D" uid="uid://bqndkags8tmfd" path="res://assets/UI/Sneak.png" id="4_1s1pp"]
@@ -11,6 +12,19 @@
 [ext_resource type="Texture2D" uid="uid://voa10py3hlso" path="res://assets/UI/Personality.png" id="9_gmgu4"]
 [ext_resource type="Texture2D" uid="uid://dibcomcew34rh" path="res://assets/UI/Style.png" id="10_raeal"]
 [ext_resource type="Texture2D" uid="uid://cwkmjjmimf2vn" path="res://assets/UI/Motivation.png" id="11_mxira"]
+[ext_resource type="Texture2D" uid="uid://dlctmivhtw3e3" path="res://assets/UI/Cheerful.png" id="11_u1xh0"]
+[ext_resource type="Texture2D" uid="uid://j3jnw2b16gqs" path="res://assets/UI/irritable.png" id="12_nvkbf"]
+[ext_resource type="Texture2D" uid="uid://do0ipqc25eghg" path="res://assets/UI/melancholic.png" id="13_gmgu4"]
+[ext_resource type="Texture2D" uid="uid://bg6tgrh18t2t5" path="res://assets/UI/calm.png" id="14_raeal"]
+[ext_resource type="Texture2D" uid="uid://bvlhi6nf5rips" path="res://assets/UI/Distant.png" id="16_bd1vl"]
+[ext_resource type="Texture2D" uid="uid://csl5hea4tcfno" path="res://assets/UI/Inflexible.png" id="17_dd602"]
+[ext_resource type="Texture2D" uid="uid://d3pv43r1eska1" path="res://assets/UI/Cooperative.png" id="18_y43xl"]
+[ext_resource type="Texture2D" uid="uid://bgqjbmwhbo3su" path="res://assets/UI/Supportive.png" id="19_3cyb7"]
+[ext_resource type="Texture2D" uid="uid://dvjwal1h781xs" path="res://assets/UI/Coordinating.png" id="20_xnbt3"]
+[ext_resource type="Texture2D" uid="uid://brmadag52o5id" path="res://assets/UI/fame.png" id="22_jb43g"]
+[ext_resource type="Texture2D" uid="uid://cxt33v2r280sa" path="res://assets/UI/greed.png" id="23_06fr8"]
+[ext_resource type="Texture2D" uid="uid://dsryyfkhte3qr" path="res://assets/UI/Ego.png" id="24_q2elv"]
+[ext_resource type="Texture2D" uid="uid://craejyfyats0o" path="res://assets/UI/Benevolence.png" id="25_iv4bo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s3uu5"]
 bg_color = Color(0.6, 0.6, 0.6, 0.003921569)
@@ -114,21 +128,23 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_right = -2006.0
-offset_bottom = -341.0
+offset_bottom = -269.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_s3uu5")
-metadata/_edit_vertical_guides_ = [550.0, 50.0]
+script = ExtResource("1_yopj1")
+metadata/_edit_vertical_guides_ = [550.0, 50.0, 463.0]
 metadata/_edit_horizontal_guides_ = [1050.0, 1100.0]
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="MenuList" type="VBoxContainer" parent="."]
 layout_mode = 0
-offset_left = 50.0
-offset_top = 50.0
-offset_right = 550.0
-offset_bottom = 1006.0
+offset_left = 48.0
+offset_top = 48.0
+offset_right = 548.0
+offset_bottom = 1004.0
+alignment = 1
 
-[node name="ListItem_Class" type="Button" parent="VBoxContainer"]
+[node name="ListItem_Class" type="Button" parent="MenuList"]
 texture_filter = 1
 custom_minimum_size = Vector2(420, 80)
 layout_mode = 2
@@ -137,12 +153,10 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_mxity")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_y00g6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bd1vl")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
-toggle_mode = true
-button_pressed = true
 text = "Class"
 icon = ExtResource("1_dbjub")
 
-[node name="CARET" type="Panel" parent="VBoxContainer/ListItem_Class"]
+[node name="CARET" type="Panel" parent="MenuList/ListItem_Class"]
 custom_minimum_size = Vector2(17.5, 17.5)
 layout_mode = 1
 anchors_preset = 8
@@ -150,28 +164,28 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 196.0
-offset_top = 10.0
-offset_right = 213.5
-offset_bottom = 27.5
+offset_left = 163.0
+offset_top = -8.0
+offset_right = 180.5
+offset_bottom = 9.5
 grow_horizontal = 2
 grow_vertical = 2
-rotation = 3.1415927
 theme_override_styles/panel = SubResource("StyleBoxTexture_dbjub")
 
-[node name="ClassSubListContainer" type="HBoxContainer" parent="VBoxContainer"]
+[node name="ClassSubListContainer" type="HBoxContainer" parent="MenuList"]
+visible = false
 layout_mode = 2
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ClassSubListContainer"]
+[node name="HSeparator" type="HSeparator" parent="MenuList/ClassSubListContainer"]
 custom_minimum_size = Vector2(185, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_y43xl")
 
-[node name="ClassSubList" type="VBoxContainer" parent="VBoxContainer/ClassSubListContainer"]
+[node name="ClassSubList" type="VBoxContainer" parent="MenuList/ClassSubListContainer"]
 custom_minimum_size = Vector2(311, 0)
 layout_mode = 2
 
-[node name="ListItem_Warrior" type="Button" parent="VBoxContainer/ClassSubListContainer/ClassSubList"]
+[node name="ListItem_Warrior" type="Button" parent="MenuList/ClassSubListContainer/ClassSubList"]
 texture_filter = 1
 custom_minimum_size = Vector2(311, 80)
 layout_mode = 2
@@ -187,7 +201,7 @@ icon = ExtResource("2_ktffx")
 flat = true
 alignment = 0
 
-[node name="ListItem_Ranger" type="Button" parent="VBoxContainer/ClassSubListContainer/ClassSubList"]
+[node name="ListItem_Ranger" type="Button" parent="MenuList/ClassSubListContainer/ClassSubList"]
 texture_filter = 1
 custom_minimum_size = Vector2(311, 80)
 layout_mode = 2
@@ -203,7 +217,7 @@ icon = ExtResource("3_o58x7")
 flat = true
 alignment = 0
 
-[node name="ListItem_Sneak" type="Button" parent="VBoxContainer/ClassSubListContainer/ClassSubList"]
+[node name="ListItem_Sneak" type="Button" parent="MenuList/ClassSubListContainer/ClassSubList"]
 texture_filter = 1
 custom_minimum_size = Vector2(311, 80)
 layout_mode = 2
@@ -220,7 +234,7 @@ icon = ExtResource("4_1s1pp")
 flat = true
 alignment = 0
 
-[node name="ListItem_Caster" type="Button" parent="VBoxContainer/ClassSubListContainer/ClassSubList"]
+[node name="ListItem_Caster" type="Button" parent="MenuList/ClassSubListContainer/ClassSubList"]
 texture_filter = 1
 custom_minimum_size = Vector2(311, 80)
 layout_mode = 2
@@ -236,12 +250,12 @@ icon = ExtResource("5_d488m")
 flat = true
 alignment = 0
 
-[node name="VSeparator" type="VSeparator" parent="VBoxContainer"]
+[node name="VSeparator" type="VSeparator" parent="MenuList"]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_y43xl")
 
-[node name="ListItem_Rank" type="Button" parent="VBoxContainer"]
+[node name="ListItem_Rank" type="Button" parent="MenuList"]
 texture_filter = 1
 custom_minimum_size = Vector2(420, 80)
 layout_mode = 2
@@ -253,12 +267,13 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
 text = "Rank"
 icon = ExtResource("6_yopj1")
 
-[node name="ChangeRank" type="MenuButton" parent="VBoxContainer/ListItem_Rank"]
+[node name="ChangeRank" type="MenuButton" parent="MenuList/ListItem_Rank"]
 custom_minimum_size = Vector2(72, 60)
-layout_mode = 0
-anchor_left = 0.808
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.76
 anchor_top = 0.1375
-anchor_right = 0.952
+anchor_right = 0.904
 anchor_bottom = 0.8875
 theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("StyleBoxFlat_3cyb7")
@@ -270,12 +285,12 @@ flat = false
 icon_alignment = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="VSeparator2" type="VSeparator" parent="VBoxContainer"]
+[node name="VSeparator2" type="VSeparator" parent="MenuList"]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_y43xl")
 
-[node name="ListItem_Level" type="Button" parent="VBoxContainer"]
+[node name="ListItem_Level" type="Button" parent="MenuList"]
 texture_filter = 1
 custom_minimum_size = Vector2(420, 80)
 layout_mode = 2
@@ -287,12 +302,13 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
 text = "Level"
 icon = ExtResource("8_nvkbf")
 
-[node name="ChangeLevel" type="MenuButton" parent="VBoxContainer/ListItem_Level"]
+[node name="ChangeLevel" type="MenuButton" parent="MenuList/ListItem_Level"]
 custom_minimum_size = Vector2(101, 60)
-layout_mode = 0
-anchor_left = 0.758
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.726
 anchor_top = 0.1375
-anchor_right = 0.96
+anchor_right = 0.948
 anchor_bottom = 0.8875
 theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("StyleBoxFlat_3cyb7")
@@ -304,12 +320,12 @@ flat = false
 icon_alignment = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="VSeparator3" type="VSeparator" parent="VBoxContainer"]
+[node name="VSeparator3" type="VSeparator" parent="MenuList"]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_y43xl")
 
-[node name="ListItem_Personality" type="Button" parent="VBoxContainer"]
+[node name="ListItem_Personality" type="Button" parent="MenuList"]
 texture_filter = 1
 custom_minimum_size = Vector2(420, 80)
 layout_mode = 2
@@ -321,12 +337,105 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
 text = "Personality"
 icon = ExtResource("9_gmgu4")
 
-[node name="VSeparator4" type="VSeparator" parent="VBoxContainer"]
+[node name="CARET" type="Panel" parent="MenuList/ListItem_Personality"]
+custom_minimum_size = Vector2(17.5, 17.5)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 163.0
+offset_top = -8.0
+offset_right = 180.5
+offset_bottom = 9.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_dbjub")
+
+[node name="PersonalitySubListContainer2" type="HBoxContainer" parent="MenuList"]
+visible = false
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="MenuList/PersonalitySubListContainer2"]
+custom_minimum_size = Vector2(185, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_y43xl")
+
+[node name="PersonalitySubList" type="VBoxContainer" parent="MenuList/PersonalitySubListContainer2"]
+custom_minimum_size = Vector2(311, 0)
+layout_mode = 2
+
+[node name="ListItem_Cheerful" type="Button" parent="MenuList/PersonalitySubListContainer2/PersonalitySubList"]
+texture_filter = 1
+custom_minimum_size = Vector2(311, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_mxity")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y00g6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bd1vl")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
+toggle_mode = true
+button_pressed = true
+text = "Cheerful"
+icon = ExtResource("11_u1xh0")
+flat = true
+alignment = 0
+
+[node name="ListItem_Irritable" type="Button" parent="MenuList/PersonalitySubListContainer2/PersonalitySubList"]
+texture_filter = 1
+custom_minimum_size = Vector2(311, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_mxity")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y00g6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bd1vl")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
+toggle_mode = true
+button_pressed = true
+text = "Irritable"
+icon = ExtResource("12_nvkbf")
+flat = true
+alignment = 0
+
+[node name="ListItem_Melancholic" type="Button" parent="MenuList/PersonalitySubListContainer2/PersonalitySubList"]
+texture_filter = 1
+custom_minimum_size = Vector2(311, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_mxity")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y00g6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bd1vl")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
+toggle_mode = true
+button_pressed = true
+text = "Melancholic"
+icon = ExtResource("13_gmgu4")
+flat = true
+alignment = 0
+
+[node name="ListItem_Calm" type="Button" parent="MenuList/PersonalitySubListContainer2/PersonalitySubList"]
+texture_filter = 1
+custom_minimum_size = Vector2(311, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_mxity")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y00g6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bd1vl")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
+toggle_mode = true
+button_pressed = true
+text = "Calm"
+icon = ExtResource("14_raeal")
+flat = true
+alignment = 0
+
+[node name="VSeparator4" type="VSeparator" parent="MenuList"]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_y43xl")
 
-[node name="ListItem_Style" type="Button" parent="VBoxContainer"]
+[node name="ListItem_Style" type="Button" parent="MenuList"]
 texture_filter = 1
 custom_minimum_size = Vector2(420, 80)
 layout_mode = 2
@@ -338,12 +447,121 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
 text = "Style"
 icon = ExtResource("10_raeal")
 
-[node name="VSeparator5" type="VSeparator" parent="VBoxContainer"]
+[node name="CARET" type="Panel" parent="MenuList/ListItem_Style"]
+custom_minimum_size = Vector2(17.5, 17.5)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 163.0
+offset_top = -8.0
+offset_right = 180.5
+offset_bottom = 9.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_dbjub")
+
+[node name="StyleSubListContainer3" type="HBoxContainer" parent="MenuList"]
+visible = false
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="MenuList/StyleSubListContainer3"]
+custom_minimum_size = Vector2(185, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_y43xl")
+
+[node name="StyleSubList" type="VBoxContainer" parent="MenuList/StyleSubListContainer3"]
+custom_minimum_size = Vector2(311, 0)
+layout_mode = 2
+
+[node name="ListItem_Distant" type="Button" parent="MenuList/StyleSubListContainer3/StyleSubList"]
+texture_filter = 1
+custom_minimum_size = Vector2(311, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_mxity")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y00g6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bd1vl")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
+toggle_mode = true
+button_pressed = true
+text = "Distant"
+icon = ExtResource("16_bd1vl")
+flat = true
+alignment = 0
+
+[node name="ListItem_Inflexible" type="Button" parent="MenuList/StyleSubListContainer3/StyleSubList"]
+texture_filter = 1
+custom_minimum_size = Vector2(311, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_mxity")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y00g6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bd1vl")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
+toggle_mode = true
+button_pressed = true
+text = "Inflexible"
+icon = ExtResource("17_dd602")
+flat = true
+alignment = 0
+
+[node name="ListItem_Cooperative" type="Button" parent="MenuList/StyleSubListContainer3/StyleSubList"]
+texture_filter = 1
+custom_minimum_size = Vector2(311, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_mxity")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y00g6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bd1vl")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
+toggle_mode = true
+button_pressed = true
+text = "Cooperative"
+icon = ExtResource("18_y43xl")
+flat = true
+alignment = 0
+
+[node name="ListItem_Supportive" type="Button" parent="MenuList/StyleSubListContainer3/StyleSubList"]
+texture_filter = 1
+custom_minimum_size = Vector2(311, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_mxity")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y00g6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bd1vl")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
+toggle_mode = true
+button_pressed = true
+text = "Supportive"
+icon = ExtResource("19_3cyb7")
+flat = true
+alignment = 0
+
+[node name="ListItem_Coordinating" type="Button" parent="MenuList/StyleSubListContainer3/StyleSubList"]
+texture_filter = 1
+custom_minimum_size = Vector2(311, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_mxity")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y00g6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bd1vl")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
+toggle_mode = true
+button_pressed = true
+text = "Coordinating"
+icon = ExtResource("20_xnbt3")
+flat = true
+alignment = 0
+
+[node name="VSeparator5" type="VSeparator" parent="MenuList"]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_y43xl")
 
-[node name="ListItem_Motivation" type="Button" parent="VBoxContainer"]
+[node name="ListItem_Motivation" type="Button" parent="MenuList"]
 texture_filter = 1
 custom_minimum_size = Vector2(420, 80)
 layout_mode = 2
@@ -354,3 +572,96 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_bd1vl")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
 text = "Motivation"
 icon = ExtResource("11_mxira")
+
+[node name="CARET" type="Panel" parent="MenuList/ListItem_Motivation"]
+custom_minimum_size = Vector2(17.5, 17.5)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 163.0
+offset_top = -8.0
+offset_right = 180.5
+offset_bottom = 9.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_dbjub")
+
+[node name="MotivationSubListContainer4" type="HBoxContainer" parent="MenuList"]
+visible = false
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="MenuList/MotivationSubListContainer4"]
+custom_minimum_size = Vector2(185, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_y43xl")
+
+[node name="MotivationSubList" type="VBoxContainer" parent="MenuList/MotivationSubListContainer4"]
+custom_minimum_size = Vector2(311, 0)
+layout_mode = 2
+
+[node name="ListItem_Fame" type="Button" parent="MenuList/MotivationSubListContainer4/MotivationSubList"]
+texture_filter = 1
+custom_minimum_size = Vector2(311, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_mxity")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y00g6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bd1vl")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
+toggle_mode = true
+button_pressed = true
+text = "Fame"
+icon = ExtResource("22_jb43g")
+flat = true
+alignment = 0
+
+[node name="ListItem_Greed" type="Button" parent="MenuList/MotivationSubListContainer4/MotivationSubList"]
+texture_filter = 1
+custom_minimum_size = Vector2(311, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_mxity")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y00g6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bd1vl")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
+toggle_mode = true
+button_pressed = true
+text = "Greed"
+icon = ExtResource("23_06fr8")
+flat = true
+alignment = 0
+
+[node name="ListItem_Ego" type="Button" parent="MenuList/MotivationSubListContainer4/MotivationSubList"]
+texture_filter = 1
+custom_minimum_size = Vector2(311, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_mxity")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y00g6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bd1vl")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
+toggle_mode = true
+button_pressed = true
+text = "Ego"
+icon = ExtResource("24_q2elv")
+flat = true
+alignment = 0
+
+[node name="ListItem_Benevolence" type="Button" parent="MenuList/MotivationSubListContainer4/MotivationSubList"]
+texture_filter = 1
+custom_minimum_size = Vector2(311, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_mxity")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y00g6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bd1vl")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
+toggle_mode = true
+button_pressed = true
+text = "Benevolence"
+icon = ExtResource("25_iv4bo")
+flat = true
+alignment = 0
