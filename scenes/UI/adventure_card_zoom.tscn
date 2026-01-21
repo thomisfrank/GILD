@@ -1,0 +1,123 @@
+[gd_scene load_steps=9 format=3 uid="uid://cbyumxft1ww24"]
+
+[ext_resource type="Texture2D" uid="uid://85ki6d1ov1h6" path="res://assets/images/ImagePlaceholder.png" id="1_njg5w"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0u2qi"]
+texture = ExtResource("1_njg5w")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0opbv"]
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_daa4g"]
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4rf4k"]
+bg_color = Color(0.15686275, 0.15686275, 0.15686275, 0.25882354)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ym87d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hvthg"]
+content_margin_left = 18.0
+content_margin_right = 18.0
+bg_color = Color(0.15686275, 0.15686275, 0.15686275, 0.25882354)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cv5lb"]
+
+[node name="AdventureCardZoom" type="Panel"]
+texture_filter = 1
+custom_minimum_size = Vector2(500, 700)
+offset_right = 500.0
+offset_bottom = 700.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_0u2qi")
+
+[node name="Stats" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 40.0
+offset_top = 373.0
+offset_right = 473.0
+offset_bottom = 690.0
+
+[node name="SocialStats" type="VBoxContainer" parent="Stats"]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+
+[node name="personality" type="Panel" parent="Stats/SocialStats"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0opbv")
+
+[node name="style" type="Panel" parent="Stats/SocialStats"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_daa4g")
+
+[node name="motivation" type="Panel" parent="Stats/SocialStats"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_daa4g")
+
+[node name="Class" type="RichTextLabel" parent="Stats"]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_4rf4k")
+text = "Class"
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Skills" type="HBoxContainer" parent="Stats"]
+layout_mode = 2
+
+[node name="SkillSlot" type="Panel" parent="Stats/Skills"]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_daa4g")
+
+[node name="HSeparator" type="HSeparator" parent="Stats/Skills"]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ym87d")
+
+[node name="SkillSlot2" type="Panel" parent="Stats/Skills"]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_daa4g")
+
+[node name="CareerStats" type="HBoxContainer" parent="Stats"]
+layout_mode = 2
+
+[node name="Level" type="RichTextLabel" parent="Stats/CareerStats"]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_hvthg")
+text = "Lvl. 00"
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Stats/CareerStats"]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_cv5lb")
+
+[node name="Rank" type="RichTextLabel" parent="Stats/CareerStats"]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_hvthg")
+text = "Rank F"
+horizontal_alignment = 2
+vertical_alignment = 1

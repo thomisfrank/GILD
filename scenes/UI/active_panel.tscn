@@ -1,0 +1,981 @@
+[gd_scene load_steps=10 format=3 uid="uid://drsds02w5px8w"]
+
+[ext_resource type="Texture2D" uid="uid://85ki6d1ov1h6" path="res://assets/images/ImagePlaceholder.png" id="1_g3ifr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_csgae"]
+content_margin_left = 18.0
+content_margin_top = 18.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
+bg_color = Color(0.25882354, 0.25882354, 0.25882354, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y2i30"]
+bg_color = Color(0.25882354, 0.25882354, 0.25882354, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ik7mh"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_omsk1"]
+texture = ExtResource("1_g3ifr")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_do6px"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7kf5k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7tuig"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g3ifr"]
+
+[node name="ActivePanel" type="Panel"]
+custom_minimum_size = Vector2(630, 1140)
+anchors_preset = -1
+anchor_right = 0.25273865
+anchor_bottom = 0.7916667
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_csgae")
+metadata/_edit_use_anchors_ = true
+metadata/_edit_vertical_guides_ = [324.0, 586.0]
+
+[node name="Title" type="RichTextLabel" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05079365
+anchor_top = 0.028070176
+anchor_right = 0.384127
+anchor_bottom = 0.06491228
+theme_override_font_sizes/normal_font_size = 32
+text = "Active Quests"
+scroll_active = false
+metadata/_edit_use_anchors_ = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+custom_minimum_size = Vector2(580, 1029)
+layout_mode = 0
+offset_left = 25.0
+offset_top = 110.0
+offset_right = 620.0
+offset_bottom = 1139.0
+
+[node name="QuestsList" type="VBoxContainer" parent="ScrollContainer"]
+custom_minimum_size = Vector2(580, 1334)
+layout_mode = 2
+
+[node name="QuestItemList" type="Panel" parent="ScrollContainer/QuestsList"]
+custom_minimum_size = Vector2(580, 222)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_y2i30")
+metadata/_edit_use_anchors_ = true
+
+[node name="QuestName" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 35)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 13.0
+offset_right = 182.0
+offset_bottom = 53.0
+theme_override_font_sizes/normal_font_size = 28
+text = "Quest Name"
+scroll_active = false
+
+[node name="ClientName" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 35)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 53.0
+offset_right = 182.0
+offset_bottom = 93.0
+theme_override_font_sizes/normal_font_size = 24
+text = "Client name"
+scroll_active = false
+
+[node name="Content" type="HBoxContainer" parent="ScrollContainer/QuestsList/QuestItemList"]
+custom_minimum_size = Vector2(550, 35)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 85.0
+offset_right = 565.0
+offset_bottom = 125.0
+
+[node name="Rank" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList/Content"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 35)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "F"
+scroll_active = false
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList/Content"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ik7mh")
+
+[node name="Reward" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList/Content"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 35)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "0000 gp"
+scroll_active = false
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList/Content"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ik7mh")
+
+[node name="Timer" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList/Content"]
+texture_filter = 1
+custom_minimum_size = Vector2(128, 35)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "00:00"
+scroll_active = false
+horizontal_alignment = 2
+
+[node name="Adventurers" type="HBoxContainer" parent="ScrollContainer/QuestsList/QuestItemList"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 153.0
+offset_right = 561.0
+offset_bottom = 199.0
+
+[node name="Party" type="HBoxContainer" parent="ScrollContainer/QuestsList/QuestItemList/Adventurers"]
+custom_minimum_size = Vector2(200, 45)
+layout_mode = 2
+
+[node name="AdventurerSlot" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList/Adventurers/Party"]
+custom_minimum_size = Vector2(7.5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_do6px")
+
+[node name="AdventurerSlot2" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList/Adventurers/Party"]
+custom_minimum_size = Vector2(7.5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_do6px")
+
+[node name="AdventurerSlot3" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator3" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList/Adventurers/Party"]
+custom_minimum_size = Vector2(7.5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_do6px")
+
+[node name="AdventurerSlot4" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator4" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList/Adventurers/Party"]
+custom_minimum_size = Vector2(7.5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_do6px")
+
+[node name="AdventurerSlot5" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList/Adventurers"]
+custom_minimum_size = Vector2(145, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7kf5k")
+
+[node name="SuccessChance" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList/Adventurers"]
+texture_filter = 1
+custom_minimum_size = Vector2(128, 35)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 40
+text = "000%"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Mods" type="HBoxContainer" parent="ScrollContainer/QuestsList/QuestItemList"]
+custom_minimum_size = Vector2(160, 30)
+layout_mode = 0
+offset_left = 19.0
+offset_top = 221.0
+offset_right = 179.0
+offset_bottom = 251.0
+
+[node name="Modifier" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList/Mods"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList/Mods"]
+custom_minimum_size = Vector2(21, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7tuig")
+
+[node name="Modifier2" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList/Mods"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList/Mods"]
+custom_minimum_size = Vector2(21, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7tuig")
+
+[node name="Modifier3" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList/Mods"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="VSeparator" type="VSeparator" parent="ScrollContainer/QuestsList"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_g3ifr")
+
+[node name="QuestItemList2" type="Panel" parent="ScrollContainer/QuestsList"]
+custom_minimum_size = Vector2(580, 222)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_y2i30")
+
+[node name="QuestName" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList2"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 35)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 13.0
+offset_right = 182.0
+offset_bottom = 53.0
+theme_override_font_sizes/normal_font_size = 28
+text = "Quest Name"
+scroll_active = false
+
+[node name="ClientName" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList2"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 35)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 53.0
+offset_right = 182.0
+offset_bottom = 93.0
+theme_override_font_sizes/normal_font_size = 24
+text = "Client name"
+scroll_active = false
+
+[node name="Content" type="HBoxContainer" parent="ScrollContainer/QuestsList/QuestItemList2"]
+custom_minimum_size = Vector2(550, 35)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 85.0
+offset_right = 565.0
+offset_bottom = 125.0
+
+[node name="Rank" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList2/Content"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 35)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "F"
+scroll_active = false
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList2/Content"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ik7mh")
+
+[node name="Reward" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList2/Content"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 35)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "0000 gp"
+scroll_active = false
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList2/Content"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ik7mh")
+
+[node name="Timer" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList2/Content"]
+texture_filter = 1
+custom_minimum_size = Vector2(128, 35)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "00:00"
+scroll_active = false
+horizontal_alignment = 2
+
+[node name="Adventurers" type="HBoxContainer" parent="ScrollContainer/QuestsList/QuestItemList2"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 153.0
+offset_right = 561.0
+offset_bottom = 199.0
+
+[node name="Party" type="HBoxContainer" parent="ScrollContainer/QuestsList/QuestItemList2/Adventurers"]
+custom_minimum_size = Vector2(200, 45)
+layout_mode = 2
+
+[node name="AdventurerSlot" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList2/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList2/Adventurers/Party"]
+custom_minimum_size = Vector2(7.5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_do6px")
+
+[node name="AdventurerSlot2" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList2/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList2/Adventurers/Party"]
+custom_minimum_size = Vector2(7.5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_do6px")
+
+[node name="AdventurerSlot3" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList2/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator3" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList2/Adventurers/Party"]
+custom_minimum_size = Vector2(7.5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_do6px")
+
+[node name="AdventurerSlot4" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList2/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator4" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList2/Adventurers/Party"]
+custom_minimum_size = Vector2(7.5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_do6px")
+
+[node name="AdventurerSlot5" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList2/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList2/Adventurers"]
+custom_minimum_size = Vector2(145, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7kf5k")
+
+[node name="SuccessChance" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList2/Adventurers"]
+texture_filter = 1
+custom_minimum_size = Vector2(128, 35)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 40
+text = "000%"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Mods" type="HBoxContainer" parent="ScrollContainer/QuestsList/QuestItemList2"]
+custom_minimum_size = Vector2(160, 30)
+layout_mode = 0
+offset_left = 19.0
+offset_top = 221.0
+offset_right = 179.0
+offset_bottom = 251.0
+
+[node name="Modifier" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList2/Mods"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList2/Mods"]
+custom_minimum_size = Vector2(21, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7tuig")
+
+[node name="Modifier2" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList2/Mods"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList2/Mods"]
+custom_minimum_size = Vector2(21, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7tuig")
+
+[node name="Modifier3" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList2/Mods"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="VSeparator2" type="VSeparator" parent="ScrollContainer/QuestsList"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_g3ifr")
+
+[node name="QuestItemList3" type="Panel" parent="ScrollContainer/QuestsList"]
+custom_minimum_size = Vector2(580, 222)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_y2i30")
+
+[node name="QuestName" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList3"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 35)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 13.0
+offset_right = 182.0
+offset_bottom = 53.0
+theme_override_font_sizes/normal_font_size = 28
+text = "Quest Name"
+scroll_active = false
+
+[node name="ClientName" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList3"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 35)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 53.0
+offset_right = 182.0
+offset_bottom = 93.0
+theme_override_font_sizes/normal_font_size = 24
+text = "Client name"
+scroll_active = false
+
+[node name="Content" type="HBoxContainer" parent="ScrollContainer/QuestsList/QuestItemList3"]
+custom_minimum_size = Vector2(550, 35)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 85.0
+offset_right = 565.0
+offset_bottom = 125.0
+
+[node name="Rank" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList3/Content"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 35)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "F"
+scroll_active = false
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList3/Content"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ik7mh")
+
+[node name="Reward" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList3/Content"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 35)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "0000 gp"
+scroll_active = false
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList3/Content"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ik7mh")
+
+[node name="Timer" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList3/Content"]
+texture_filter = 1
+custom_minimum_size = Vector2(128, 35)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "00:00"
+scroll_active = false
+horizontal_alignment = 2
+
+[node name="Adventurers" type="HBoxContainer" parent="ScrollContainer/QuestsList/QuestItemList3"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 153.0
+offset_right = 561.0
+offset_bottom = 199.0
+
+[node name="Party" type="HBoxContainer" parent="ScrollContainer/QuestsList/QuestItemList3/Adventurers"]
+custom_minimum_size = Vector2(200, 45)
+layout_mode = 2
+
+[node name="AdventurerSlot" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList3/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList3/Adventurers/Party"]
+custom_minimum_size = Vector2(7.5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_do6px")
+
+[node name="AdventurerSlot2" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList3/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList3/Adventurers/Party"]
+custom_minimum_size = Vector2(7.5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_do6px")
+
+[node name="AdventurerSlot3" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList3/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator3" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList3/Adventurers/Party"]
+custom_minimum_size = Vector2(7.5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_do6px")
+
+[node name="AdventurerSlot4" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList3/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator4" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList3/Adventurers/Party"]
+custom_minimum_size = Vector2(7.5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_do6px")
+
+[node name="AdventurerSlot5" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList3/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList3/Adventurers"]
+custom_minimum_size = Vector2(145, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7kf5k")
+
+[node name="SuccessChance" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList3/Adventurers"]
+texture_filter = 1
+custom_minimum_size = Vector2(128, 35)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 40
+text = "000%"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Mods" type="HBoxContainer" parent="ScrollContainer/QuestsList/QuestItemList3"]
+custom_minimum_size = Vector2(160, 30)
+layout_mode = 0
+offset_left = 19.0
+offset_top = 221.0
+offset_right = 179.0
+offset_bottom = 251.0
+
+[node name="Modifier" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList3/Mods"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList3/Mods"]
+custom_minimum_size = Vector2(21, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7tuig")
+
+[node name="Modifier2" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList3/Mods"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList3/Mods"]
+custom_minimum_size = Vector2(21, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7tuig")
+
+[node name="Modifier3" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList3/Mods"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="VSeparator3" type="VSeparator" parent="ScrollContainer/QuestsList"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_g3ifr")
+
+[node name="QuestItemList4" type="Panel" parent="ScrollContainer/QuestsList"]
+custom_minimum_size = Vector2(580, 222)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_y2i30")
+
+[node name="QuestName" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList4"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 35)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 13.0
+offset_right = 182.0
+offset_bottom = 53.0
+theme_override_font_sizes/normal_font_size = 28
+text = "Quest Name"
+scroll_active = false
+
+[node name="ClientName" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList4"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 35)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 53.0
+offset_right = 182.0
+offset_bottom = 93.0
+theme_override_font_sizes/normal_font_size = 24
+text = "Client name"
+scroll_active = false
+
+[node name="Content" type="HBoxContainer" parent="ScrollContainer/QuestsList/QuestItemList4"]
+custom_minimum_size = Vector2(550, 35)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 85.0
+offset_right = 565.0
+offset_bottom = 125.0
+
+[node name="Rank" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList4/Content"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 35)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "F"
+scroll_active = false
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList4/Content"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ik7mh")
+
+[node name="Reward" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList4/Content"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 35)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "0000 gp"
+scroll_active = false
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList4/Content"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ik7mh")
+
+[node name="Timer" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList4/Content"]
+texture_filter = 1
+custom_minimum_size = Vector2(128, 35)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "00:00"
+scroll_active = false
+horizontal_alignment = 2
+
+[node name="Adventurers" type="HBoxContainer" parent="ScrollContainer/QuestsList/QuestItemList4"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 153.0
+offset_right = 561.0
+offset_bottom = 199.0
+
+[node name="Party" type="HBoxContainer" parent="ScrollContainer/QuestsList/QuestItemList4/Adventurers"]
+custom_minimum_size = Vector2(200, 45)
+layout_mode = 2
+
+[node name="AdventurerSlot" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList4/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList4/Adventurers/Party"]
+custom_minimum_size = Vector2(7.5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_do6px")
+
+[node name="AdventurerSlot2" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList4/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList4/Adventurers/Party"]
+custom_minimum_size = Vector2(7.5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_do6px")
+
+[node name="AdventurerSlot3" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList4/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator3" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList4/Adventurers/Party"]
+custom_minimum_size = Vector2(7.5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_do6px")
+
+[node name="AdventurerSlot4" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList4/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator4" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList4/Adventurers/Party"]
+custom_minimum_size = Vector2(7.5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_do6px")
+
+[node name="AdventurerSlot5" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList4/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList4/Adventurers"]
+custom_minimum_size = Vector2(145, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7kf5k")
+
+[node name="SuccessChance" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList4/Adventurers"]
+texture_filter = 1
+custom_minimum_size = Vector2(128, 35)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 40
+text = "000%"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Mods" type="HBoxContainer" parent="ScrollContainer/QuestsList/QuestItemList4"]
+custom_minimum_size = Vector2(160, 30)
+layout_mode = 0
+offset_left = 19.0
+offset_top = 221.0
+offset_right = 179.0
+offset_bottom = 251.0
+
+[node name="Modifier" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList4/Mods"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList4/Mods"]
+custom_minimum_size = Vector2(21, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7tuig")
+
+[node name="Modifier2" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList4/Mods"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList4/Mods"]
+custom_minimum_size = Vector2(21, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7tuig")
+
+[node name="Modifier3" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList4/Mods"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="VSeparator4" type="VSeparator" parent="ScrollContainer/QuestsList"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_g3ifr")
+
+[node name="QuestItemList5" type="Panel" parent="ScrollContainer/QuestsList"]
+custom_minimum_size = Vector2(580, 222)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_y2i30")
+
+[node name="QuestName" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList5"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 35)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 13.0
+offset_right = 182.0
+offset_bottom = 53.0
+theme_override_font_sizes/normal_font_size = 28
+text = "Quest Name"
+scroll_active = false
+
+[node name="ClientName" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList5"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 35)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 53.0
+offset_right = 182.0
+offset_bottom = 93.0
+theme_override_font_sizes/normal_font_size = 24
+text = "Client name"
+scroll_active = false
+
+[node name="Content" type="HBoxContainer" parent="ScrollContainer/QuestsList/QuestItemList5"]
+custom_minimum_size = Vector2(550, 35)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 85.0
+offset_right = 565.0
+offset_bottom = 125.0
+
+[node name="Rank" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList5/Content"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 35)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "F"
+scroll_active = false
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList5/Content"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ik7mh")
+
+[node name="Reward" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList5/Content"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 35)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "0000 gp"
+scroll_active = false
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList5/Content"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ik7mh")
+
+[node name="Timer" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList5/Content"]
+texture_filter = 1
+custom_minimum_size = Vector2(128, 35)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "00:00"
+scroll_active = false
+horizontal_alignment = 2
+
+[node name="Adventurers" type="HBoxContainer" parent="ScrollContainer/QuestsList/QuestItemList5"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 153.0
+offset_right = 561.0
+offset_bottom = 199.0
+
+[node name="Party" type="HBoxContainer" parent="ScrollContainer/QuestsList/QuestItemList5/Adventurers"]
+custom_minimum_size = Vector2(200, 45)
+layout_mode = 2
+
+[node name="AdventurerSlot" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList5/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList5/Adventurers/Party"]
+custom_minimum_size = Vector2(7.5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_do6px")
+
+[node name="AdventurerSlot2" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList5/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList5/Adventurers/Party"]
+custom_minimum_size = Vector2(7.5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_do6px")
+
+[node name="AdventurerSlot3" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList5/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator3" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList5/Adventurers/Party"]
+custom_minimum_size = Vector2(7.5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_do6px")
+
+[node name="AdventurerSlot4" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList5/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator4" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList5/Adventurers/Party"]
+custom_minimum_size = Vector2(7.5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_do6px")
+
+[node name="AdventurerSlot5" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList5/Adventurers/Party"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList5/Adventurers"]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7kf5k")
+
+[node name="SuccessChance" type="RichTextLabel" parent="ScrollContainer/QuestsList/QuestItemList5/Adventurers"]
+texture_filter = 1
+custom_minimum_size = Vector2(128, 35)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 40
+text = "000%"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Mods" type="HBoxContainer" parent="ScrollContainer/QuestsList/QuestItemList5"]
+custom_minimum_size = Vector2(160, 30)
+layout_mode = 0
+offset_left = 19.0
+offset_top = 221.0
+offset_right = 179.0
+offset_bottom = 251.0
+
+[node name="Modifier" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList5/Mods"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList5/Mods"]
+custom_minimum_size = Vector2(21, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7tuig")
+
+[node name="Modifier2" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList5/Mods"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer/QuestsList/QuestItemList5/Mods"]
+custom_minimum_size = Vector2(21, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7tuig")
+
+[node name="Modifier3" type="Panel" parent="ScrollContainer/QuestsList/QuestItemList5/Mods"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_omsk1")

@@ -1,0 +1,269 @@
+[gd_scene load_steps=20 format=3 uid="uid://dke7dveclkcju"]
+
+[ext_resource type="Script" uid="uid://dlcan3fivdxoh" path="res://scripts/UI/side_panel.gd" id="1_gp0j0"]
+[ext_resource type="Texture2D" uid="uid://ckvwu1jcufyfm" path="res://assets/UI/Dashboard.png" id="1_jfipk"]
+[ext_resource type="Texture2D" uid="uid://gyqr455ndtt0" path="res://assets/UI/Quests.png" id="2_gp0j0"]
+[ext_resource type="Texture2D" uid="uid://bqvseeeb0lrex" path="res://assets/UI/Adventurers.png" id="3_xi30k"]
+[ext_resource type="Texture2D" uid="uid://c5taw7yont3sn" path="res://assets/UI/Index.png" id="4_4vts0"]
+[ext_resource type="Texture2D" uid="uid://bihaq7x058xwk" path="res://assets/UI/Options.png" id="5_8rskh"]
+[ext_resource type="Texture2D" uid="uid://dge24rn1et0io" path="res://assets/UI/Inbox.png" id="6_0hldm"]
+[ext_resource type="Texture2D" uid="uid://bbgoemfonljlq" path="res://assets/UI/GoldBag.png" id="8_xi30k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ismb2"]
+bg_color = Color(0.25882354, 0.25882354, 0.25882354, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h31w6"]
+content_margin_left = 20.0
+bg_color = Color(0.25882354, 0.25882354, 0.25882354, 1)
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_raabf"]
+content_margin_left = 20.0
+bg_color = Color(0.1584723, 0.1584723, 0.15847233, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qulkc"]
+content_margin_left = 20.0
+bg_color = Color(0.19793725, 0.19793722, 0.19793728, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jfipk"]
+content_margin_left = 20.0
+bg_color = Color(0.19607843, 0.19607843, 0.19607843, 0.49803922)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gp0j0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yegei"]
+bg_color = Color(0.25882354, 0.25882354, 0.25882354, 1)
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xi30k"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gp0j0"]
+bg_color = Color(0.25882354, 0.25882354, 0.25882354, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4vts0"]
+bg_color = Color(0.25882354, 0.25882354, 0.25882354, 1)
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rskh"]
+content_margin_right = 24.0
+bg_color = Color(0.25882354, 0.25882354, 0.25882354, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_color = Color(1, 1, 1, 1)
+
+[node name="SidePanel" type="Panel"]
+custom_minimum_size = Vector2(514, 1440)
+anchors_preset = -1
+anchor_right = 0.20109546
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ismb2")
+script = ExtResource("1_gp0j0")
+metadata/_edit_use_anchors_ = true
+
+[node name="MenuList" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(422, 422)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -211.0
+offset_top = -232.0
+offset_right = 211.0
+offset_bottom = 232.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ListItem_Dashboard" type="Button" parent="MenuList"]
+texture_filter = 1
+custom_minimum_size = Vector2(420, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_h31w6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_raabf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qulkc")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_jfipk")
+toggle_mode = true
+button_pressed = true
+text = "Dashboard"
+icon = ExtResource("1_jfipk")
+
+[node name="VSeparator" type="VSeparator" parent="MenuList"]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_gp0j0")
+
+[node name="ListItem_Quests" type="Button" parent="MenuList"]
+texture_filter = 1
+custom_minimum_size = Vector2(420, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_h31w6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_raabf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qulkc")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_jfipk")
+text = "Quests"
+icon = ExtResource("2_gp0j0")
+
+[node name="VSeparator2" type="VSeparator" parent="MenuList"]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_gp0j0")
+
+[node name="ListItem_Adventurers" type="Button" parent="MenuList"]
+texture_filter = 1
+custom_minimum_size = Vector2(420, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_h31w6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_raabf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qulkc")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_jfipk")
+text = "Adventurers"
+icon = ExtResource("3_xi30k")
+
+[node name="VSeparator3" type="VSeparator" parent="MenuList"]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_gp0j0")
+
+[node name="ListItem_Index" type="Button" parent="MenuList"]
+texture_filter = 1
+custom_minimum_size = Vector2(420, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_h31w6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_raabf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qulkc")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_jfipk")
+text = "Index"
+icon = ExtResource("4_4vts0")
+
+[node name="VSeparator4" type="VSeparator" parent="MenuList"]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_gp0j0")
+
+[node name="ListItem_Options" type="Button" parent="MenuList"]
+texture_filter = 1
+custom_minimum_size = Vector2(420, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_h31w6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_raabf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qulkc")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_jfipk")
+text = "Options"
+icon = ExtResource("5_8rskh")
+
+[node name="Inbox" type="Button" parent="."]
+custom_minimum_size = Vector2(55, 55)
+layout_mode = 0
+offset_left = 55.0
+offset_top = 1326.0
+offset_right = 110.0
+offset_bottom = 1381.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_yegei")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xi30k")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gp0j0")
+icon = ExtResource("6_0hldm")
+icon_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Inbox"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -26.5
+offset_right = 28.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 20
+text = "inbox"
+
+[node name="Header" type="Panel" parent="."]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 0
+offset_left = 514.0
+offset_right = 2556.0
+offset_bottom = 90.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_4vts0")
+
+[node name="BudgetButton" type="Button" parent="Header"]
+texture_filter = 1
+custom_minimum_size = Vector2(160, 90)
+layout_mode = 0
+offset_left = 1882.0
+offset_top = -1.0
+offset_right = 2042.0
+offset_bottom = 89.0
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_8rskh")
+text = "000"
+icon = ExtResource("8_xi30k")
+icon_alignment = 2
