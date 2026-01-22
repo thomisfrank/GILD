@@ -1,8 +1,8 @@
-[gd_scene load_steps=29 format=3 uid="uid://b3fx34kc3sctd"]
+[gd_scene load_steps=28 format=3 uid="uid://b3fx34kc3sctd"]
 
 [ext_resource type="Texture2D" uid="uid://bbgoemfonljlq" path="res://assets/UI/GoldBag.png" id="1_24rmy"]
 [ext_resource type="Script" uid="uid://cjwgdikl6ud8t" path="res://scripts/UI/applicant_card.gd" id="1_43xld"]
-[ext_resource type="Texture2D" uid="uid://dn8bpbpbgt3gd" path="res://assets/images/ImagePlaceholder2.png" id="2_43xld"]
+[ext_resource type="PackedScene" uid="uid://bty5txpnmqa45" path="res://scenes/UI/adventurer_image.tscn" id="3_43xld"]
 [ext_resource type="Texture2D" uid="uid://cmb5ue875cg5e" path="res://assets/UI/Class.png" id="3_kokf1"]
 [ext_resource type="Texture2D" uid="uid://voa10py3hlso" path="res://assets/UI/Personality.png" id="4_5ubku"]
 [ext_resource type="Texture2D" uid="uid://dibcomcew34rh" path="res://assets/UI/Style.png" id="5_v0des"]
@@ -61,9 +61,6 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0oufa"]
-texture = ExtResource("2_43xld")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jmrx8"]
 texture = ExtResource("3_kokf1")
@@ -221,21 +218,12 @@ offset_right = 1230.0
 offset_bottom = 204.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_5hvkl")
 
-[node name="AdventurerImage" type="Panel" parent="AdventurerInfoCard"]
-custom_minimum_size = Vector2(112, 100)
+[node name="AdventurerImage2" parent="AdventurerInfoCard" instance=ExtResource("3_43xld")]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -598.0
-offset_top = -74.5
-offset_right = -437.84
-offset_bottom = 68.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_0oufa")
+anchor_left = 0.013821138
+anchor_top = 0.13300492
+anchor_right = 0.14390244
+anchor_bottom = 0.8374384
 
 [node name="NameSlots" type="HBoxContainer" parent="AdventurerInfoCard"]
 custom_minimum_size = Vector2(423, 40)

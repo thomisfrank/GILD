@@ -1,0 +1,318 @@
+[gd_scene load_steps=33 format=3 uid="uid://bty5txpnmqa45"]
+
+[ext_resource type="Shader" uid="uid://doi20xel0tdmd" path="res://scripts/shaders/guild_card_image.gdshader" id="1_4uv0p"]
+[ext_resource type="Script" uid="uid://bewjybwsnptyn" path="res://scripts/UI/adventurer_image.gd" id="2_0nueh"]
+[ext_resource type="Texture2D" uid="uid://b38hmx5njudus" path="res://assets/Adventurer/body1.png" id="2_5urfq"]
+[ext_resource type="Texture2D" uid="uid://7mla7e3o1agk" path="res://assets/Adventurer/body2.png" id="3_0nueh"]
+[ext_resource type="Texture2D" uid="uid://ypc16ywq62qb" path="res://assets/Adventurer/body3.png" id="4_2fagc"]
+[ext_resource type="Texture2D" uid="uid://cxiq1bxjr2e80" path="res://assets/Adventurer/shirt1.png" id="5_7g3qo"]
+[ext_resource type="Texture2D" uid="uid://btdjhllxm30cv" path="res://assets/Adventurer/shirt2.png" id="6_gb5mm"]
+[ext_resource type="Texture2D" uid="uid://7b7u0i17nc42" path="res://assets/Adventurer/shirt3.png" id="7_epvg4"]
+[ext_resource type="Texture2D" uid="uid://m8pbfwdqp7fv" path="res://assets/Adventurer/shirt4.png" id="8_h02h2"]
+[ext_resource type="Texture2D" uid="uid://66q35i1u7k1a" path="res://assets/Adventurer/shirt5.png" id="9_eglfn"]
+[ext_resource type="Texture2D" uid="uid://dok118jb7ko4p" path="res://assets/Adventurer/shirt6.png" id="10_vv4qo"]
+[ext_resource type="Texture2D" uid="uid://bylr4gy40xug6" path="res://assets/Adventurer/hair1.png" id="11_l58v0"]
+[ext_resource type="Texture2D" uid="uid://cyvcjb6485agu" path="res://assets/Adventurer/hair2.png" id="12_qxde8"]
+[ext_resource type="Texture2D" uid="uid://ce2tnxu8xxmma" path="res://assets/Adventurer/hair3.png" id="13_cppts"]
+[ext_resource type="Texture2D" uid="uid://cg1tq8pngmm0o" path="res://assets/Adventurer/hair4.png" id="14_x0t24"]
+[ext_resource type="Texture2D" uid="uid://dhijx2ay3otjp" path="res://assets/Adventurer/hair5.png" id="15_6jrsn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kftu2"]
+shader = ExtResource("1_4uv0p")
+shader_parameter/speed = 0.0
+shader_parameter/scale = 8.0
+shader_parameter/contrast = 0.966000022135
+shader_parameter/color_deep = Color(0.04, 0.06, 0.18, 1)
+shader_parameter/color_mid = Color(0.1, 0.18, 0.42, 1)
+shader_parameter/color_high = Color(0.14, 0.28, 0.7, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r7ihx"]
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tyv04"]
+texture = ExtResource("2_5urfq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b0v6a"]
+texture = ExtResource("3_0nueh")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4ln2p"]
+texture = ExtResource("4_2fagc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_exygt"]
+texture = ExtResource("5_7g3qo")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_soxco"]
+texture = ExtResource("6_gb5mm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xgkqd"]
+texture = ExtResource("7_epvg4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_obwss"]
+texture = ExtResource("8_h02h2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ikm8s"]
+texture = ExtResource("9_eglfn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j0uvf"]
+texture = ExtResource("10_vv4qo")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_duv53"]
+texture = ExtResource("11_l58v0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rneaf"]
+texture = ExtResource("12_qxde8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8bhf7"]
+texture = ExtResource("13_cppts")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5t8rv"]
+texture = ExtResource("14_x0t24")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nligs"]
+texture = ExtResource("15_6jrsn")
+
+[node name="AdventurerImage" type="Panel"]
+material = SubResource("ShaderMaterial_kftu2")
+custom_minimum_size = Vector2(160, 143)
+anchors_preset = -1
+anchor_right = 0.06266041
+anchor_bottom = 0.099305555
+theme_override_styles/panel = SubResource("StyleBoxFlat_r7ihx")
+script = ExtResource("2_0nueh")
+metadata/_edit_use_anchors_ = true
+
+[node name="body_slot" type="Panel" parent="."]
+custom_minimum_size = Vector2(135, 130)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -63.5
+offset_top = -130.0
+offset_right = 71.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_tyv04")
+
+[node name="body_slot2" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(135, 130)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -63.5
+offset_top = -130.0
+offset_right = 71.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_b0v6a")
+
+[node name="body_slot3" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(135, 130)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -63.5
+offset_top = -130.0
+offset_right = 71.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_4ln2p")
+
+[node name="shirt_slot" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(135, 130)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -79.08
+offset_top = -150.0
+offset_right = 70.92
+offset_bottom = 2.4239807
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_exygt")
+
+[node name="shirt_slot2" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(135, 130)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -79.08
+offset_top = -128.0
+offset_right = 70.92
+offset_bottom = 24.42398
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_soxco")
+
+[node name="shirt_slot3" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(135, 130)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -79.08
+offset_top = -128.0
+offset_right = 70.92
+offset_bottom = 24.42398
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_xgkqd")
+
+[node name="shirt_slot4" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(135, 130)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -64.08
+offset_top = -130.0
+offset_right = 70.92
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_obwss")
+
+[node name="shirt_slot5" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(135, 130)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -64.08
+offset_top = -91.0
+offset_right = 70.92
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_ikm8s")
+
+[node name="shirt_slot6" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(135, 130)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -64.08
+offset_top = -130.0
+offset_right = 70.92
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_j0uvf")
+
+[node name="hair_slot1" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(45, 15)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -38.08
+offset_top = -123.0
+offset_right = 6.919998
+offset_bottom = -108.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_duv53")
+
+[node name="hair_slot2" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(45, 15)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -49.08
+offset_top = -139.0
+offset_right = 24.919998
+offset_bottom = -73.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_rneaf")
+
+[node name="hair_slot3" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(45, 15)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.47502497
+anchor_top = 0.986014
+anchor_right = 0.5240291
+anchor_bottom = 1.034965
+offset_left = -57.08
+offset_top = -128.0
+offset_right = 46.071503
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_8bhf7")
+metadata/_edit_use_anchors_ = true
+
+[node name="hair_slot4" type="Panel" parent="."]
+custom_minimum_size = Vector2(77, 80)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.12846997
+anchor_top = -0.6503497
+anchor_right = 0.99635214
+anchor_bottom = 0.55944055
+offset_left = 51.575752
+offset_top = 93.0
+offset_right = -51.575764
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_5t8rv")
+metadata/_edit_use_anchors_ = true
+
+[node name="hair_slot5" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(45, 15)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.50624377
+anchor_top = 0.9230769
+anchor_right = 0.6051979
+anchor_bottom = 1.2517482
+offset_left = -57.08
+offset_top = -128.0
+offset_right = 46.071503
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_nligs")
+metadata/_edit_use_anchors_ = true
