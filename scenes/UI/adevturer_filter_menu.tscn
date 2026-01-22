@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3 uid="uid://c8ccdm73yexjn"]
+[gd_scene load_steps=38 format=3 uid="uid://c8ccdm73yexjn"]
 
 [ext_resource type="Texture2D" uid="uid://cmb5ue875cg5e" path="res://assets/UI/Class.png" id="1_dbjub"]
 [ext_resource type="Script" uid="uid://1jgrs4vc2t8u" path="res://scripts/UI/adevturer_filter_menu.gd" id="1_yopj1"]
@@ -45,7 +45,7 @@ corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y00g6"]
 content_margin_left = 20.0
-bg_color = Color(0.1584723, 0.1584723, 0.15847233, 1)
+bg_color = Color(0, 0, 0, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -82,6 +82,19 @@ texture = ExtResource("7_u1xh0")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y43xl"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y43xl"]
+content_margin_left = 20.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3cyb7"]
 content_margin_left = 20.0
 content_margin_right = 12.0
@@ -98,7 +111,7 @@ corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xnbt3"]
 content_margin_left = 20.0
-bg_color = Color(0.25882354, 0.25882354, 0.25882354, 1)
+bg_color = Color(0, 0, 0, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -122,6 +135,19 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_06fr8"]
+content_margin_left = 20.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [node name="AdevturerFilterMenu" type="Panel"]
 custom_minimum_size = Vector2(455, 945)
 anchors_preset = 15
@@ -134,7 +160,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_s3uu5")
 script = ExtResource("1_yopj1")
 metadata/_edit_vertical_guides_ = [550.0, 50.0, 463.0]
-metadata/_edit_horizontal_guides_ = [1050.0, 1100.0]
+metadata/_edit_horizontal_guides_ = [1050.0, 1100.0, 769.0, 1171.0]
 
 [node name="MenuList" type="VBoxContainer" parent="."]
 layout_mode = 0
@@ -261,7 +287,7 @@ custom_minimum_size = Vector2(420, 80)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_mxity")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_y00g6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y43xl")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bd1vl")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
 text = "Rank"
@@ -296,7 +322,7 @@ custom_minimum_size = Vector2(420, 80)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_mxity")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_y00g6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_06fr8")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bd1vl")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
 text = "Level"
@@ -331,7 +357,7 @@ custom_minimum_size = Vector2(420, 80)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_mxity")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_y00g6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_06fr8")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bd1vl")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
 text = "Personality"
@@ -441,7 +467,7 @@ custom_minimum_size = Vector2(420, 80)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_mxity")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_y00g6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_06fr8")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bd1vl")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
 text = "Style"
@@ -567,7 +593,7 @@ custom_minimum_size = Vector2(420, 80)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_mxity")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_y00g6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_06fr8")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bd1vl")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_dd602")
 text = "Motivation"
@@ -665,3 +691,12 @@ text = "Benevolence"
 icon = ExtResource("25_iv4bo")
 flat = true
 alignment = 0
+
+[node name="Reset" type="Button" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 461.0
+offset_right = 549.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 20
+text = "RESET"

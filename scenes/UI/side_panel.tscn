@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://dke7dveclkcju"]
+[gd_scene load_steps=21 format=3 uid="uid://dke7dveclkcju"]
 
 [ext_resource type="Script" uid="uid://dlcan3fivdxoh" path="res://scripts/UI/side_panel.gd" id="1_gp0j0"]
 [ext_resource type="Texture2D" uid="uid://ckvwu1jcufyfm" path="res://assets/UI/Dashboard.png" id="1_jfipk"]
@@ -60,6 +60,17 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gp0j0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0hldm"]
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yegei"]
 bg_color = Color(0.25882354, 0.25882354, 0.25882354, 1)
@@ -181,6 +192,37 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_qulkc")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_jfipk")
 text = "Adventurers"
 icon = ExtResource("3_xi30k")
+
+[node name="ApplicantCount" type="Panel" parent="MenuList/ListItem_Adventurers"]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -17.5
+offset_right = -11.0
+offset_bottom = 17.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0hldm")
+
+[node name="CountLabel" type="RichTextLabel" parent="MenuList/ListItem_Adventurers/ApplicantCount"]
+texture_filter = 1
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.028571429
+anchor_top = -0.014285714
+anchor_right = 1.0285715
+anchor_bottom = 0.98571426
+theme_override_font_sizes/normal_font_size = 24
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="VSeparator3" type="VSeparator" parent="MenuList"]
 custom_minimum_size = Vector2(8, 8)

@@ -1,0 +1,472 @@
+[gd_scene load_steps=29 format=3 uid="uid://b3fx34kc3sctd"]
+
+[ext_resource type="Texture2D" uid="uid://bbgoemfonljlq" path="res://assets/UI/GoldBag.png" id="1_24rmy"]
+[ext_resource type="Script" uid="uid://cjwgdikl6ud8t" path="res://scripts/UI/applicant_card.gd" id="1_43xld"]
+[ext_resource type="Texture2D" uid="uid://dn8bpbpbgt3gd" path="res://assets/images/ImagePlaceholder2.png" id="2_43xld"]
+[ext_resource type="Texture2D" uid="uid://cmb5ue875cg5e" path="res://assets/UI/Class.png" id="3_kokf1"]
+[ext_resource type="Texture2D" uid="uid://voa10py3hlso" path="res://assets/UI/Personality.png" id="4_5ubku"]
+[ext_resource type="Texture2D" uid="uid://dibcomcew34rh" path="res://assets/UI/Style.png" id="5_v0des"]
+[ext_resource type="Texture2D" uid="uid://cwkmjjmimf2vn" path="res://assets/UI/Motivation.png" id="6_y8c7u"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hd5pm"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1l25k"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uwflb"]
+texture = ExtResource("1_24rmy")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c83gq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ea3a"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ltwqb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hqxup"]
+bg_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 18.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5hvkl"]
+bg_color = Color(0.15686275, 0.15686275, 0.15686275, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0oufa"]
+texture = ExtResource("2_43xld")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jmrx8"]
+texture = ExtResource("3_kokf1")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sshva"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1r62s"]
+bg_color = Color(0.15686275, 0.15686275, 0.15686275, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hvpo4"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xukhw"]
+texture = ExtResource("4_5ubku")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_16lps"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ro6nr"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wi06c"]
+texture = ExtResource("5_v0des")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ngo0k"]
+texture = ExtResource("6_y8c7u")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ae2yr"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7gfpe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uaosu"]
+bg_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="ApplicantCard" type="Control"]
+custom_minimum_size = Vector2(1230, 335)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_43xld")
+
+[node name="EconmicCard" type="Panel" parent="."]
+custom_minimum_size = Vector2(133, 145)
+layout_mode = 0
+offset_top = 181.0
+offset_right = 1230.0
+offset_bottom = 326.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hd5pm")
+
+[node name="AdvntuererCosts" type="HBoxContainer" parent="EconmicCard"]
+custom_minimum_size = Vector2(1200, 85)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -603.5
+offset_top = -36.5
+offset_right = 603.5
+offset_bottom = 48.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RetainerFee" type="HBoxContainer" parent="EconmicCard/AdvntuererCosts"]
+custom_minimum_size = Vector2(230, 40)
+layout_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="RetainerFee" type="RichTextLabel" parent="EconmicCard/AdvntuererCosts/RetainerFee"]
+custom_minimum_size = Vector2(175, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/normal_font_size = 28
+text = "Retainer Fee"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="EconmicCard/AdvntuererCosts/RetainerFee"]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_1l25k")
+
+[node name="RetainerValue" type="RichTextLabel" parent="EconmicCard/AdvntuererCosts/RetainerFee"]
+custom_minimum_size = Vector2(60, 40)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 28
+text = "000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BagIcon" type="Panel" parent="EconmicCard/AdvntuererCosts/RetainerFee"]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_uwflb")
+
+[node name="HSeparator" type="HSeparator" parent="EconmicCard/AdvntuererCosts"]
+custom_minimum_size = Vector2(477, 43)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_c83gq")
+
+[node name="Buttons" type="HBoxContainer" parent="EconmicCard/AdvntuererCosts"]
+custom_minimum_size = Vector2(405, 85)
+layout_mode = 2
+
+[node name="RejectButton" type="Button" parent="EconmicCard/AdvntuererCosts/Buttons"]
+custom_minimum_size = Vector2(180, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_8ea3a")
+text = "Reject"
+
+[node name="HSeparator" type="HSeparator" parent="EconmicCard/AdvntuererCosts/Buttons"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ltwqb")
+
+[node name="HireButton" type="Button" parent="EconmicCard/AdvntuererCosts/Buttons"]
+custom_minimum_size = Vector2(180, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_hqxup")
+text = "Hire
+000"
+icon = ExtResource("1_24rmy")
+
+[node name="AdventurerInfoCard" type="Panel" parent="."]
+custom_minimum_size = Vector2(1133, 150)
+layout_mode = 0
+offset_top = 1.0
+offset_right = 1230.0
+offset_bottom = 204.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5hvkl")
+
+[node name="AdventurerImage" type="Panel" parent="AdventurerInfoCard"]
+custom_minimum_size = Vector2(112, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -598.0
+offset_top = -74.5
+offset_right = -437.84
+offset_bottom = 68.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_0oufa")
+
+[node name="NameSlots" type="HBoxContainer" parent="AdventurerInfoCard"]
+custom_minimum_size = Vector2(423, 40)
+layout_mode = 0
+offset_left = 217.0
+offset_top = 26.0
+offset_right = 640.0
+offset_bottom = 66.0
+
+[node name="AdventurerName" type="RichTextLabel" parent="AdventurerInfoCard/NameSlots"]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+text = "Name"
+
+[node name="AdventurerSurname" type="RichTextLabel" parent="AdventurerInfoCard/NameSlots"]
+custom_minimum_size = Vector2(150, 40)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+text = "Surname"
+
+[node name="AdventurerTitle" type="RichTextLabel" parent="AdventurerInfoCard/NameSlots"]
+custom_minimum_size = Vector2(165, 40)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+text = "Title"
+
+[node name="ClassSlot" type="HBoxContainer" parent="AdventurerInfoCard"]
+custom_minimum_size = Vector2(125, 30)
+layout_mode = 0
+offset_left = 218.0
+offset_top = 67.0
+offset_right = 345.0
+offset_bottom = 107.0
+
+[node name="ClassIcon" type="Panel" parent="AdventurerInfoCard/ClassSlot"]
+texture_filter = 1
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_jmrx8")
+
+[node name="HSeparator" type="HSeparator" parent="AdventurerInfoCard/ClassSlot"]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_sshva")
+
+[node name="ClassLabel" type="RichTextLabel" parent="AdventurerInfoCard/ClassSlot"]
+texture_filter = 1
+custom_minimum_size = Vector2(88, 30)
+layout_mode = 2
+text = "Class"
+vertical_alignment = 1
+
+[node name="Skill_Item_Slots" type="HBoxContainer" parent="AdventurerInfoCard"]
+custom_minimum_size = Vector2(320, 50)
+layout_mode = 0
+offset_left = 216.0
+offset_top = 123.0
+offset_right = 536.0
+offset_bottom = 173.0
+
+[node name="Skill_Item_Slot" type="Panel" parent="AdventurerInfoCard/Skill_Item_Slots"]
+custom_minimum_size = Vector2(145, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1r62s")
+
+[node name="Skill_Item_Label" type="RichTextLabel" parent="AdventurerInfoCard/Skill_Item_Slots/Skill_Item_Slot"]
+custom_minimum_size = Vector2(145, 50)
+layout_mode = 0
+offset_right = 144.0
+offset_bottom = 50.0
+text = "Skill | Item"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="AdventurerInfoCard/Skill_Item_Slots"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_hvpo4")
+
+[node name="Skill_Item_Slot2" type="Panel" parent="AdventurerInfoCard/Skill_Item_Slots"]
+custom_minimum_size = Vector2(145, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1r62s")
+
+[node name="Skill_Item_Label" type="RichTextLabel" parent="AdventurerInfoCard/Skill_Item_Slots/Skill_Item_Slot2"]
+custom_minimum_size = Vector2(145, 50)
+layout_mode = 0
+offset_right = 144.0
+offset_bottom = 50.0
+text = "Skill | Item"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SynergySlots" type="VBoxContainer" parent="AdventurerInfoCard"]
+layout_mode = 0
+offset_left = 616.0
+offset_top = 28.0
+offset_right = 811.0
+offset_bottom = 174.0
+
+[node name="PersonalitySlot" type="HBoxContainer" parent="AdventurerInfoCard/SynergySlots"]
+custom_minimum_size = Vector2(195, 40)
+layout_mode = 2
+
+[node name="PersonalityIcon" type="Panel" parent="AdventurerInfoCard/SynergySlots/PersonalitySlot"]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_xukhw")
+
+[node name="HSeparator" type="HSeparator" parent="AdventurerInfoCard/SynergySlots/PersonalitySlot"]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_16lps")
+
+[node name="PersonalityLabel" type="RichTextLabel" parent="AdventurerInfoCard/SynergySlots/PersonalitySlot"]
+custom_minimum_size = Vector2(135, 40)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "Personality"
+vertical_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="AdventurerInfoCard/SynergySlots"]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ro6nr")
+
+[node name="StyleSlot" type="HBoxContainer" parent="AdventurerInfoCard/SynergySlots"]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+
+[node name="StyleIcon" type="Panel" parent="AdventurerInfoCard/SynergySlots/StyleSlot"]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_wi06c")
+
+[node name="HSeparator" type="HSeparator" parent="AdventurerInfoCard/SynergySlots/StyleSlot"]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_16lps")
+
+[node name="StyleLabel" type="RichTextLabel" parent="AdventurerInfoCard/SynergySlots/StyleSlot"]
+custom_minimum_size = Vector2(135, 40)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "Style"
+vertical_alignment = 1
+
+[node name="VSeparator2" type="VSeparator" parent="AdventurerInfoCard/SynergySlots"]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ro6nr")
+
+[node name="MotivationSlot" type="HBoxContainer" parent="AdventurerInfoCard/SynergySlots"]
+custom_minimum_size = Vector2(195, 40)
+layout_mode = 2
+
+[node name="MotivationIcon" type="Panel" parent="AdventurerInfoCard/SynergySlots/MotivationSlot"]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ngo0k")
+
+[node name="HSeparator" type="HSeparator" parent="AdventurerInfoCard/SynergySlots/MotivationSlot"]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_16lps")
+
+[node name="MotivationLabel" type="RichTextLabel" parent="AdventurerInfoCard/SynergySlots/MotivationSlot"]
+custom_minimum_size = Vector2(135, 40)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "Motivation"
+vertical_alignment = 1
+
+[node name="PowerSlots" type="HBoxContainer" parent="AdventurerInfoCard"]
+custom_minimum_size = Vector2(340, 145)
+layout_mode = 0
+offset_left = 879.0
+offset_top = 26.0
+offset_right = 1216.0
+offset_bottom = 170.0
+
+[node name="AdventurerRank" type="Panel" parent="AdventurerInfoCard/PowerSlots"]
+custom_minimum_size = Vector2(160, 145)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ae2yr")
+
+[node name="RankLabel" type="RichTextLabel" parent="AdventurerInfoCard/PowerSlots/AdventurerRank"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -70.5
+offset_right = 80.0
+offset_bottom = 70.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 64
+text = "F"
+horizontal_alignment = 1
+vertical_alignment = 1
+justification_flags = 162
+
+[node name="HSeparator" type="HSeparator" parent="AdventurerInfoCard/PowerSlots"]
+custom_minimum_size = Vector2(9, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7gfpe")
+
+[node name="AdventurerLevel" type="Panel" parent="AdventurerInfoCard/PowerSlots"]
+custom_minimum_size = Vector2(160, 145)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uaosu")
+
+[node name="LevelLabel" type="RichTextLabel" parent="AdventurerInfoCard/PowerSlots/AdventurerLevel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.08008
+offset_top = -70.5
+offset_right = 79.91992
+offset_bottom = 70.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 64
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+justification_flags = 162
