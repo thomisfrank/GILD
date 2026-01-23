@@ -21,6 +21,7 @@ extends Panel
 	$hair_slot5,
 ]
 @onready var _rng := RandomNumberGenerator.new()
+var _appearance := {}
 
 const _PALETTES := [
 	{
@@ -44,13 +45,27 @@ const _PALETTES := [
 func _ready() -> void:
 	_rng.randomize()
 	_make_material_unique()
-	_reveal_one_per_slot()
-	_apply_random_palette()
+	if _appearance.is_empty():
+		_reveal_one_per_slot()
+		_apply_random_palette()
+	else:
+		_apply_appearance(_appearance)
 
 func _reveal_one_per_slot() -> void:
 	_set_random_visible(body_slots)
 	_set_random_visible(shirt_slots)
 	_set_random_visible(hair_slots)
+
+func apply_appearance(appearance: Dictionary) -> void:
+	_appearance = appearance
+	_make_material_unique()
+	_apply_appearance(_appearance)
+
+func _apply_appearance(appearance: Dictionary) -> void:
+	_set_visible_index(body_slots, int(appearance.get("body_index", 0)))
+	_set_visible_index(shirt_slots, int(appearance.get("shirt_index", 0)))
+	_set_visible_index(hair_slots, int(appearance.get("hair_index", 0)))
+	_apply_palette_index(int(appearance.get("palette_index", 0)))
 
 func _set_random_visible(slots: Array[CanvasItem]) -> void:
 	if slots.is_empty():
@@ -60,6 +75,14 @@ func _set_random_visible(slots: Array[CanvasItem]) -> void:
 	var index = _rng.randi_range(0, slots.size() - 1)
 	slots[index].visible = true
 
+func _set_visible_index(slots: Array[CanvasItem], index: int) -> void:
+	if slots.is_empty():
+		return
+	for slot in slots:
+		slot.visible = false
+	var clamped_index = clamp(index, 0, slots.size() - 1)
+	slots[clamped_index].visible = true
+
 func _apply_random_palette() -> void:
 	var shader_material := material as ShaderMaterial
 	if shader_material == null:
@@ -67,6 +90,18 @@ func _apply_random_palette() -> void:
 	if _PALETTES.is_empty():
 		return
 	var palette = _PALETTES[_rng.randi_range(0, _PALETTES.size() - 1)]
+	shader_material.set_shader_parameter("color_deep", palette["deep"])
+	shader_material.set_shader_parameter("color_mid", palette["mid"])
+	shader_material.set_shader_parameter("color_high", palette["high"])
+
+func _apply_palette_index(index: int) -> void:
+	var shader_material := material as ShaderMaterial
+	if shader_material == null:
+		return
+	if _PALETTES.is_empty():
+		return
+	var clamped_index = clamp(index, 0, _PALETTES.size() - 1)
+	var palette = _PALETTES[clamped_index]
 	shader_material.set_shader_parameter("color_deep", palette["deep"])
 	shader_material.set_shader_parameter("color_mid", palette["mid"])
 	shader_material.set_shader_parameter("color_high", palette["high"])
@@ -82,5 +117,5 @@ func _make_material_unique() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass

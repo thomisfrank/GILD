@@ -12,6 +12,7 @@ extends Panel
 @onready var filter_menu = $AdevturerFilterMenu
 
 const PAGE_SIZE := 3
+const RANK_ORDER := ["F", "E", "D", "C", "B", "A", "S", "SS", "SSS"]
 
 var applicants: Array = []
 var current_page := 0
@@ -24,19 +25,21 @@ func _ready() -> void:
 	_setup_navigation()
 	if filter_menu != null and filter_menu.has_signal("filter_changed"):
 		filter_menu.filter_changed.connect(_on_filter_changed)
-	generate_applicants(randi_range(2, 5))
+	_generate_daily_applicants()
+	GameData.day_changed.connect(_on_day_changed)
 	set_process_unhandled_input(true)
 
-func generate_applicants(amount: int) -> void:
+func generate_applicants(amount: int, clear_existing: bool = true) -> void:
 	if card_scene == null:
 		push_error("Applicant card scene is not assigned.")
 		return
-	applicants.clear()
-	GameData.recruitment_pool.clear()
+	if clear_existing:
+		applicants.clear()
+		GameData.recruitment_pool.clear()
 	for i in range(amount):
 		var adventurer = Adventurer.new()
 		adventurer.class_type = _random_key_from_array(Adventurer.CLASS_TYPES)
-		adventurer.rank = _random_key_from_dict(Adventurer.RANK_POWER_VALUES)
+		adventurer.rank = _random_rank_for_gr()
 		adventurer.level = _random_level_for_rank(adventurer.rank)
 		adventurer.personality = _random_key_from_dict(Adventurer.PERSONALITY_POWER_VALUES)
 		adventurer.style = _random_key_from_dict(Adventurer.STYLE_POWER_VALUES)
@@ -46,22 +49,34 @@ func generate_applicants(amount: int) -> void:
 		adventurer.title = _random_title_for_rank(adventurer.rank)
 		var applicable_skills: Array[String] = []
 		_assign_skills_for_adventurer(adventurer, applicable_skills)
+		_assign_appearance(adventurer)
 		adventurer.retainer_fee = adventurer.get_retainer_fee(applicable_skills)
 		adventurer.recruitment_fee = adventurer.get_recruitment_fee(applicable_skills)
 		GameData.recruitment_pool.append(adventurer)
-		applicants.append({
-			"adventurer": adventurer,
-			"skills": applicable_skills
-		})
 	current_page = 0
-	_render_page()
-	_refresh_pagination()
-	_update_applicants_label()
 	_update_roster_count()
 	GameData.notify_recruitment_pool_changed()
 	if filter_menu != null and filter_menu.has_method("get_filter_data"):
 		current_filters = filter_menu.get_filter_data()
-		_apply_filters()
+	_apply_filters()
+
+func _on_day_changed(_day: int, _cycle: int) -> void:
+	_generate_daily_applicants()
+
+func _generate_daily_applicants() -> void:
+	if card_scene == null:
+		return
+	var caps = GameData.get_daily_caps_for_gr()
+	var max_total = int(caps["max_total"])
+	var max_per_day = int(caps["max_per_day"])
+	var min_per_day = int(caps["min_per_day"])
+	var available = max_total - GameData.recruitment_pool.size()
+	if available <= 0:
+		return
+	var max_spawn = min(max_per_day, available)
+	var min_spawn = min(min_per_day, max_spawn)
+	var spawn = max_spawn if min_spawn == max_spawn else randi_range(min_spawn, max_spawn)
+	generate_applicants(spawn, false)
 
 func _setup_navigation() -> void:
 	nav_page_active_template.visible = false
@@ -175,6 +190,14 @@ func _random_key_from_dict(values: Dictionary) -> String:
 	var keys = values.keys()
 	return keys[randi_range(0, keys.size() - 1)]
 
+func _random_rank_for_gr() -> String:
+	var max_rank = GameData.get_max_rank_for_gr()
+	var max_index = RANK_ORDER.find(max_rank)
+	if max_index == -1:
+		max_index = 0
+	var allowed_ranks = RANK_ORDER.slice(0, max_index + 1)
+	return allowed_ranks[randi_range(0, allowed_ranks.size() - 1)]
+
 func _random_key_from_array(values: Array) -> String:
 	return values[randi_range(0, values.size() - 1)]
 
@@ -258,6 +281,12 @@ func _assign_skills_for_adventurer(adventurer: Adventurer, applicable_skills: Ar
 			adventurer.skill_two_size = entry["size"]
 			applicable_skills.append(adventurer.skill_two_size)
 
+func _assign_appearance(adventurer: Adventurer) -> void:
+	adventurer.body_index = randi_range(0, Adventurer.BODY_VARIANTS - 1)
+	adventurer.shirt_index = randi_range(0, Adventurer.SHIRT_VARIANTS - 1)
+	adventurer.hair_index = randi_range(0, Adventurer.HAIR_VARIANTS - 1)
+	adventurer.palette_index = randi_range(0, Adventurer.PALETTE_VARIANTS - 1)
+
 func refresh_ui(pool: Array[Adventurer]) -> void:
 	applicants.clear()
 	for adventurer in pool:
@@ -297,6 +326,7 @@ func hire_applicant(adventurer: Adventurer, fee: int) -> void:
 	GameData.spend_gp(fee)
 	_apply_filters()
 	_update_roster_count()
+	GameData.notify_active_roster_changed()
 
 func _on_filter_changed(filter_data: Dictionary) -> void:
 	current_filters = filter_data

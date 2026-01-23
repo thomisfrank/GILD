@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://dke7dveclkcju"]
+[gd_scene load_steps=25 format=3 uid="uid://dke7dveclkcju"]
 
 [ext_resource type="Script" uid="uid://dlcan3fivdxoh" path="res://scripts/UI/side_panel.gd" id="1_gp0j0"]
 [ext_resource type="Texture2D" uid="uid://ckvwu1jcufyfm" path="res://assets/UI/Dashboard.png" id="1_jfipk"]
@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://bihaq7x058xwk" path="res://assets/UI/Options.png" id="5_8rskh"]
 [ext_resource type="Texture2D" uid="uid://dge24rn1et0io" path="res://assets/UI/Inbox.png" id="6_0hldm"]
 [ext_resource type="Texture2D" uid="uid://bbgoemfonljlq" path="res://assets/UI/GoldBag.png" id="8_xi30k"]
+[ext_resource type="Texture2D" uid="uid://duknljlja2bw6" path="res://assets/UI/Calendar.png" id="9_4vts0"]
+[ext_resource type="Texture2D" uid="uid://cjjsfispltilu" path="res://assets/UI/reputation.png" id="9_8rskh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ismb2"]
 bg_color = Color(0.25882354, 0.25882354, 0.25882354, 1)
@@ -119,6 +121,23 @@ border_width_top = 2
 border_width_right = 2
 border_color = Color(1, 1, 1, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gbl7d"]
+content_margin_right = 24.0
+bg_color = Color(0.25882354, 0.25882354, 0.25882354, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n6d5o"]
+content_margin_left = 25.0
+bg_color = Color(0.1584723, 0.1584723, 0.15847233, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
 [node name="SidePanel" type="Panel"]
 custom_minimum_size = Vector2(514, 1440)
 anchors_preset = -1
@@ -202,9 +221,9 @@ anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -46.0
-offset_top = -17.5
+offset_top = -18.0
 offset_right = -11.0
-offset_bottom = 17.5
+offset_bottom = 17.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0hldm")
@@ -271,7 +290,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_gp0j0")
 icon = ExtResource("6_0hldm")
 icon_alignment = 1
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Inbox"]
+[node name="Label" type="RichTextLabel" parent="Inbox"]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 7
@@ -301,11 +320,78 @@ texture_filter = 1
 custom_minimum_size = Vector2(160, 90)
 layout_mode = 0
 offset_left = 1882.0
-offset_top = -1.0
+offset_top = -2.0
 offset_right = 2042.0
-offset_bottom = 89.0
+offset_bottom = 88.0
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_8rskh")
 text = "000"
 icon = ExtResource("8_xi30k")
 icon_alignment = 2
+
+[node name="ReputationButton" type="Button" parent="Header"]
+texture_filter = 1
+custom_minimum_size = Vector2(160, 90)
+layout_mode = 0
+offset_left = 1666.0
+offset_top = -2.0
+offset_right = 1884.0
+offset_bottom = 88.0
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_gbl7d")
+text = "F | 5"
+icon = ExtResource("9_8rskh")
+icon_alignment = 2
+
+[node name="CalendarButton" type="Button" parent="Header"]
+texture_filter = 1
+custom_minimum_size = Vector2(160, 90)
+layout_mode = 0
+offset_left = 1149.0
+offset_top = -2.0
+offset_right = 1668.0
+offset_bottom = 88.0
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_n6d5o")
+text = "Cycle 01 | Day 01"
+icon = ExtResource("9_4vts0")
+
+[node name="HourLabel" type="RichTextLabel" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.0034722222
+anchor_bottom = 0.0034722222
+offset_left = 369.0
+offset_top = 1348.0
+offset_right = 475.0
+offset_bottom = 1384.0
+theme_override_font_sizes/normal_font_size = 24
+text = "12:00 PM"
+metadata/_edit_use_anchors_ = true
+
+[node name="SpendingLabel" type="RichTextLabel" parent="."]
+visible = false
+custom_minimum_size = Vector2(105, 70)
+layout_mode = 0
+offset_left = 2414.0
+offset_top = 31.999989
+offset_right = 2521.0
+offset_bottom = 101.999985
+rotation = 0.13962634
+theme_override_colors/default_color = Color(0.7466818, 4.464127e-05, 0.11792343, 1)
+theme_override_font_sizes/normal_font_size = 48
+text = "-000"
+
+[node name="GainingLabel" type="RichTextLabel" parent="."]
+visible = false
+custom_minimum_size = Vector2(105, 70)
+layout_mode = 0
+offset_left = 2387.9998
+offset_top = 44.000008
+offset_right = 2494.9998
+offset_bottom = 114.00001
+rotation = -0.13962634
+theme_override_colors/default_color = Color(0, 0.5647059, 0.1764706, 1)
+theme_override_font_sizes/normal_font_size = 48
+text = "-000"

@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://3nwtec55imyi"]
+[gd_scene load_steps=5 format=3 uid="uid://3nwtec55imyi"]
 
 [ext_resource type="PackedScene" uid="uid://dke7dveclkcju" path="res://scenes/UI/side_panel.tscn" id="1_yd8kv"]
+[ext_resource type="PackedScene" uid="uid://d18lgcg63nnay" path="res://scenes/UI/quests.tscn" id="2_uaf1y"]
 [ext_resource type="PackedScene" uid="uid://cmkrtaq8t63lk" path="res://scenes/UI/dashboard.tscn" id="3_yd8kv"]
 [ext_resource type="PackedScene" uid="uid://d3yk3uqq626q1" path="res://scenes/UI/adventuers_recruitment.tscn" id="4_uaf1y"]
 
@@ -8,8 +9,7 @@
 
 [node name="BG" type="ColorRect" parent="."]
 custom_minimum_size = Vector2(2560, 1440)
-offset_left = -4.0
-offset_right = 2556.0
+offset_right = 2560.0
 offset_bottom = 1440.0
 color = Color(0.07082722, 0.07082721, 0.07082724, 1)
 
@@ -19,6 +19,19 @@ offset_left = 506.0
 offset_top = 89.0
 offset_right = 2556.0
 offset_bottom = 1439.0001
+
+[node name="Quests" parent="." instance=ExtResource("2_uaf1y")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 506.0
+offset_top = 90.0
+offset_right = 2556.0
+offset_bottom = 1440.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Adventurers" parent="." instance=ExtResource("4_uaf1y")]
 visible = false

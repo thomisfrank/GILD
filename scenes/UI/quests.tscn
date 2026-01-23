@@ -1,0 +1,286 @@
+[gd_scene load_steps=12 format=3 uid="uid://d18lgcg63nnay"]
+
+[ext_resource type="Texture2D" uid="uid://dw180mtys53es" path="res://assets/UI/left.png" id="2_7uako"]
+[ext_resource type="Texture2D" uid="uid://v36l2yrkeed3" path="res://assets/UI/right2.png" id="3_76up5"]
+[ext_resource type="PackedScene" uid="uid://bdd1vgwsbtmxv" path="res://scenes/UI/quest_card.tscn" id="4_fj501"]
+[ext_resource type="PackedScene" uid="uid://c3gpepmmgu2r" path="res://scenes/UI/roster_pick_panel.tscn" id="5_76up5"]
+[ext_resource type="Script" uid="uid://cicbx52u6quce" path="res://scripts/UI/quests.gd" id="5_quests"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dc07n"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxfsd"]
+bg_color = Color(0.15686275, 0.15686275, 0.15686275, 0.47843137)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7uako"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r346p"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ytvkk"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p80k7"]
+
+[node name="Quests" type="Panel"]
+custom_minimum_size = Vector2(2050, 1350)
+offset_top = -2.0
+offset_right = 2050.0
+offset_bottom = 1348.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dc07n")
+script = ExtResource("5_quests")
+card_scene = ExtResource("4_fj501")
+metadata/_edit_vertical_guides_ = [100.0, 1950.0]
+
+[node name="Nav" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(650, 45)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -325.0
+offset_top = 41.0
+offset_right = 325.0
+offset_bottom = 86.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+
+[node name="NavOption_Request" type="Button" parent="Nav"]
+custom_minimum_size = Vector2(190, 42)
+layout_mode = 2
+flat = true
+
+[node name="Request" type="RichTextLabel" parent="Nav/NavOption_Request"]
+texture_filter = 1
+custom_minimum_size = Vector2(190, 42)
+layout_mode = 0
+offset_right = 169.0
+offset_bottom = 42.0
+theme_override_font_sizes/normal_font_size = 28
+text = "Request"
+horizontal_alignment = 1
+
+[node name="Indicator" type="ColorRect" parent="Nav/NavOption_Request/Request"]
+layout_mode = 0
+offset_top = 34.0
+offset_right = 190.0
+offset_bottom = 41.0
+
+[node name="Counter" type="Panel" parent="Nav/NavOption_Request/Request"]
+layout_mode = 0
+offset_left = 157.0
+offset_right = 191.0
+offset_bottom = 34.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qxfsd")
+
+[node name="Count" type="RichTextLabel" parent="Nav/NavOption_Request/Request/Counter"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 34.0
+offset_bottom = 34.0
+theme_override_font_sizes/normal_font_size = 24
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Nav"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7uako")
+
+[node name="NavOption_Active" type="Button" parent="Nav"]
+custom_minimum_size = Vector2(170, 42)
+layout_mode = 2
+flat = true
+
+[node name="Active" type="RichTextLabel" parent="Nav/NavOption_Active"]
+texture_filter = 1
+custom_minimum_size = Vector2(170, 42)
+layout_mode = 0
+offset_right = 169.0
+offset_bottom = 42.0
+theme_override_font_sizes/normal_font_size = 28
+text = "Active"
+horizontal_alignment = 1
+
+[node name="Indicator" type="ColorRect" parent="Nav/NavOption_Active/Active"]
+visible = false
+layout_mode = 0
+offset_top = 34.0
+offset_right = 169.0
+offset_bottom = 41.0
+
+[node name="Counter" type="Panel" parent="Nav/NavOption_Active/Active"]
+layout_mode = 0
+offset_left = 134.0
+offset_right = 168.0
+offset_bottom = 34.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qxfsd")
+
+[node name="Count" type="RichTextLabel" parent="Nav/NavOption_Active/Active/Counter"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 34.0
+offset_bottom = 34.0
+theme_override_font_sizes/normal_font_size = 24
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="Nav"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7uako")
+
+[node name="NavOption_Completed" type="Button" parent="Nav"]
+custom_minimum_size = Vector2(170, 42)
+layout_mode = 2
+flat = true
+
+[node name="Completed" type="RichTextLabel" parent="Nav/NavOption_Completed"]
+texture_filter = 1
+custom_minimum_size = Vector2(230, 42)
+layout_mode = 0
+offset_right = 169.0
+offset_bottom = 42.0
+theme_override_font_sizes/normal_font_size = 28
+text = "Completed"
+horizontal_alignment = 1
+
+[node name="Indicator" type="ColorRect" parent="Nav/NavOption_Completed/Completed"]
+visible = false
+layout_mode = 0
+offset_top = 34.0
+offset_right = 169.0
+offset_bottom = 41.0
+
+[node name="Counter" type="Panel" parent="Nav/NavOption_Completed/Completed"]
+layout_mode = 0
+offset_left = 197.0
+offset_right = 231.0
+offset_bottom = 34.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qxfsd")
+
+[node name="Count" type="RichTextLabel" parent="Nav/NavOption_Completed/Completed/Counter"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 34.0
+offset_bottom = 34.0
+theme_override_font_sizes/normal_font_size = 24
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Nav2" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(0.019, 55)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -922.5
+offset_top = -89.0
+offset_right = 922.5
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="left" type="Button" parent="Nav2"]
+custom_minimum_size = Vector2(55, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_r346p")
+icon = ExtResource("2_7uako")
+icon_alignment = 1
+
+[node name="pg1" type="Button" parent="Nav2"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_ytvkk")
+text = "1"
+
+[node name="pg2" type="Button" parent="Nav2"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_r346p")
+text = "2"
+
+[node name="pg3" type="Button" parent="Nav2"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_r346p")
+text = "3"
+
+[node name="right" type="Button" parent="Nav2"]
+custom_minimum_size = Vector2(55, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_r346p")
+icon = ExtResource("3_76up5")
+icon_alignment = 1
+
+[node name="Request" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(1850, 1100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -925.0
+offset_top = -529.0
+offset_right = 925.0
+offset_bottom = 571.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="QuestCard" parent="Request" instance=ExtResource("4_fj501")]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="VSeparator" type="VSeparator" parent="Request"]
+custom_minimum_size = Vector2(4, 21)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_p80k7")
+
+[node name="RosterPickPanel" parent="." instance=ExtResource("5_76up5")]
+visible = false
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 700.0
+offset_top = 0.0
+offset_right = 2059.0
+offset_bottom = 1350.0
+grow_horizontal = 1
+grow_vertical = 1

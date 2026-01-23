@@ -15,12 +15,22 @@ var skill_one = "Skill_Item_Label"
 var skill_two = "Skill_Item_Label2"
 var skill_one_size = ""
 var skill_two_size = ""
+var quests_completed = 0
+var quests_completed_since_level = 0
+var body_index = 0
+var shirt_index = 0
+var hair_index = 0
+var palette_index = 0
 var retainer_fee = "retainer_fee"
 var recruitment_fee = "recruitment_fee"
 
 const CLASS_TYPES := ["Warrior", "Ranger", "Sneak", "Caster"]
 const LEVEL_MIN := 1
 const LEVEL_MAX := 50
+const BODY_VARIANTS := 3
+const SHIRT_VARIANTS := 6
+const HAIR_VARIANTS := 5
+const PALETTE_VARIANTS := 3
 const ADVENTURER_NAMES := ["Yoniq", "Billy", "Sam", "Ash"]
 const ADVENTURER_SURNAMES := ["Shortwood", "Wandwaver", "Stronghand", "Black"]
 const ADVENTURER_TITLES := [", The Brave", "Protector", ", The Loner", ", The Friendly"]
@@ -95,69 +105,50 @@ const SKILL_IMPACT_MULTIPLIERS := {
 	"Large": 4.0
 }
 
-const RETAINER_SKILL_GP_VALUES := {
-	"Small": 2,
-	"Big": 4,
-	"Large": 6
-}
-
-const RETAINER_RANK_GP_VALUES := {
-	"F": 2,
-	"E": 4,
-	"D": 6,
-	"C": 8,
-	"B": 10,
-	"A": 12,
-	"S": 16,
-	"SS": 18,
-	"SSS": 20
-}
-
-const RETAINER_LEVEL_TIER_GP_VALUES := [ #Adding to adventurer power
-	{"min": 1, "max": 10, "gp": 2},
-	{"min": 11, "max": 20, "gp": 4},
-	{"min": 21, "max": 30, "gp": 6},
-	{"min": 31, "max": 40, "gp": 8},
-	{"min": 41, "max": 50, "gp": 10}
-]
-
-const RETAINER_PERSONALITY_GP_VALUES := {
-	"Cheerful": 2,
-	"Irritable": 4,
-	"Melancholic": 6,
-	"Calm": 8
-}
-
-const RETAINER_STYLE_GP_VALUES := {
-	"Distant": 2,
-	"Inflexible": 4,
-	"Cooperative": 6,
-	"Supportive": 8,
-	"Coordinating": 10
-}
-
-const RETAINER_MOTIVATION_GP_VALUES := {
-	"Fame": 8,
-	"Greed": 6,
-	"Ego": 4,
-	"Benevolence": 2
+const RETAINER_RANK_GP_RANGES := {
+	"F": {"min": 50, "max": 50},
+	"E": {"min": 50, "max": 100},
+	"D": {"min": 100, "max": 100},
+	"C": {"min": 150, "max": 150},
+	"B": {"min": 300, "max": 300},
+	"A": {"min": 500, "max": 500},
+	"S": {"min": 750, "max": 750},
+	"SS": {"min": 1000, "max": 1000},
+	"SSS": {"min": 2500, "max": 2500}
 }
 
 func calculate_adventurer_power() -> int:
 	var rank_value = RANK_POWER_VALUES.get(rank, 0)
 	var level_value = int(level)
-	return rank_value + (2 * level_value)
+	var personality_value = PERSONALITY_POWER_VALUES.get(personality, 0)
+	var style_value = STYLE_POWER_VALUES.get(style, 0)
+	var motivation_value = MOTIVATION_POWER_VALUES.get(motivation, 0)
+	return rank_value + (2 * level_value) + personality_value + style_value + motivation_value
+
+func record_quest_completed() -> void:
+	quests_completed += 1
+	quests_completed_since_level += 1
+	var threshold = _get_level_up_threshold(int(level))
+	if threshold <= 0:
+		return
+	if quests_completed_since_level >= threshold:
+		level = min(int(level) + 1, LEVEL_MAX)
+		quests_completed_since_level = 0
+
+func _get_level_up_threshold(current_level: int) -> int:
+	if current_level <= 5:
+		return 3
+	if current_level <= 39:
+		return 5
+	return 8
 
 func calculate_retainer_fee(applicable_skills: Array[String]) -> int:
-	var rank_value = RETAINER_RANK_GP_VALUES.get(rank, 0)
-	var level_value = _get_level_tier_value(RETAINER_LEVEL_TIER_GP_VALUES, int(level))
-	var personality_value = RETAINER_PERSONALITY_GP_VALUES.get(personality, 0)
-	var style_value = RETAINER_STYLE_GP_VALUES.get(style, 0)
-	var motivation_value = RETAINER_MOTIVATION_GP_VALUES.get(motivation, 0)
-	var skills_value = _sum_skill_values(applicable_skills, RETAINER_SKILL_GP_VALUES)
-	var base = rank_value + skills_value + level_value + style_value + personality_value + motivation_value
-	var raw_value = int(round(base * randf_range(0.95, 1.05)))
-	return _round_gp_to_nearest_5(raw_value)
+	var range_data = RETAINER_RANK_GP_RANGES.get(rank, {"min": 0, "max": 0})
+	var min_value = int(range_data.get("min", 0))
+	var max_value = int(range_data.get("max", 0))
+	if max_value <= min_value:
+		return min_value
+	return randi_range(min_value, max_value)
 
 func get_retainer_fee(applicable_skills: Array[String]) -> int:
 	return calculate_retainer_fee(applicable_skills)
@@ -168,20 +159,6 @@ func calculate_recruitment_fee(applicable_skills: Array[String]) -> int:
 func get_recruitment_fee(applicable_skills: Array[String]) -> int:
 	return calculate_recruitment_fee(applicable_skills)
 
-func _get_level_tier_value(tiers: Array, value: int) -> int:
-	for tier in tiers:
-		if value >= tier["min"] and value <= tier["max"]:
-			return int(tier.get("gp", tier.get("bonus", 0)))
-	return 0
-
-func _sum_skill_values(skills: Array[String], table: Dictionary) -> int:
-	var total = 0
-	for skill_size in skills:
-		total += int(table.get(skill_size, 0))
-	return total
-
-func _round_gp_to_nearest_5(value: int) -> int:
-	return int(round(float(value) / 5.0) * 5.0)
 
 
 # Called when the node enters the scene tree for the first time.

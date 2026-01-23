@@ -238,14 +238,16 @@ const DIFFICULTY_MODIFIER_EVENTS := [
 	}
 ]
 
-func calculate_challenge_score(base_difficulty: float, quest_type_value: float, synergy_baseline: float, effort: float, difficulty_modifier: float) -> float:
+static func calculate_challenge_score(base_difficulty: float, quest_type_value: float, synergy_baseline: float, effort: float, difficulty_modifier: float) -> float:
 	return (base_difficulty + quest_type_value + synergy_baseline + effort) * difficulty_modifier
 
-func calculate_success_chance(party_power: float, challenge_score: float) -> float:
+static func calculate_success_chance(party_power: float, challenge_score: float) -> float:
 	var total = party_power + challenge_score
 	if total <= 0.0:
 		return 0.0
-	return 100.0 * party_power / total
+	var ratio = party_power / total
+	var alpha = 0.32
+	return 100.0 * pow(ratio, alpha)
 
 
 # Called when the node enters the scene tree for the first time.

@@ -1,8 +1,18 @@
 extends Node
 
 signal gp_changed(new_gp: int)
+signal gr_changed(new_gr: int)
+signal gp_spent(amount: int, new_gp: int)
 signal recruitment_pool_changed(count: int)
 signal settled_parties_changed()
+signal quest_requests_changed()
+signal day_changed(day: int, cycle: int)
+signal cycle_changed(cycle: int)
+signal active_roster_changed(count: int)
+signal waiting_for_departure_changed(count: int)
+signal on_quest_changed(count: int)
+signal quests_changed()
+signal time_changed(day: int, cycle: int, day_progress: float)
 
 class SettledParty:
 	var id: String
@@ -20,7 +30,36 @@ var active_roster: Array[Adventurer] = []
 var recruitment_pool: Array[Adventurer] = []
 var rejected_pool: Array[Adventurer] = [] # Fired, Rejected, or Quit adventurers
 var settled_parties: Array[SettledParty] = []
-var gp: int = 1000
+var quest_requests: Array = []
+var active_quests: Array = []
+var completed_quests: Array = []
+var quest_unseen: Array = []
+var quest_requested: Array = []
+var quest_rejected: Array = []
+var quest_accepted: Array = []
+var quest_failed: Array = []
+var gp: int = 50
+var gr: int = 5
+var day: int = 1
+var cycle: int = 1
+var _day_elapsed := 0.0
+var waiting_for_departure: Array[Adventurer] = []
+var on_quest: Array[Adventurer] = []
+
+const GR_MAX := 5000
+const GR_STEP := 5
+const GR_MODIFIERS_MIN := 1500
+const DAY_SECONDS := 300.0
+const DAYS_PER_CYCLE := 24
+const MIN_DAILY_SPAWNS := 2
+const GR_THRESHOLDS := [
+	{"min": 5000, "rank": "SSS"},
+	{"min": 3500, "rank": "SS"},
+	{"min": 2500, "rank": "S"},
+	{"min": 1500, "rank": "A"},
+	{"min": 1000, "rank": "B"},
+	{"min": 500, "rank": "C"}
+]
 
 # --- Party Management Functions ---
 
@@ -57,7 +96,11 @@ func set_gp(value: int) -> void:
 	gp_changed.emit(gp)
 
 func spend_gp(amount: int) -> void:
-	set_gp(max(gp - amount, 0))
+	if amount <= 0:
+		return
+	var new_gp = max(gp - amount, 0)
+	set_gp(new_gp)
+	gp_spent.emit(amount, new_gp)
 
 func add_gp(amount: int) -> void:
 	set_gp(gp + amount)
@@ -65,11 +108,134 @@ func add_gp(amount: int) -> void:
 func notify_recruitment_pool_changed() -> void:
 	recruitment_pool_changed.emit(recruitment_pool.size())
 
+func notify_active_roster_changed() -> void:
+	active_roster_changed.emit(active_roster.size())
+
+func notify_waiting_for_departure_changed() -> void:
+	waiting_for_departure_changed.emit(waiting_for_departure.size())
+
+func notify_on_quest_changed() -> void:
+	on_quest_changed.emit(on_quest.size())
+
+func notify_quest_requests_changed() -> void:
+	quest_requests_changed.emit()
+	quests_changed.emit()
+
+func notify_quests_changed() -> void:
+	quests_changed.emit()
+
+# --- Guild Reputation ---
+func set_gr(value: int) -> void:
+	var clamped = clamp(value, 0, GR_MAX)
+	var stepped = int(round(float(clamped) / float(GR_STEP)) * GR_STEP)
+	gr = clamp(stepped, 0, GR_MAX)
+	gr_changed.emit(gr)
+
+func add_gr(amount: int) -> void:
+	set_gr(gr + amount)
+
+func spend_gr(amount: int) -> void:
+	set_gr(gr - amount)
+
+func get_max_rank_for_gr() -> String:
+	for entry in GR_THRESHOLDS:
+		if gr >= int(entry["min"]):
+			return str(entry["rank"])
+	return "F"
+
+func are_modifiers_enabled() -> bool:
+	# Difficulty modifiers unlock at Rank A (1500 GR).
+	return gr >= GR_MODIFIERS_MIN
+
+func is_adventurer_available(adventurer: Adventurer) -> bool:
+	return active_roster.has(adventurer)
+
+func move_adventurer_to_waiting(adventurer: Adventurer) -> bool:
+	if not active_roster.has(adventurer):
+		return false
+	active_roster.erase(adventurer)
+	if not waiting_for_departure.has(adventurer):
+		waiting_for_departure.append(adventurer)
+	notify_active_roster_changed()
+	notify_waiting_for_departure_changed()
+	return true
+
+func move_adventurer_to_active(adventurer: Adventurer) -> bool:
+	if not waiting_for_departure.has(adventurer):
+		return false
+	waiting_for_departure.erase(adventurer)
+	if not active_roster.has(adventurer):
+		active_roster.append(adventurer)
+	notify_active_roster_changed()
+	notify_waiting_for_departure_changed()
+	return true
+
+func move_adventurer_to_on_quest(adventurer: Adventurer) -> bool:
+	if not waiting_for_departure.has(adventurer):
+		return false
+	waiting_for_departure.erase(adventurer)
+	if not on_quest.has(adventurer):
+		on_quest.append(adventurer)
+	notify_waiting_for_departure_changed()
+	notify_on_quest_changed()
+	return true
+
+func get_daily_caps_for_gr() -> Dictionary:
+	var max_per_day = 5
+	var max_total = 50
+	match get_max_rank_for_gr():
+		"C", "B":
+			max_per_day = 6
+			max_total = 75
+		"A", "S":
+			max_per_day = 10
+			max_total = 100
+		"SS", "SSS":
+			max_per_day = 15
+			max_total = 150
+		_:
+			max_per_day = 5
+			max_total = 50
+	return {
+		"min_per_day": MIN_DAILY_SPAWNS,
+		"max_per_day": max_per_day,
+		"max_total": max_total
+	}
+
+func advance_time(delta: float) -> void:
+	_day_elapsed += delta
+	_emit_time_changed()
+	while _day_elapsed >= DAY_SECONDS:
+		_day_elapsed -= DAY_SECONDS
+		_advance_day()
+
+func _emit_time_changed() -> void:
+	var progress = 0.0
+	if DAY_SECONDS > 0.0:
+		progress = clamp(_day_elapsed / DAY_SECONDS, 0.0, 1.0)
+	time_changed.emit(day, cycle, progress)
+
+func _advance_day() -> void:
+	day += 1
+	if day > DAYS_PER_CYCLE:
+		day = 1
+		cycle += 1
+		cycle_changed.emit(cycle)
+		_apply_monthly_costs()
+	day_changed.emit(day, cycle)
+
+func _apply_monthly_costs() -> void:
+	var total_retainer = 0
+	for adventurer in active_roster:
+		total_retainer += int(adventurer.retainer_fee)
+	if total_retainer > 0:
+		spend_gp(total_retainer)
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+func _process(delta: float) -> void:
+	advance_time(delta)

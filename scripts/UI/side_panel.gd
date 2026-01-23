@@ -2,6 +2,7 @@ extends Panel
 
 @onready var _panels := {
 	"Dashboard": get_parent().get_node_or_null("Dashboard") as CanvasItem,
+	"Quests": get_parent().get_node_or_null("Quests") as CanvasItem,
 	"Adventurers": get_parent().get_node_or_null("Adventurers") as CanvasItem,
 }
 
@@ -13,6 +14,17 @@ extends Panel
 	"Options": $MenuList/ListItem_Options,
 }
 @onready var _budget_button = $Header/BudgetButton
+@onready var _reputation_button = $Header/ReputationButton
+@onready var _calendar_button = $Header/CalendarButton
+@onready var _hour_label = $HourLabel
+@onready var _spending_label = $SpendingLabel
+
+var _displayed_gp := 0
+var _gp_tween: Tween
+var _spend_tween: Tween
+var _pending_gp_target := -1
+var _is_spending_animation := false
+var _spend_start_position := Vector2.ZERO
 @onready var _applicant_badge = get_node_or_null("MenuList/ListItem_Adventurers/ApplicantCount")
 @onready var _applicant_count_label = get_node_or_null("MenuList/ListItem_Adventurers/ApplicantCount/CountLabel")
 
@@ -27,7 +39,7 @@ func _ready() -> void:
 			button.disabled = true
 
 	var initial_name := ""
-	for nav_name in ["Dashboard", "Adventurers"]:
+	for nav_name in ["Dashboard", "Quests", "Adventurers"]:
 		if _panels.has(nav_name) and _panels[nav_name] != null:
 			initial_name = nav_name
 			break
@@ -35,14 +47,91 @@ func _ready() -> void:
 	if initial_name != "":
 		_activate_nav(initial_name)
 
+	_displayed_gp = GameData.gp
 	_update_budget(GameData.gp)
 	GameData.gp_changed.connect(_update_budget)
+	GameData.gp_spent.connect(_on_gp_spent)
+	_update_reputation(GameData.gr)
+	GameData.gr_changed.connect(_update_reputation)
+	_update_calendar(GameData.day, GameData.cycle)
+	GameData.day_changed.connect(_update_calendar)
+	_update_hour_label(GameData.day, GameData.cycle, 0.0)
+	GameData.time_changed.connect(_update_hour_label)
 	_update_applicant_count(GameData.recruitment_pool.size())
 	GameData.recruitment_pool_changed.connect(_update_applicant_count)
 
 func _update_budget(value: int) -> void:
 	if _budget_button != null:
-		_budget_button.text = str(value)
+		if _is_spending_animation and value == _pending_gp_target:
+			return
+		_animate_budget_to(value, 0.0)
+
+func _update_reputation(value: int) -> void:
+	if _reputation_button != null:
+		_reputation_button.text = "%s | %d" % [GameData.get_max_rank_for_gr(), value]
+
+func _update_calendar(day: int, cycle: int) -> void:
+	if _calendar_button != null:
+		_calendar_button.text = "Cycle %02d | Day %02d" % [cycle, day]
+
+func _update_hour_label(_day: int, _cycle: int, day_progress: float) -> void:
+	if _hour_label == null:
+		return
+	var total_minutes = int(floor(day_progress * 24.0 * 60.0))
+	if total_minutes >= 1440:
+		total_minutes = 1439
+	var hour24 = total_minutes / 60
+	var minute = total_minutes % 60
+	var am_pm = "AM" if hour24 < 12 else "PM"
+	var hour12 = hour24 % 12
+	if hour12 == 0:
+		hour12 = 12
+	_hour_label.text = "%d:%02d %s" % [hour12, minute, am_pm]
+
+func _on_gp_spent(amount: int, new_gp: int) -> void:
+	_pending_gp_target = new_gp
+	_is_spending_animation = true
+	_animate_spending_label(amount)
+	_animate_budget_to(new_gp, 0.2)
+
+func _animate_budget_to(target: int, delay: float) -> void:
+	if _budget_button == null:
+		return
+	if _gp_tween != null:
+		_gp_tween.kill()
+	var start_value = _displayed_gp
+	_gp_tween = create_tween()
+	if delay > 0.0:
+		_gp_tween.tween_interval(delay)
+	_gp_tween.tween_method(func(value: float):
+		_displayed_gp = int(round(value))
+		_budget_button.text = str(_displayed_gp)
+	, start_value, target, 0.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_gp_tween.finished.connect(func():
+		if _pending_gp_target == target:
+			_is_spending_animation = false
+	)
+
+func _animate_spending_label(amount: int) -> void:
+	if _spending_label == null:
+		return
+	if _spend_tween != null:
+		_spend_tween.kill()
+	if _spend_start_position == Vector2.ZERO:
+		_spend_start_position = _spending_label.position
+	_spending_label.text = "-%d" % amount
+	_spending_label.visible = true
+	_spending_label.modulate.a = 1.0
+	_spending_label.position = _spend_start_position
+	var end_position = _spend_start_position + Vector2(0.0, 24.0)
+	_spend_tween = create_tween()
+	_spend_tween.tween_property(_spending_label, "position", end_position, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_spend_tween.parallel().tween_property(_spending_label, "modulate:a", 0.0, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	_spend_tween.finished.connect(func():
+		_spending_label.visible = false
+		_spending_label.position = _spend_start_position
+		_spending_label.modulate.a = 1.0
+	)
 
 func _update_applicant_count(count: int) -> void:
 	if _applicant_badge == null or _applicant_count_label == null:

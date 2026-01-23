@@ -1,0 +1,438 @@
+[gd_scene load_steps=16 format=3 uid="uid://bdd1vgwsbtmxv"]
+
+[ext_resource type="Texture2D" uid="uid://voa10py3hlso" path="res://assets/UI/Personality.png" id="2_gwi1k"]
+[ext_resource type="Script" uid="uid://bwhk6s5xjmnvu" path="res://scripts/UI/quest_card.gd" id="2_qcard"]
+[ext_resource type="Texture2D" uid="uid://dibcomcew34rh" path="res://assets/UI/Style.png" id="3_lektt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ddhpo"]
+bg_color = Color(0.1584723, 0.1584723, 0.15847233, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wurb5"]
+bg_color = Color(0.1584723, 0.1584723, 0.15847233, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oksoe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6y0da"]
+bg_color = Color(0.15686275, 0.15686275, 0.15686275, 0.72156864)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5agop"]
+bg_color = Color(0.1584723, 0.1584723, 0.15847233, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5or63"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jxly2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_08lex"]
+bg_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lektt"]
+bg_color = Color(0.1584723, 0.1584723, 0.15847233, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lvums"]
+bg_color = Color(0.1584723, 0.1584723, 0.15847233, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wurb5"]
+texture = ExtResource("2_gwi1k")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oksoe"]
+texture = ExtResource("3_lektt")
+
+[node name="QuestCard" type="Panel"]
+custom_minimum_size = Vector2(1499, 311)
+offset_right = 1499.0
+offset_bottom = 311.0
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ddhpo")
+script = ExtResource("2_qcard")
+metadata/_edit_vertical_guides_ = [1000.0, 750.0, 1475.0, 286.0]
+metadata/_edit_horizontal_guides_ = [311.0]
+
+[node name="TimerLabel" type="RichTextLabel" parent="."]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 0
+offset_left = 30.0
+offset_top = 19.0
+offset_right = 1801.0
+offset_bottom = 59.0
+theme_override_font_sizes/normal_font_size = 28
+text = "00:30:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuestTimer" type="Timer" parent="TimerLabel"]
+one_shot = true
+
+[node name="TimerProgressBar" type="ProgressBar" parent="TimerLabel"]
+layout_mode = 0
+offset_right = 1445.0
+offset_bottom = 40.0
+show_percentage = false
+
+[node name="QuestText" type="RichTextLabel" parent="."]
+custom_minimum_size = Vector2(1168, 99)
+layout_mode = 0
+offset_left = 30.0
+offset_top = 70.0
+offset_right = 1475.0
+offset_bottom = 169.0
+theme_override_font_sizes/normal_font_size = 24
+text = "[ClientName], a [Desc Fragment] [Job Fragment] [request fragment] [Quest Fragment] in [Location]."
+scroll_active = false
+vertical_alignment = 1
+
+[node name="AdventurerSlots" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(600, 100)
+layout_mode = 0
+offset_left = 30.0
+offset_top = 169.0
+offset_right = 642.0
+offset_bottom = 269.0
+
+[node name="AdventurerSlot" type="Button" parent="AdventurerSlots"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_wurb5")
+text = "+"
+
+[node name="HSeparator" type="HSeparator" parent="AdventurerSlots"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_oksoe")
+
+[node name="AdventurerSlot2" type="Button" parent="AdventurerSlots"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_wurb5")
+text = "+"
+
+[node name="HSeparator2" type="HSeparator" parent="AdventurerSlots"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_oksoe")
+
+[node name="AdventurerSlot3" type="Button" parent="AdventurerSlots"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_wurb5")
+text = "+"
+
+[node name="HSeparator3" type="HSeparator" parent="AdventurerSlots"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_oksoe")
+
+[node name="AdventurerSlot4" type="Button" parent="AdventurerSlots"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_wurb5")
+text = "+"
+
+[node name="HSeparator4" type="HSeparator" parent="AdventurerSlots"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_oksoe")
+
+[node name="AdventurerSlot5" type="Button" parent="AdventurerSlots"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_wurb5")
+text = "+"
+
+[node name="AddParty" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(612, 100)
+layout_mode = 0
+offset_left = 30.0
+offset_top = 200.0
+offset_right = 642.0
+offset_bottom = 300.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_6y0da")
+
+[node name="AddPartyButton" type="Button" parent="AddParty"]
+custom_minimum_size = Vector2(125, 50)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.5
+offset_top = -25.0
+offset_right = 62.5
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_5agop")
+text = "Add a party"
+
+[node name="SuccessChance" type="RichTextLabel" parent="."]
+visible = false
+custom_minimum_size = Vector2(130, 60)
+layout_mode = 0
+offset_left = 642.0
+offset_top = 169.0
+offset_right = 790.0
+offset_bottom = 269.0
+theme_override_font_sizes/normal_font_size = 32
+text = "000%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 1083.0
+offset_top = 177.0
+offset_right = 1475.0
+offset_bottom = 262.0
+
+[node name="RejectButton" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(180, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_5or63")
+text = "Reject"
+
+[node name="HSeparator" type="HSeparator" parent="Buttons"]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_jxly2")
+
+[node name="AcceptButton" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(180, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_08lex")
+disabled = true
+text = "Accept"
+
+[node name="CombatValue" type="RichTextLabel" parent="."]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 750.0
+offset_top = 177.0
+offset_right = 850.0
+offset_bottom = 277.0
+theme_override_font_sizes/normal_font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_lektt")
+text = "000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkillSlot" type="RichTextLabel" parent="."]
+visible = false
+custom_minimum_size = Vector2(70, 120)
+layout_mode = 0
+offset_left = 1851.0
+offset_right = 1901.0
+offset_bottom = 40.0
+theme_override_font_sizes/normal_font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_lvums")
+text = "Skill"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkillSlot2" type="RichTextLabel" parent="."]
+visible = false
+custom_minimum_size = Vector2(70, 120)
+layout_mode = 0
+offset_left = 1551.0
+offset_right = 1601.0
+offset_bottom = 40.0
+theme_override_font_sizes/normal_font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_lvums")
+text = "Skill"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkillSlot3" type="RichTextLabel" parent="."]
+visible = false
+custom_minimum_size = Vector2(70, 120)
+layout_mode = 0
+offset_left = 1625.0
+offset_right = 1675.0
+offset_bottom = 40.0
+theme_override_font_sizes/normal_font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_lvums")
+text = "Skill"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkillSlot4" type="RichTextLabel" parent="."]
+visible = false
+custom_minimum_size = Vector2(70, 120)
+layout_mode = 0
+offset_left = 1700.0
+offset_right = 1750.0
+offset_bottom = 40.0
+theme_override_font_sizes/normal_font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_lvums")
+text = "Skill"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkillSlot5" type="RichTextLabel" parent="."]
+visible = false
+custom_minimum_size = Vector2(70, 120)
+layout_mode = 0
+offset_left = 1774.0
+offset_right = 1824.0
+offset_bottom = 40.0
+theme_override_font_sizes/normal_font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_lvums")
+text = "Skill"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkillSlot6" type="RichTextLabel" parent="."]
+visible = false
+custom_minimum_size = Vector2(70, 120)
+layout_mode = 0
+offset_left = 1851.0
+offset_top = 190.0
+offset_right = 1901.0
+offset_bottom = 310.0
+theme_override_font_sizes/normal_font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_lvums")
+text = "Skill"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkillSlot7" type="RichTextLabel" parent="."]
+visible = false
+custom_minimum_size = Vector2(70, 120)
+layout_mode = 0
+offset_left = 1551.0
+offset_top = 190.0
+offset_right = 1601.0
+offset_bottom = 310.0
+theme_override_font_sizes/normal_font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_lvums")
+text = "Skill"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkillSlot8" type="RichTextLabel" parent="."]
+visible = false
+custom_minimum_size = Vector2(70, 120)
+layout_mode = 0
+offset_left = 1625.0
+offset_top = 190.0
+offset_right = 1675.0
+offset_bottom = 310.0
+theme_override_font_sizes/normal_font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_lvums")
+text = "Skill"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkillSlot9" type="RichTextLabel" parent="."]
+visible = false
+custom_minimum_size = Vector2(70, 120)
+layout_mode = 0
+offset_left = 1700.0
+offset_top = 190.0
+offset_right = 1750.0
+offset_bottom = 310.0
+theme_override_font_sizes/normal_font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_lvums")
+text = "Skill"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkillSlot10" type="RichTextLabel" parent="."]
+visible = false
+custom_minimum_size = Vector2(70, 120)
+layout_mode = 0
+offset_left = 1774.0
+offset_top = 190.0
+offset_right = 1824.0
+offset_bottom = 310.0
+theme_override_font_sizes/normal_font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_lvums")
+text = "Skill"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PersonalityIcon" type="Panel" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 1295.0
+offset_top = 70.0
+offset_right = 1335.0
+offset_bottom = 110.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_wurb5")
+
+[node name="StyleIcon" type="Panel" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 1434.0
+offset_top = 70.0
+offset_right = 1474.0
+offset_bottom = 110.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_oksoe")

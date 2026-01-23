@@ -1,0 +1,124 @@
+[gd_scene load_steps=8 format=3 uid="uid://c3gpepmmgu2r"]
+
+[ext_resource type="Script" uid="uid://bbqetg24foa8h" path="res://scripts/UI/roster_pick_panel.gd" id="1_qvedu"]
+[ext_resource type="PackedScene" uid="uid://cgrh5n411qk7h" path="res://scenes/UI/Guild_card.tscn" id="2_kdkl1"]
+[ext_resource type="Texture2D" uid="uid://dw180mtys53es" path="res://assets/UI/left.png" id="3_rkp4s"]
+[ext_resource type="Texture2D" uid="uid://v36l2yrkeed3" path="res://assets/UI/right2.png" id="4_56xbo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ljr3"]
+bg_color = Color(0.15686275, 0.15686275, 0.15686275, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7bf61"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gpvh8"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="RosterPickPanel" type="Panel"]
+custom_minimum_size = Vector2(1025, 1350)
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -1359.0
+offset_top = -675.0
+offset_bottom = 675.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2ljr3")
+script = ExtResource("1_qvedu")
+card_scene = ExtResource("2_kdkl1")
+
+[node name="Roster" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(950, 1200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -615.0
+offset_top = -600.0
+offset_right = 615.0
+offset_bottom = 600.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AdventurerInfoCard" parent="Roster" instance=ExtResource("2_kdkl1")]
+layout_mode = 2
+
+[node name="Nav" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(0.019, 55)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.047829285
+anchor_top = 0.9340741
+anchor_right = 0.95290655
+anchor_bottom = 0.97481483
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="left" type="Button" parent="Nav"]
+custom_minimum_size = Vector2(55, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_7bf61")
+icon = ExtResource("3_rkp4s")
+icon_alignment = 1
+
+[node name="pg1" type="Button" parent="Nav"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_gpvh8")
+text = "1"
+
+[node name="pg2" type="Button" parent="Nav"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_7bf61")
+text = "2"
+
+[node name="pg3" type="Button" parent="Nav"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_7bf61")
+text = "3"
+
+[node name="right" type="Button" parent="Nav"]
+custom_minimum_size = Vector2(55, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_7bf61")
+icon = ExtResource("4_56xbo")
+icon_alignment = 1

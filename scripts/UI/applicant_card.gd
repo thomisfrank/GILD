@@ -12,6 +12,28 @@ const CLASS_ICON_TEXTURES := {
 	"Caster": preload("res://assets/UI/Caster.png")
 }
 
+const PERSONALITY_ICON_TEXTURES := {
+	"Cheerful": preload("res://assets/UI/Cheerful.png"),
+	"Irritable": preload("res://assets/UI/irritable.png"),
+	"Melancholic": preload("res://assets/UI/melancholic.png"),
+	"Calm": preload("res://assets/UI/calm.png")
+}
+
+const STYLE_ICON_TEXTURES := {
+	"Distant": preload("res://assets/UI/Distant.png"),
+	"Inflexible": preload("res://assets/UI/Inflexible.png"),
+	"Cooperative": preload("res://assets/UI/Cooperative.png"),
+	"Supportive": preload("res://assets/UI/Supportive.png"),
+	"Coordinating": preload("res://assets/UI/Coordinating.png")
+}
+
+const MOTIVATION_ICON_TEXTURES := {
+	"Fame": preload("res://assets/UI/fame.png"),
+	"Greed": preload("res://assets/UI/greed.png"),
+	"Ego": preload("res://assets/UI/Ego.png"),
+	"Benevolence": preload("res://assets/UI/Benevolence.png")
+}
+
 @onready var retainer_value_label = $EconmicCard/AdvntuererCosts/RetainerFee/RetainerValue
 @onready var hire_button = $EconmicCard/AdvntuererCosts/Buttons/HireButton
 @onready var reject_button = $EconmicCard/AdvntuererCosts/Buttons/RejectButton
@@ -26,9 +48,13 @@ const CLASS_ICON_TEXTURES := {
 @onready var skill_slot_separator = $AdventurerInfoCard/Skill_Item_Slots/HSeparator
 @onready var skill_one_label = $AdventurerInfoCard/Skill_Item_Slots/Skill_Item_Slot/Skill_Item_Label
 @onready var skill_two_label = $AdventurerInfoCard/Skill_Item_Slots/Skill_Item_Slot2/Skill_Item_Label
+@onready var adventurer_image = $AdventurerInfoCard/AdventurerImage2
 @onready var personality_label = $AdventurerInfoCard/SynergySlots/PersonalitySlot/PersonalityLabel
+@onready var personality_icon = $AdventurerInfoCard/SynergySlots/PersonalitySlot/PersonalityIcon
 @onready var style_label = $AdventurerInfoCard/SynergySlots/StyleSlot/StyleLabel
+@onready var style_icon = $AdventurerInfoCard/SynergySlots/StyleSlot/StyleIcon
 @onready var motivation_label = $AdventurerInfoCard/SynergySlots/MotivationSlot/MotivationLabel
+@onready var motivation_icon = $AdventurerInfoCard/SynergySlots/MotivationSlot/MotivationIcon
 @onready var rank_label = $AdventurerInfoCard/PowerSlots/AdventurerRank/RankLabel
 @onready var level_label = $AdventurerInfoCard/PowerSlots/AdventurerLevel/LevelLabel
 
@@ -50,13 +76,17 @@ func setup(adventurer: Adventurer, applicable_skills: Array[String] = []) -> voi
 	skill_two_label.text = adventurer.skill_two
 	_update_skill_slots(adventurer.skill_one, adventurer.skill_two)
 	personality_label.text = adventurer.personality
+	_set_synergy_icon(personality_icon, PERSONALITY_ICON_TEXTURES, adventurer.personality)
 	style_label.text = adventurer.style
+	_set_synergy_icon(style_icon, STYLE_ICON_TEXTURES, adventurer.style)
 	motivation_label.text = adventurer.motivation
+	_set_synergy_icon(motivation_icon, MOTIVATION_ICON_TEXTURES, adventurer.motivation)
 	rank_label.text = str(adventurer.rank)
 	level_label.text = str(adventurer.level)
 	retainer_value_label.text = str(adventurer.retainer_fee)
 	_recruitment_fee = int(adventurer.recruitment_fee)
 	hire_button.text = "Hire\n%s" % str(_recruitment_fee)
+	_apply_appearance(adventurer)
 
 func _set_class_icon(class_type: String) -> void:
 	if not CLASS_ICON_TEXTURES.has(class_type):
@@ -76,6 +106,14 @@ func _update_skill_slots(skill_one: String, skill_two: String) -> void:
 	skill_slot_two.visible = has_two
 	skill_slot_separator.visible = has_one and has_two
 
+func _set_synergy_icon(icon_panel: Panel, textures: Dictionary, key: String) -> void:
+	if icon_panel == null or not textures.has(key):
+		return
+	var texture = textures[key]
+	var stylebox = StyleBoxTexture.new()
+	stylebox.texture = texture
+	icon_panel.add_theme_stylebox_override("panel", stylebox)
+
 func _fit_name_labels() -> void:
 	_resize_label_to_content(name_label)
 	_resize_label_to_content(surname_label)
@@ -84,6 +122,17 @@ func _fit_name_labels() -> void:
 func _resize_label_to_content(label: RichTextLabel) -> void:
 	label.custom_minimum_size.x = label.get_content_width()
 	label.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+
+func _apply_appearance(adventurer: Adventurer) -> void:
+	if adventurer_image == null or not adventurer_image.has_method("apply_appearance"):
+		return
+	var appearance = {
+		"body_index": adventurer.body_index,
+		"shirt_index": adventurer.shirt_index,
+		"hair_index": adventurer.hair_index,
+		"palette_index": adventurer.palette_index
+	}
+	adventurer_image.apply_appearance(appearance)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
