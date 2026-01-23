@@ -1,9 +1,10 @@
-[gd_scene load_steps=33 format=3 uid="uid://bty5txpnmqa45"]
+[gd_scene load_steps=35 format=3 uid="uid://bty5txpnmqa45"]
 
 [ext_resource type="Shader" uid="uid://doi20xel0tdmd" path="res://scripts/shaders/guild_card_image.gdshader" id="1_4uv0p"]
 [ext_resource type="Script" uid="uid://bewjybwsnptyn" path="res://scripts/UI/adventurer_image.gd" id="2_0nueh"]
 [ext_resource type="Texture2D" uid="uid://b38hmx5njudus" path="res://assets/Adventurer/body1.png" id="2_5urfq"]
 [ext_resource type="Texture2D" uid="uid://7mla7e3o1agk" path="res://assets/Adventurer/body2.png" id="3_0nueh"]
+[ext_resource type="Shader" uid="uid://bdoi0f0rs52v2" path="res://scripts/shaders/cartoon_shader.gdshader" id="3_2fagc"]
 [ext_resource type="Texture2D" uid="uid://ypc16ywq62qb" path="res://assets/Adventurer/body3.png" id="4_2fagc"]
 [ext_resource type="Texture2D" uid="uid://cxiq1bxjr2e80" path="res://assets/Adventurer/shirt1.png" id="5_7g3qo"]
 [ext_resource type="Texture2D" uid="uid://btdjhllxm30cv" path="res://assets/Adventurer/shirt2.png" id="6_gb5mm"]
@@ -31,6 +32,14 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7g3qo"]
+shader = ExtResource("3_2fagc")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 7.33200034827
+shader_parameter/dot_color = Color(0, 0, 0, 1)
+shader_parameter/dot_size = 3.734000129865
+shader_parameter/dot_opacity = 0.1430000067925
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tyv04"]
 texture = ExtResource("2_5urfq")
@@ -85,6 +94,7 @@ script = ExtResource("2_0nueh")
 metadata/_edit_use_anchors_ = true
 
 [node name="body_slot" type="Panel" parent="."]
+material = SubResource("ShaderMaterial_7g3qo")
 custom_minimum_size = Vector2(135, 130)
 layout_mode = 1
 anchors_preset = 7
@@ -92,15 +102,16 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -63.5
+offset_left = -63.08
 offset_top = -130.0
-offset_right = 71.5
+offset_right = 71.92
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxTexture_tyv04")
 
 [node name="body_slot2" type="Panel" parent="."]
 visible = false
+material = SubResource("ShaderMaterial_7g3qo")
 custom_minimum_size = Vector2(135, 130)
 layout_mode = 1
 anchors_preset = 7
@@ -117,6 +128,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_b0v6a")
 
 [node name="body_slot3" type="Panel" parent="."]
 visible = false
+material = SubResource("ShaderMaterial_7g3qo")
 custom_minimum_size = Vector2(135, 130)
 layout_mode = 1
 anchors_preset = 7
@@ -133,6 +145,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_4ln2p")
 
 [node name="shirt_slot" type="Panel" parent="."]
 visible = false
+material = SubResource("ShaderMaterial_7g3qo")
 custom_minimum_size = Vector2(135, 130)
 layout_mode = 1
 anchors_preset = 7
@@ -150,6 +163,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_exygt")
 
 [node name="shirt_slot2" type="Panel" parent="."]
 visible = false
+material = SubResource("ShaderMaterial_7g3qo")
 custom_minimum_size = Vector2(135, 130)
 layout_mode = 1
 anchors_preset = 7
@@ -167,6 +181,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_soxco")
 
 [node name="shirt_slot3" type="Panel" parent="."]
 visible = false
+material = SubResource("ShaderMaterial_7g3qo")
 custom_minimum_size = Vector2(135, 130)
 layout_mode = 1
 anchors_preset = 7
@@ -184,6 +199,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_xgkqd")
 
 [node name="shirt_slot4" type="Panel" parent="."]
 visible = false
+material = SubResource("ShaderMaterial_7g3qo")
 custom_minimum_size = Vector2(135, 130)
 layout_mode = 1
 anchors_preset = 7
@@ -200,6 +216,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_obwss")
 
 [node name="shirt_slot5" type="Panel" parent="."]
 visible = false
+material = SubResource("ShaderMaterial_7g3qo")
 custom_minimum_size = Vector2(135, 130)
 layout_mode = 1
 anchors_preset = 7
@@ -217,6 +234,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_ikm8s")
 
 [node name="shirt_slot6" type="Panel" parent="."]
 visible = false
+material = SubResource("ShaderMaterial_7g3qo")
 custom_minimum_size = Vector2(135, 130)
 layout_mode = 1
 anchors_preset = 7
@@ -233,6 +251,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_j0uvf")
 
 [node name="hair_slot1" type="Panel" parent="."]
 visible = false
+material = SubResource("ShaderMaterial_7g3qo")
 custom_minimum_size = Vector2(45, 15)
 layout_mode = 1
 anchors_preset = 7
@@ -250,6 +269,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_duv53")
 
 [node name="hair_slot2" type="Panel" parent="."]
 visible = false
+material = SubResource("ShaderMaterial_7g3qo")
 custom_minimum_size = Vector2(45, 15)
 layout_mode = 1
 anchors_preset = 7
@@ -267,6 +287,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_rneaf")
 
 [node name="hair_slot3" type="Panel" parent="."]
 visible = false
+material = SubResource("ShaderMaterial_7g3qo")
 custom_minimum_size = Vector2(45, 15)
 layout_mode = 1
 anchors_preset = -1
@@ -284,6 +305,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_8bhf7")
 metadata/_edit_use_anchors_ = true
 
 [node name="hair_slot4" type="Panel" parent="."]
+material = SubResource("ShaderMaterial_7g3qo")
 custom_minimum_size = Vector2(77, 80)
 layout_mode = 1
 anchors_preset = -1
@@ -291,9 +313,9 @@ anchor_left = -0.12846997
 anchor_top = -0.6503497
 anchor_right = 0.99635214
 anchor_bottom = 0.55944055
-offset_left = 51.575752
+offset_left = 51.99575
 offset_top = 93.0
-offset_right = -51.575764
+offset_right = -51.15576
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxTexture_5t8rv")
@@ -301,6 +323,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="hair_slot5" type="Panel" parent="."]
 visible = false
+material = SubResource("ShaderMaterial_7g3qo")
 custom_minimum_size = Vector2(45, 15)
 layout_mode = 1
 anchors_preset = -1

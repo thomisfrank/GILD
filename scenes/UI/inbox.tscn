@@ -1,0 +1,312 @@
+[gd_scene load_steps=16 format=3 uid="uid://c2o0ncmxipjx5"]
+
+[ext_resource type="Script" uid="uid://b8tt5l6ay37dr" path="res://scripts/UI/inbox.gd" id="1_jli6l"]
+[ext_resource type="Texture2D" uid="uid://dw180mtys53es" path="res://assets/UI/left.png" id="2_8n120"]
+[ext_resource type="Texture2D" uid="uid://v36l2yrkeed3" path="res://assets/UI/right2.png" id="3_rw6w0"]
+[ext_resource type="Texture2D" uid="uid://cbeupkg2u01tk" path="res://assets/UI/person.png" id="4_h8dcl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_83vni"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_solbu"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jvxgg"]
+bg_color = Color(0.1584723, 0.1584723, 0.15847233, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hoob5"]
+bg_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_naepo"]
+texture = ExtResource("4_h8dcl")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t285c"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_47urp"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jli6l"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8n120"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rw6w0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h8dcl"]
+bg_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Inbox" type="Panel"]
+custom_minimum_size = Vector2(2050, 1350)
+offset_right = 2050.0
+offset_bottom = 1350.0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_83vni")
+script = ExtResource("1_jli6l")
+
+[node name="InboxPanel" type="Panel" parent="."]
+custom_minimum_size = Vector2(650, 1350)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_solbu")
+
+[node name="Messages" type="VBoxContainer" parent="InboxPanel"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 129.0
+offset_right = 625.0
+offset_bottom = 1203.0
+
+[node name="Message" type="Panel" parent="InboxPanel/Messages"]
+custom_minimum_size = Vector2(600, 150)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jvxgg")
+
+[node name="SenderImageFrame" type="Panel" parent="InboxPanel/Messages/Message"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 18.0
+offset_top = 22.0
+offset_right = 118.0
+offset_bottom = 122.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hoob5")
+
+[node name="person" type="Panel" parent="InboxPanel/Messages/Message/SenderImageFrame"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_naepo")
+
+[node name="Sender" type="RichTextLabel" parent="InboxPanel/Messages/Message"]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 22.0
+offset_right = 602.0
+offset_bottom = 62.0
+theme_override_font_sizes/normal_font_size = 24
+text = "Sender"
+vertical_alignment = 1
+
+[node name="Message" type="RichTextLabel" parent="InboxPanel/Messages/Message"]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 62.0
+offset_right = 586.0
+offset_bottom = 122.0
+theme_override_font_sizes/normal_font_size = 18
+text = "This is the content of the message. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+scroll_active = false
+autowrap_mode = 2
+
+[node name="Nav" type="HBoxContainer" parent="InboxPanel"]
+custom_minimum_size = Vector2(0.019, 55)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -297.0
+offset_top = -96.0
+offset_right = 297.0
+offset_bottom = -41.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="left" type="Button" parent="InboxPanel/Nav"]
+custom_minimum_size = Vector2(55, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_t285c")
+icon = ExtResource("2_8n120")
+icon_alignment = 1
+
+[node name="pg1" type="Button" parent="InboxPanel/Nav"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_47urp")
+text = "1"
+
+[node name="pg2" type="Button" parent="InboxPanel/Nav"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_t285c")
+text = "2"
+
+[node name="pg3" type="Button" parent="InboxPanel/Nav"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_t285c")
+text = "3"
+
+[node name="right" type="Button" parent="InboxPanel/Nav"]
+custom_minimum_size = Vector2(55, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_t285c")
+icon = ExtResource("3_rw6w0")
+icon_alignment = 1
+
+[node name="MessageBox" type="Panel" parent="."]
+custom_minimum_size = Vector2(1165, 1124)
+layout_mode = 0
+offset_left = 764.0
+offset_top = 105.0
+offset_right = 1929.0
+offset_bottom = 1229.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_jli6l")
+
+[node name="SenderImageFrame" type="Panel" parent="MessageBox"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 86.0
+offset_top = 73.0
+offset_right = 212.0
+offset_bottom = 199.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hoob5")
+
+[node name="person" type="Panel" parent="MessageBox/SenderImageFrame"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_naepo")
+
+[node name="MessageContent" type="RichTextLabel" parent="MessageBox"]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 235.0
+offset_right = 1105.0
+offset_bottom = 892.0
+theme_override_font_sizes/normal_font_size = 24
+text = "This is the content of the message. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+
+[node name="Sender" type="RichTextLabel" parent="MessageBox"]
+layout_mode = 0
+offset_left = 236.0
+offset_top = 174.0
+offset_right = 1105.0
+offset_bottom = 214.0
+theme_override_font_sizes/normal_font_size = 24
+text = "Sender"
+vertical_alignment = 1
+
+[node name="Subject" type="RichTextLabel" parent="MessageBox"]
+layout_mode = 0
+offset_left = 236.0
+offset_top = 46.0
+offset_right = 1127.0
+offset_bottom = 177.0
+theme_override_font_sizes/normal_font_size = 48
+text = "Subject"
+scroll_active = false
+autowrap_mode = 2
+vertical_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="MessageBox"]
+visible = false
+layout_mode = 0
+offset_left = 717.0
+offset_top = 969.0
+offset_right = 1109.0
+offset_bottom = 1054.0
+
+[node name="Button_one" type="Button" parent="MessageBox/Buttons"]
+custom_minimum_size = Vector2(180, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_8n120")
+text = "Button"
+
+[node name="HSeparator" type="HSeparator" parent="MessageBox/Buttons"]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_rw6w0")
+
+[node name="Button_two" type="Button" parent="MessageBox/Buttons"]
+custom_minimum_size = Vector2(180, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_h8dcl")
+disabled = true
+text = "Button"

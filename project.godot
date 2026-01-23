@@ -24,3 +24,7 @@ GameData="*res://scripts/data/GameData.gd"
 window/size/viewport_width=2556
 window/size/viewport_height=1440
 window/stretch/mode="canvas_items"
+
+[filesystem]
+
+import/blender/enabled=false

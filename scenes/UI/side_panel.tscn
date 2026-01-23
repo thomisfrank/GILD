@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://dke7dveclkcju"]
+[gd_scene load_steps=26 format=3 uid="uid://dke7dveclkcju"]
 
 [ext_resource type="Script" uid="uid://dlcan3fivdxoh" path="res://scripts/UI/side_panel.gd" id="1_gp0j0"]
 [ext_resource type="Texture2D" uid="uid://ckvwu1jcufyfm" path="res://assets/UI/Dashboard.png" id="1_jfipk"]
@@ -101,6 +101,13 @@ border_width_top = 4
 border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uk2mn"]
+bg_color = Color(0.9789869, 0.0010372658, 0.008756909, 1)
 corner_radius_top_left = 100
 corner_radius_top_right = 100
 corner_radius_bottom_right = 100
@@ -306,6 +313,16 @@ grow_vertical = 0
 theme_override_font_sizes/normal_font_size = 20
 theme_override_font_sizes/bold_font_size = 20
 text = "inbox"
+
+[node name="Notif" type="Panel" parent="Inbox"]
+visible = false
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 0
+offset_left = 36.0
+offset_top = 10.0
+offset_right = 51.0
+offset_bottom = 25.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_uk2mn")
 
 [node name="Header" type="Panel" parent="."]
 custom_minimum_size = Vector2(0, 90)

@@ -1,11 +1,13 @@
-[gd_scene load_steps=9 format=3 uid="uid://3nwtec55imyi"]
+[gd_scene load_steps=11 format=3 uid="uid://3nwtec55imyi"]
 
 [ext_resource type="PackedScene" uid="uid://dke7dveclkcju" path="res://scenes/UI/side_panel.tscn" id="1_yd8kv"]
 [ext_resource type="PackedScene" uid="uid://d18lgcg63nnay" path="res://scenes/UI/quests.tscn" id="2_uaf1y"]
 [ext_resource type="PackedScene" uid="uid://cmkrtaq8t63lk" path="res://scenes/UI/dashboard.tscn" id="3_yd8kv"]
+[ext_resource type="PackedScene" uid="uid://c2o0ncmxipjx5" path="res://scenes/UI/inbox.tscn" id="4_5v64u"]
 [ext_resource type="PackedScene" uid="uid://d3yk3uqq626q1" path="res://scenes/UI/adventuers_recruitment.tscn" id="4_uaf1y"]
 [ext_resource type="Script" uid="uid://dpm8xet6liwck" path="res://scripts/UI/notif_panel.gd" id="5_notif"]
 [ext_resource type="PackedScene" uid="uid://crhixhoxv2cvw" path="res://scenes/UI/overlay.tscn" id="6_j7lav"]
+[ext_resource type="PackedScene" uid="uid://by2pap7e6pwgf" path="res://scenes/UI/GILD_onboarding.tscn" id="7_g38uy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uaf1y"]
 bg_color = Color(0, 0, 0, 1)
@@ -47,6 +49,7 @@ offset_right = 2556.0
 offset_bottom = 1439.0001
 
 [node name="Quests" parent="." instance=ExtResource("2_uaf1y")]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -60,6 +63,13 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Adventurers" parent="." instance=ExtResource("4_uaf1y")]
+visible = false
+offset_left = 506.0
+offset_top = 90.0
+offset_right = 2556.0
+offset_bottom = 1440.0
+
+[node name="Inbox" parent="." instance=ExtResource("4_5v64u")]
 visible = false
 offset_left = 506.0
 offset_top = 90.0
@@ -105,3 +115,13 @@ text = "okay"
 visible = false
 offset_right = 2560.0
 offset_bottom = 1440.0
+
+[node name="Onboarding" parent="." instance=ExtResource("7_g38uy")]
+visible = false
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 322.0
+offset_top = 760.0
+offset_right = 2322.0
+offset_bottom = 1295.0
+grow_vertical = 0

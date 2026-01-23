@@ -1,0 +1,63 @@
+[gd_scene load_steps=4 format=3 uid="uid://by2pap7e6pwgf"]
+
+[ext_resource type="PackedScene" uid="uid://dombpwyo11trd" path="res://scenes/characters/shine_the_slime.tscn" id="1_fdvvx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jc8po"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fdvvx"]
+bg_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Onboarding" type="Panel"]
+custom_minimum_size = Vector2(2000, 535)
+anchors_preset = -1
+anchor_right = 0.78208137
+anchor_bottom = 0.36944443
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jc8po")
+metadata/_edit_use_anchors_ = true
+
+[node name="Shine_the_Slime" parent="." instance=ExtResource("1_fdvvx")]
+layout_mode = 0
+offset_left = 42.499996
+offset_top = 42.999996
+offset_right = 1122.5
+offset_bottom = 1123.0
+scale = Vector2(0.4, 0.4)
+
+[node name="TutortialText" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 542.5
+offset_top = 44.0
+offset_right = 1932.0
+offset_bottom = 475.0
+theme_override_font_sizes/normal_font_size = 48
+text = "Hi, I'm Shine! I'm your helpful slime buddy here to show you how to use GILD. "
+
+[node name="Button" type="Button" parent="."]
+custom_minimum_size = Vector2(180, 80)
+layout_mode = 0
+offset_left = 542.5
+offset_top = 395.0
+offset_right = 1932.5
+offset_bottom = 475.0
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_fdvvx")
+text = "Okay"

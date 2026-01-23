@@ -9,6 +9,10 @@ var _hide_timer: SceneTreeTimer = null
 var _tween: Tween = null
 var _game_over := false
 var _on_close: Callable = Callable()
+var _notification_queue: Array[Dictionary] = []
+var _last_recruitment_count := 0
+var _last_request_count := 0
+var _last_unread_message_count := 0
 
 func _ready() -> void:
 	z_as_relative = false
@@ -20,8 +24,30 @@ func _ready() -> void:
 	visible = false
 	if ok_button != null:
 		ok_button.pressed.connect(_on_ok_pressed)
+	if GameData != null:
+		_last_recruitment_count = GameData.recruitment_pool.size()
+		_last_request_count = GameData.quest_requests.size()
+		_last_unread_message_count = GameData.messages_unread.size()
+		GameData.recruitment_pool_changed.connect(_on_recruitment_pool_changed)
+		GameData.quest_requests_changed.connect(_on_quest_requests_changed)
+		GameData.messages_changed.connect(_on_messages_changed)
 
 func show_notification(text: String, game_over: bool = false, on_close: Callable = Callable(), auto_hide: bool = true) -> void:
+	if game_over:
+		_notification_queue.clear()
+		_show_notification_now(text, game_over, on_close, auto_hide)
+		return
+	if visible:
+		_notification_queue.append({
+			"text": text,
+			"game_over": game_over,
+			"on_close": on_close,
+			"auto_hide": auto_hide
+		})
+		return
+	_show_notification_now(text, game_over, on_close, auto_hide)
+
+func _show_notification_now(text: String, game_over: bool, on_close: Callable, auto_hide: bool) -> void:
 	_game_over = game_over
 	_on_close = on_close
 	if message_label != null:
@@ -67,4 +93,51 @@ func _hide_now(manual: bool) -> void:
 	_tween.parallel().tween_property(self, "modulate:a", 0.0, 0.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	_tween.finished.connect(func():
 		visible = false
+		_show_next_notification()
 	)
+
+func _show_next_notification() -> void:
+	if _notification_queue.is_empty():
+		return
+	var next = _notification_queue.pop_at(0)
+	_show_notification_now(
+		next.get("text", ""),
+		bool(next.get("game_over", false)),
+		next.get("on_close", Callable()),
+		bool(next.get("auto_hide", true))
+	)
+
+func _on_recruitment_pool_changed(count: int) -> void:
+	if count > _last_recruitment_count:
+		var delta = count - _last_recruitment_count
+		show_notification(_format_count_message(delta, "New applicant available.", "New applicants available (%d)."))
+	_last_recruitment_count = count
+
+func _on_quest_requests_changed() -> void:
+	var count = GameData.quest_requests.size()
+	if count > _last_request_count:
+		var delta = count - _last_request_count
+		show_notification(_format_count_message(delta, "New quest request received.", "New quest requests received (%d)."))
+	_last_request_count = count
+
+func _on_messages_changed() -> void:
+	var count = GameData.messages_unread.size()
+	if count > _last_unread_message_count:
+		var delta = count - _last_unread_message_count
+		show_notification(
+			_format_count_message(delta, "New message received.", "New messages received (%d)."),
+			false,
+			Callable(self, "_open_inbox"),
+			true
+		)
+	_last_unread_message_count = count
+
+func _format_count_message(delta: int, singular: String, plural: String) -> String:
+	if delta <= 1:
+		return singular
+	return plural.replace("%d", str(delta))
+
+func _open_inbox() -> void:
+	var side_panel = get_tree().get_root().get_node_or_null("main/SidePanel")
+	if side_panel != null and side_panel.has_method("open_inbox"):
+		side_panel.open_inbox()

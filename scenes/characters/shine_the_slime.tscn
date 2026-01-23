@@ -1,0 +1,128 @@
+[gd_scene load_steps=14 format=3 uid="uid://dombpwyo11trd"]
+
+[ext_resource type="Shader" uid="uid://doi20xel0tdmd" path="res://scripts/shaders/guild_card_image.gdshader" id="1_15om5"]
+[ext_resource type="Texture2D" uid="uid://c157puyps75ap" path="res://assets/Shine/ShinePos1.png" id="1_18n6t"]
+[ext_resource type="Texture2D" uid="uid://302hvqilcgxa" path="res://assets/Shine/ShinePos2.png" id="2_7xufy"]
+[ext_resource type="Script" uid="uid://bo145asmkgxjj" path="res://scripts/shine_the_slime.gd" id="2_edqmn"]
+[ext_resource type="Texture2D" uid="uid://46om1whpk85d" path="res://assets/Shine/shadow (1).png" id="3_15om5"]
+[ext_resource type="Texture2D" uid="uid://cm7pe6qym6xug" path="res://assets/Shine/ShinePos3.png" id="3_ivuqr"]
+[ext_resource type="Texture2D" uid="uid://ctvpr3hf452y4" path="res://assets/Shine/shadow2 (1).png" id="4_edqmn"]
+[ext_resource type="Texture2D" uid="uid://i0hxl5lqcdhx" path="res://assets/Shine/shadow3 (1).png" id="5_xvvoj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fsqvy"]
+shader = ExtResource("1_15om5")
+shader_parameter/speed = 0.0
+shader_parameter/scale = 6.62000031119012
+shader_parameter/contrast = 1.4200000437
+shader_parameter/color_deep = Color(0.037036963, 0.05614449, 0.17486191, 1)
+shader_parameter/color_mid = Color(0.36733335, 0.5091844, 0.884752, 1)
+shader_parameter/color_high = Color(0.68035, 0.7743581, 0.9814766, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ampn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_15om5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_xvvoj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_15om5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_edqmn")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Shader" id="Shader_y7nh7"]
+code = "shader_type canvas_item;
+
+uniform vec4 outline_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform float outline_width : hint_range(0, 10) = 1.0;
+
+// These will appear as a color picker and sliders in your Inspector
+uniform vec4 dot_color : source_color = vec4(1.0, 0.0, 0.0, 1.0); 
+uniform float dot_size : hint_range(1.0, 50.0) = 10.0;
+uniform float dot_opacity : hint_range(0.0, 1.0) = 0.5;
+
+void fragment() {
+	vec2 uv = UV;
+	vec2 screen_uv = FRAGCOORD.xy; // Using screen space for consistent dot size
+	vec4 sprite_color = texture(TEXTURE, uv);
+	
+	// 1. Outline Calculation
+	vec2 ps = TEXTURE_PIXEL_SIZE;
+	float a;
+	a  = texture(TEXTURE, uv + vec2(0.0, -outline_width) * ps).a;
+	a += texture(TEXTURE, uv + vec2(0.0, outline_width) * ps).a;
+	a += texture(TEXTURE, uv + vec2(-outline_width, 0.0) * ps).a;
+	a += texture(TEXTURE, uv + vec2(outline_width, 0.0) * ps).a;
+	a = clamp(a, 0.0, 1.0);
+
+	// 2. Dot Matrix Logic
+	// We use mod() or fract() to create the repeating grid
+	vec2 dot_grid = fract(screen_uv / dot_size);
+	float dist = distance(dot_grid, vec2(0.5));
+	float dot = step(dist, 0.3); // Adjust 0.3 to make dots fatter or thinner
+
+	// 3. Mixing the Colors
+	// We blend the original color with the dot color based on the dot mask
+	vec3 colored_dots = mix(sprite_color.rgb, dot_color.rgb, dot * dot_opacity);
+	
+	// 4. Combining Outline and Sprite
+	vec3 final_rgb = mix(outline_color.rgb, colored_dots, sprite_color.a);
+	float final_alpha = max(a, sprite_color.a);
+
+	COLOR = vec4(final_rgb, final_alpha);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v2prl"]
+shader = SubResource("Shader_y7nh7")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 10.0
+shader_parameter/dot_color = Color(0, 0, 0, 1)
+shader_parameter/dot_size = 9.7090004136775
+shader_parameter/dot_opacity = 0.0590000028025
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_is26o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_18n6t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_7xufy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_18n6t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ivuqr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Shine_the_Slime" type="Panel"]
+material = SubResource("ShaderMaterial_fsqvy")
+custom_minimum_size = Vector2(100, 100)
+offset_right = 1080.0
+offset_bottom = 1080.0
+script = ExtResource("2_edqmn")
+
+[node name="Shadow Animated" type="AnimatedSprite2D" parent="."]
+position = Vector2(536, 534)
+sprite_frames = SubResource("SpriteFrames_5ampn")
+frame_progress = 0.46022078
+
+[node name="Shine Animated" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+material = SubResource("ShaderMaterial_v2prl")
+position = Vector2(543, 543)
+sprite_frames = SubResource("SpriteFrames_is26o")
+frame_progress = 0.890261

@@ -14,6 +14,7 @@ signal waiting_for_departure_changed(count: int)
 signal on_quest_changed(count: int)
 signal quests_changed()
 signal time_changed(day: int, cycle: int, day_progress: float)
+signal messages_changed()
 
 class SettledParty:
 	var id: String
@@ -26,6 +27,20 @@ class SettledParty:
 		id = str(ResourceUID.create_id()) # Generates a unique ID
 		party_name = _name
 		members = _members
+
+class MessageEntry:
+	var id: String
+	var sender: String
+	var subject: String
+	var body: String
+	var metadata: Dictionary = {}
+
+	func _init(_sender: String, _subject: String, _body: String, _metadata: Dictionary = {}):
+		id = str(ResourceUID.create_id())
+		sender = _sender
+		subject = _subject
+		body = _body
+		metadata = _metadata
 
 var active_roster: Array[Adventurer] = []
 var recruitment_pool: Array[Adventurer] = []
@@ -46,6 +61,10 @@ var cycle: int = 1
 var _day_elapsed := 0.0
 var waiting_for_departure: Array[Adventurer] = []
 var on_quest: Array[Adventurer] = []
+var messages_unsent: Array[MessageEntry] = []
+var messages_unread: Array[MessageEntry] = []
+var messages_read: Array[MessageEntry] = []
+var _message_delivery_token := 0
 
 const GR_MAX := 5000
 const GR_STEP := 5
@@ -142,6 +161,10 @@ func reset_game() -> void:
 	active_quests.clear()
 	waiting_for_departure.clear()
 	on_quest.clear()
+	messages_unsent.clear()
+	messages_unread.clear()
+	messages_read.clear()
+	_seed_messages()
 	_day_elapsed = 0.0
 	day = 1
 	cycle = 1
@@ -154,10 +177,72 @@ func reset_game() -> void:
 	notify_waiting_for_departure_changed()
 	notify_on_quest_changed()
 	notify_quests_changed()
+	notify_messages_changed()
 	quests_changed.emit()
 
 func notify_quests_changed() -> void:
 	quests_changed.emit()
+
+func notify_messages_changed() -> void:
+	messages_changed.emit()
+
+# --- Message Pool ---
+func add_unsent_message(message: MessageEntry) -> void:
+	if message == null:
+		return
+	messages_unsent.append(message)
+	notify_messages_changed()
+
+func deliver_message(message: MessageEntry) -> void:
+	if message == null:
+		return
+	if messages_unsent.has(message):
+		messages_unsent.erase(message)
+	if not messages_unread.has(message):
+		messages_unread.append(message)
+	notify_messages_changed()
+
+func mark_message_read(message: MessageEntry) -> void:
+	if message == null:
+		return
+	if messages_unread.has(message):
+		messages_unread.erase(message)
+	if not messages_read.has(message):
+		messages_read.append(message)
+	notify_messages_changed()
+
+func deliver_all_unsent() -> void:
+	if messages_unsent.is_empty():
+		return
+	var pending = messages_unsent.duplicate()
+	messages_unsent.clear()
+	for message in pending:
+		if not messages_unread.has(message):
+			messages_unread.append(message)
+	notify_messages_changed()
+
+func _schedule_unsent_delivery(delay_seconds: float) -> void:
+	_message_delivery_token += 1
+	var token = _message_delivery_token
+	var timer = get_tree().create_timer(delay_seconds)
+	timer.timeout.connect(func():
+		if token != _message_delivery_token:
+			return
+		deliver_all_unsent()
+	)
+
+func _seed_messages() -> void:
+	var onboarding_message = MessageEntry.new(
+		"The Guild",
+		"Welcome to the GILD Ecosystem | Onboarding",
+		"Valued Associate,\n\nWelcome to the family. We are thrilled to have you join our team as a dedicated Agent for the GILD platform. At the Guild, we pride ourselves on a tradition of excellence that spans centuries; a high-impact, proprietary digital solution designed to streamline adventurer management into a single, optimized interface. As an Agent, you are the primary driver of our core mission: facilitating the intersection of client demand and adventurer talent. To ensure your transition into this role is seamless, our designated brand mascot, Shine, is standing by to provide a comprehensive, guided tour of our functional modules.\n\nWe look forward to seeing you disrupt the questing market. Remember: in GILD, your reputation is our greatest asset.\n\nBest regards,\n\nThe Guild Staff Global Operations & Talent Acquisition",
+		{
+			"buttons": [
+				{"label": "Start Onboarding", "id": "start_onboarding"}
+			]
+		}
+	)
+	add_unsent_message(onboarding_message)
 
 # --- Guild Reputation ---
 func set_gr(value: int) -> void:
@@ -235,10 +320,15 @@ func get_daily_caps_for_gr() -> Dictionary:
 
 func advance_time(delta: float) -> void:
 	_day_elapsed += delta
-	_emit_time_changed()
+	var day_advanced = false
 	while _day_elapsed >= DAY_SECONDS:
 		_day_elapsed -= DAY_SECONDS
 		_advance_day()
+		day_advanced = true
+	if day_advanced:
+		time_changed.emit(day, cycle, 0.0)
+	else:
+		_emit_time_changed()
 
 func _emit_time_changed() -> void:
 	var progress = 0.0
@@ -273,7 +363,8 @@ func _show_game_over(message: String) -> void:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	_seed_messages()
+	_schedule_unsent_delivery(10.0)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

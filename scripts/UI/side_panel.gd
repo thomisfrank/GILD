@@ -4,6 +4,7 @@ extends Panel
 	"Dashboard": get_parent().get_node_or_null("Dashboard") as CanvasItem,
 	"Quests": get_parent().get_node_or_null("Quests") as CanvasItem,
 	"Adventurers": get_parent().get_node_or_null("Adventurers") as CanvasItem,
+	"Inbox": get_parent().get_node_or_null("Inbox") as CanvasItem,
 }
 
 @onready var _buttons := {
@@ -12,6 +13,7 @@ extends Panel
 	"Adventurers": $MenuList/ListItem_Adventurers,
 	"Index": $MenuList/ListItem_Index,
 	"Options": $MenuList/ListItem_Options,
+	"Inbox": $Inbox,
 }
 @onready var _budget_button = $Header/BudgetButton
 @onready var _reputation_button = $Header/ReputationButton
@@ -30,6 +32,7 @@ var _spend_start_position := Vector2.ZERO
 var _gain_start_position := Vector2.ZERO
 @onready var _applicant_badge = get_node_or_null("MenuList/ListItem_Adventurers/ApplicantCount")
 @onready var _applicant_count_label = get_node_or_null("MenuList/ListItem_Adventurers/ApplicantCount/CountLabel")
+@onready var _inbox_notif = get_node_or_null("Inbox/Notif")
 
 
 # Called when the node enters the scene tree for the first time.
@@ -63,6 +66,8 @@ func _ready() -> void:
 	GameData.time_changed.connect(_update_hour_label)
 	_update_applicant_count(GameData.recruitment_pool.size())
 	GameData.recruitment_pool_changed.connect(_update_applicant_count)
+	_update_inbox_notif()
+	GameData.messages_changed.connect(_update_inbox_notif)
 
 func _update_budget(value: int) -> void:
 	if _budget_button != null:
@@ -170,6 +175,11 @@ func _update_applicant_count(count: int) -> void:
 	_applicant_badge.visible = count > 0
 	_applicant_count_label.text = str(count)
 
+func _update_inbox_notif() -> void:
+	if _inbox_notif == null:
+		return
+	_inbox_notif.visible = GameData.messages_unread.size() > 0
+
 
 func _on_nav_pressed(nav_name: String) -> void:
 	if not _panels.has(nav_name) or _panels[nav_name] == null:
@@ -186,3 +196,7 @@ func _activate_nav(nav_name: String) -> void:
 		var button: Button = _buttons[button_name]
 		if button != null:
 			button.set_pressed_no_signal(button_name == nav_name)
+
+func open_inbox() -> void:
+	if _panels.has("Inbox") and _panels["Inbox"] != null:
+		_activate_nav("Inbox")
