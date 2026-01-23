@@ -18,13 +18,16 @@ extends Panel
 @onready var _calendar_button = $Header/CalendarButton
 @onready var _hour_label = $HourLabel
 @onready var _spending_label = $SpendingLabel
+@onready var _gaining_label = $GainingLabel
 
 var _displayed_gp := 0
 var _gp_tween: Tween
 var _spend_tween: Tween
+var _gain_tween: Tween
 var _pending_gp_target := -1
 var _is_spending_animation := false
 var _spend_start_position := Vector2.ZERO
+var _gain_start_position := Vector2.ZERO
 @onready var _applicant_badge = get_node_or_null("MenuList/ListItem_Adventurers/ApplicantCount")
 @onready var _applicant_count_label = get_node_or_null("MenuList/ListItem_Adventurers/ApplicantCount/CountLabel")
 
@@ -51,6 +54,7 @@ func _ready() -> void:
 	_update_budget(GameData.gp)
 	GameData.gp_changed.connect(_update_budget)
 	GameData.gp_spent.connect(_on_gp_spent)
+	GameData.gp_gained.connect(_on_gp_gained)
 	_update_reputation(GameData.gr)
 	GameData.gr_changed.connect(_update_reputation)
 	_update_calendar(GameData.day, GameData.cycle)
@@ -80,7 +84,7 @@ func _update_hour_label(_day: int, _cycle: int, day_progress: float) -> void:
 	var total_minutes = int(floor(day_progress * 24.0 * 60.0))
 	if total_minutes >= 1440:
 		total_minutes = 1439
-	var hour24 = total_minutes / 60
+	var hour24 = int(total_minutes / 60.0)
 	var minute = total_minutes % 60
 	var am_pm = "AM" if hour24 < 12 else "PM"
 	var hour12 = hour24 % 12
@@ -131,6 +135,33 @@ func _animate_spending_label(amount: int) -> void:
 		_spending_label.visible = false
 		_spending_label.position = _spend_start_position
 		_spending_label.modulate.a = 1.0
+	)
+
+func _on_gp_gained(amount: int, new_gp: int) -> void:
+	_pending_gp_target = new_gp
+	_is_spending_animation = false
+	_animate_gaining_label(amount)
+	_animate_budget_to(new_gp, 0.2)
+
+func _animate_gaining_label(amount: int) -> void:
+	if _gaining_label == null:
+		return
+	if _gain_tween != null:
+		_gain_tween.kill()
+	if _gain_start_position == Vector2.ZERO:
+		_gain_start_position = _gaining_label.position
+	_gaining_label.text = "+%d" % amount
+	_gaining_label.visible = true
+	_gaining_label.modulate.a = 1.0
+	_gaining_label.position = _gain_start_position
+	var end_position = _gain_start_position + Vector2(0.0, -24.0)
+	_gain_tween = create_tween()
+	_gain_tween.tween_property(_gaining_label, "position", end_position, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_gain_tween.parallel().tween_property(_gaining_label, "modulate:a", 0.0, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	_gain_tween.finished.connect(func():
+		_gaining_label.visible = false
+		_gaining_label.position = _gain_start_position
+		_gaining_label.modulate.a = 1.0
 	)
 
 func _update_applicant_count(count: int) -> void:

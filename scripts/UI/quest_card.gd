@@ -4,16 +4,19 @@ signal accept_requested(quest_data: Dictionary)
 signal reject_requested(quest_data: Dictionary)
 signal roster_pick_requested(card: Control, slot_index: int)
 signal adventurer_unassigned(adventurer: Adventurer)
+signal results_requested(quest_data: Dictionary)
+signal quest_completed(quest_data: Dictionary)
 
 var quest_data: Dictionary = {}
 
 @onready var timer_label = $TimerLabel
 @onready var quest_timer = $TimerLabel/QuestTimer
+@onready var timer_progress = $TimerLabel/TimerProgressBar
 @onready var description_label = $QuestText
-@onready var modifier_label = _get_modifier_label()
-@onready var challenge_score_label = $CombatValue
+@onready var combat_value_label = $CombatValue
 @onready var reject_button = $Buttons/RejectButton
 @onready var accept_button = $Buttons/AcceptButton
+@onready var button_separator = $Buttons/HSeparator
 @onready var adventurer_slots = $AdventurerSlots
 @onready var success_chance_label = $SuccessChance
 @onready var skill_slots = _get_skill_slots()
@@ -40,34 +43,50 @@ const STYLE_ICON_TEXTURES := {
 var _slot_buttons: Array[Button] = []
 var _selected_adventurers: Array[Adventurer] = []
 var _required_slots := 0
+var _timer_duration := 0
+var _timer_started_at_ms := -1
+var _is_active := false
+var _quest_completed_emitted := false
+var _state := "requested"
+var _last_success_chance := 0
 
 func setup(data: Dictionary) -> void:
 	quest_data = data.duplicate(true)
+	_quest_completed_emitted = false
+	_last_success_chance = 0
+	if _slot_buttons.is_empty():
+		_connect_adventurer_slots()
+	_apply_active_state(data)
 	_apply_description(data)
-	_apply_modifier_fragment(data)
 	_apply_skill_slots(data)
 	_apply_vibe_icons(data)
 	_apply_timer(data)
 	_apply_rank(data)
 	_required_slots = int(data.get("required_slots", 0))
 	_apply_slot_requirements()
+	_apply_assigned_adventurers(data)
 	_apply_success_chance()
+
+func _apply_active_state(data: Dictionary) -> void:
+	_state = str(data.get("status", "requested"))
+	_is_active = _state != "requested"
+	if reject_button != null:
+		reject_button.visible = _state == "requested"
+	if accept_button != null:
+		accept_button.visible = _state != "active"
+		accept_button.text = "Accept" if _state == "requested" else "Show Results"
+		if _state == "completed":
+			accept_button.disabled = false
+	if button_separator != null:
+		button_separator.visible = _state == "requested"
+	for slot in _slot_buttons:
+		slot.disabled = _is_active
 
 func _apply_description(data: Dictionary) -> void:
 	if description_label == null:
 		return
 	var description = str(data.get("description", "")).strip_edges()
-	if description == "":
-		description = _build_description(data)
 	description_label.text = description
-
-func _apply_modifier_fragment(data: Dictionary) -> void:
-	if modifier_label == null:
-		return
-	var fragment = str(data.get("modifier_fragment", "")).strip_edges()
-	modifier_label.visible = fragment != ""
-	if fragment != "":
-		modifier_label.text = fragment
 
 func _apply_skill_slots(data: Dictionary) -> void:
 	if skill_slots.is_empty():
@@ -99,26 +118,6 @@ func _set_vibe_icon(target: Panel, textures: Dictionary, key: String) -> void:
 	target.add_theme_stylebox_override("panel", stylebox)
 	target.visible = true
 
-func _build_description(data: Dictionary) -> String:
-	var description = Quests.QUEST_DESCRIPTION_FORMAT
-	var replacements = {
-		"[ClientName]": str(data.get("client_name", "")),
-		"[Desc Fragment]": str(data.get("desc_fragment", "")),
-		"[Job Fragment]": str(data.get("job_fragment", "")),
-		"[request fragment]": str(data.get("request_fragment", "")),
-		"[Quest Fragment]": str(data.get("quest_fragment", "")),
-		"[Location]": str(data.get("location", ""))
-	}
-	for key in replacements.keys():
-		description = description.replace(key, replacements[key])
-	return description
-
-func _get_modifier_label() -> RichTextLabel:
-	for node_name in ["DifficultyModifier", "ModifierFragment", "Modifier"]:
-		var node = get_node_or_null(node_name)
-		if node is RichTextLabel:
-			return node
-	return null
 
 func _get_skill_slots() -> Array[RichTextLabel]:
 	var slots: Array[RichTextLabel] = []
@@ -131,25 +130,41 @@ func _get_skill_slots() -> Array[RichTextLabel]:
 func _apply_timer(data: Dictionary) -> void:
 	if timer_label == null:
 		return
+	if _state == "completed":
+		_timer_started_at_ms = -1
+		_timer_duration = int(data.get("duration_seconds", 0))
+		timer_label.text = _format_duration(0)
+		if timer_progress != null:
+			timer_progress.max_value = max(_timer_duration, 0)
+			timer_progress.value = timer_progress.max_value
+		set_process(false)
+		return
+	_timer_duration = int(data.get("duration_seconds", 0))
+	_timer_started_at_ms = int(data.get("accepted_at_ms", -1))
+	if _timer_duration > 0 and _timer_started_at_ms > 0:
+		if timer_progress != null:
+			timer_progress.max_value = _timer_duration
+		set_process(true)
+		_update_timer_ui()
+		return
 	if data.has("duration_label"):
 		timer_label.text = str(data["duration_label"])
 		return
-	var duration_seconds = int(data.get("duration_seconds", 0))
-	if duration_seconds > 0:
-		timer_label.text = _format_duration(duration_seconds)
+	if _timer_duration > 0:
+		timer_label.text = _format_duration(_timer_duration)
 		if quest_timer != null:
 			quest_timer.stop()
-			quest_timer.wait_time = duration_seconds
+			quest_timer.wait_time = _timer_duration
 	else:
 		var time_remaining = str(data.get("time_remaining", "")).strip_edges()
 		if time_remaining != "":
 			timer_label.text = time_remaining
 
 func _apply_rank(data: Dictionary) -> void:
-	if challenge_score_label == null:
+	if combat_value_label == null:
 		return
 	if data.has("combat_value"):
-		challenge_score_label.text = str(data["combat_value"])
+		combat_value_label.text = str(data["combat_value"])
 
 func _format_duration(seconds: int) -> String:
 	var clamped = max(seconds, 0)
@@ -163,13 +178,40 @@ func _ready() -> void:
 		reject_button.pressed.connect(_on_reject_pressed)
 	if accept_button != null:
 		accept_button.pressed.connect(_on_accept_pressed)
-	_connect_adventurer_slots()
+	if _slot_buttons.is_empty():
+		_connect_adventurer_slots()
+	set_process(_timer_started_at_ms > 0 and _timer_duration > 0)
+
+func _process(_delta: float) -> void:
+	if _timer_started_at_ms <= 0 or _timer_duration <= 0:
+		return
+	_update_timer_ui()
+
+func _update_timer_ui() -> void:
+	if timer_label == null:
+		return
+	var elapsed = (Time.get_ticks_msec() - _timer_started_at_ms) / 1000.0
+	var remaining = max(_timer_duration - int(floor(elapsed)), 0)
+	timer_label.text = _format_duration(remaining)
+	if timer_progress != null:
+		timer_progress.value = _timer_duration - remaining
+	if remaining <= 0:
+		if not _quest_completed_emitted:
+			_quest_completed_emitted = true
+			quest_completed.emit(quest_data)
+		set_process(false)
+
+func get_success_chance() -> int:
+	return _last_success_chance
 
 func _on_reject_pressed() -> void:
 	reject_requested.emit(quest_data)
 
 func _on_accept_pressed() -> void:
-	accept_requested.emit(quest_data)
+	if _state == "requested":
+		accept_requested.emit(quest_data)
+	elif _state == "completed":
+		results_requested.emit(quest_data)
 
 func get_selected_adventurers() -> Array[Adventurer]:
 	var result: Array[Adventurer] = []
@@ -264,9 +306,12 @@ func _apply_success_chance() -> void:
 	if quest_score > 0:
 		chance = int(round(100.0 * party_score / quest_score))
 
-	var slots_required = _required_slots if _required_slots > 0 else _slot_buttons.size()
-	accept_button.disabled = selected_count < 1
-	_animate_success_chance(clamp(chance, 0, 100))
+	if _state == "completed":
+		accept_button.disabled = false
+	else:
+		accept_button.disabled = selected_count < 1
+	_last_success_chance = clamp(chance, 0, 100)
+	_animate_success_chance(_last_success_chance)
 
 func _vibe_points_for_match(quest_vibe: Dictionary, has_personality: bool, has_style: bool) -> float:
 	if quest_vibe.is_empty():
@@ -294,6 +339,17 @@ func _apply_slot_requirements() -> void:
 		var enabled = i < slots_required
 		slot.visible = enabled
 		slot.disabled = not enabled
+
+func _apply_assigned_adventurers(data: Dictionary) -> void:
+	if _slot_buttons.is_empty():
+		return
+	_selected_adventurers.clear()
+	var assigned: Array = data.get("assigned_adventurers", [])
+	var max_count = min(assigned.size(), _slot_buttons.size())
+	for i in range(max_count):
+		var adventurer = assigned[i]
+		if adventurer != null:
+			assign_adventurer(i, adventurer)
 
 func _animate_success_chance(target: int) -> void:
 	if success_chance_label == null:

@@ -3,6 +3,7 @@ extends Node
 signal gp_changed(new_gp: int)
 signal gr_changed(new_gr: int)
 signal gp_spent(amount: int, new_gp: int)
+signal gp_gained(amount: int, new_gp: int)
 signal recruitment_pool_changed(count: int)
 signal settled_parties_changed()
 signal quest_requests_changed()
@@ -48,7 +49,6 @@ var on_quest: Array[Adventurer] = []
 
 const GR_MAX := 5000
 const GR_STEP := 5
-const GR_MODIFIERS_MIN := 1500
 const DAY_SECONDS := 300.0
 const DAYS_PER_CYCLE := 24
 const MIN_DAILY_SPAWNS := 2
@@ -60,6 +60,11 @@ const GR_THRESHOLDS := [
 	{"min": 1000, "rank": "B"},
 	{"min": 500, "rank": "C"}
 ]
+const INJURY_RECOVERY := {
+	"Minor": "Unavailable for 1 quest.",
+	"Major": "Unavailable for 2 quests.",
+	"Life-Threatening": "Unavailable for 4 quests."
+}
 
 # --- Party Management Functions ---
 
@@ -103,7 +108,11 @@ func spend_gp(amount: int) -> void:
 	gp_spent.emit(amount, new_gp)
 
 func add_gp(amount: int) -> void:
-	set_gp(gp + amount)
+	if amount <= 0:
+		return
+	var new_gp = gp + amount
+	set_gp(new_gp)
+	gp_gained.emit(amount, new_gp)
 
 func notify_recruitment_pool_changed() -> void:
 	recruitment_pool_changed.emit(recruitment_pool.size())
@@ -119,6 +128,32 @@ func notify_on_quest_changed() -> void:
 
 func notify_quest_requests_changed() -> void:
 	quest_requests_changed.emit()
+
+func reset_game() -> void:
+	active_roster.clear()
+	recruitment_pool.clear()
+	rejected_pool.clear()
+	quest_unseen.clear()
+	quest_requested.clear()
+	quest_rejected.clear()
+	quest_accepted.clear()
+	quest_failed.clear()
+	completed_quests.clear()
+	active_quests.clear()
+	waiting_for_departure.clear()
+	on_quest.clear()
+	_day_elapsed = 0.0
+	day = 1
+	cycle = 1
+	set_gp(50)
+	set_gr(5)
+	day_changed.emit(day, cycle)
+	cycle_changed.emit(cycle)
+	notify_recruitment_pool_changed()
+	notify_active_roster_changed()
+	notify_waiting_for_departure_changed()
+	notify_on_quest_changed()
+	notify_quests_changed()
 	quests_changed.emit()
 
 func notify_quests_changed() -> void:
@@ -142,10 +177,6 @@ func get_max_rank_for_gr() -> String:
 		if gr >= int(entry["min"]):
 			return str(entry["rank"])
 	return "F"
-
-func are_modifiers_enabled() -> bool:
-	# Difficulty modifiers unlock at Rank A (1500 GR).
-	return gr >= GR_MODIFIERS_MIN
 
 func is_adventurer_available(adventurer: Adventurer) -> bool:
 	return active_roster.has(adventurer)
@@ -228,8 +259,17 @@ func _apply_monthly_costs() -> void:
 	var total_retainer = 0
 	for adventurer in active_roster:
 		total_retainer += int(adventurer.retainer_fee)
-	if total_retainer > 0:
-		spend_gp(total_retainer)
+	if total_retainer <= 0:
+		return
+	if gp <= 0:
+		_show_game_over("Sorry, you've not met your quotas, so we're transitioning you out of employment at GILD. Best of luck out there.")
+		return
+	spend_gp(total_retainer)
+
+func _show_game_over(message: String) -> void:
+	var panel = get_tree().get_root().get_node_or_null("main/NotifPanel")
+	if panel != null and panel.has_method("show_notification"):
+		panel.show_notification(message, true)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

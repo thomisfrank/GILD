@@ -1,7 +1,9 @@
 extends Panel
 
 @export var card_scene: PackedScene
-@onready var quest_list = $Request
+@onready var request_list = $Request
+@onready var active_list = $Active
+@onready var completed_list = $Completed
 @onready var nav_container = $Nav2
 @onready var nav_left = $Nav2/left
 @onready var nav_right = $Nav2/right
@@ -11,6 +13,18 @@ extends Panel
 @onready var active_count_label = $Nav/NavOption_Active/Active/Counter/Count
 @onready var completed_count_label = $Nav/NavOption_Completed/Completed/Counter/Count
 @onready var roster_pick_panel = $RosterPickPanel
+var overlay_panel: Control = null
+var overlay_result_label: RichTextLabel = null
+var overlay_rewards_label: RichTextLabel = null
+var overlay_note_label: RichTextLabel = null
+var overlay_button: Button = null
+@onready var tab_nav = $Nav
+@onready var request_button = $Nav/NavOption_Request
+@onready var active_button = $Nav/NavOption_Active
+@onready var completed_button = $Nav/NavOption_Completed
+@onready var request_indicator = $Nav/NavOption_Request/Request/Indicator
+@onready var active_indicator = $Nav/NavOption_Active/Active/Indicator
+@onready var completed_indicator = $Nav/NavOption_Completed/Completed/Indicator
 
 const PAGE_SIZE := 3
 const RANK_ORDER := ["F", "E", "D", "C", "B", "A", "S", "SS", "SSS"]
@@ -25,6 +39,17 @@ const RANK_SLOT_RANGES := {
 	"SS": {"min": 5, "max": 5},
 	"SSS": {"min": 5, "max": 5}
 }
+@export var rank_duration_labels := {
+	"F": "5-10m",
+	"E": "10-30m",
+	"D": "30-60m",
+	"C": "2-4h",
+	"B": "2-4h",
+	"A": "8-12h",
+	"S": "8-12h",
+	"SS": "24-48h",
+	"SSS": "48h"
+}
 const TEST_QUESTS := [
 	{
 		"id": "quest_01",
@@ -32,7 +57,6 @@ const TEST_QUESTS := [
 		"combat_value": 5,
 		"required_skills": [],
 		"required_vibe": {"personality": "Irritable"},
-		"quest_score": 10,
 		"description": "Blasted, I’ve been blighted with rats. Exterminate them. -Jem the baker",
 		"reward": "100 GR, 100 GP",
 		"success_note": "Aye, thank ye.",
@@ -45,7 +69,6 @@ const TEST_QUESTS := [
 		"combat_value": 10,
 		"required_skills": [],
 		"required_vibe": {"personality": "Cheerful", "style": "Cooperative"},
-		"quest_score": 15,
 		"description": "Please protect me from the slimes in the forest, I need to gather medicinal herbs. -Katrina",
 		"reward": "150 GR, 150 GP",
 		"success_note": "Thank you, I’m so grateful!",
@@ -58,7 +81,6 @@ const TEST_QUESTS := [
 		"combat_value": 10,
 		"required_skills": [],
 		"required_vibe": {"personality": "Calm", "style": "Supportive"},
-		"quest_score": 15,
 		"description": "The goblin population is getting dangerously high, open call to reduce their numbers.",
 		"reward": "200 GR, 150 GP",
 		"success_note": "The people are in your debt.",
@@ -71,7 +93,6 @@ const TEST_QUESTS := [
 		"combat_value": 15,
 		"required_skills": ["Maker's Point", "Salamander"],
 		"required_vibe": {"personality": "Irritable", "style": "Inflexible"},
-		"quest_score": 30,
 		"description": "A Kobold prince will be crowned this blood moon and evolve into a Kobold King, it must be killed before then. - Jaur, The Wise",
 		"reward": "200 GR, 200 GP, Item: Kobold Cleaver",
 		"success_note": "You’ve done the world a favor.",
@@ -84,7 +105,6 @@ const TEST_QUESTS := [
 		"combat_value": 30,
 		"required_skills": ["Mistrunning", "Rain of Healing"],
 		"required_vibe": {"personality": "Melancholic", "style": "Coordinating"},
-		"quest_score": 50,
 		"description": "My boys went off exploring and now they're trapped in a cave filled with monsters -Mama Maam",
 		"reward": "300 GR, 300 GP, Title: \", the Protector\"",
 		"success_note": "My boys!",
@@ -97,7 +117,6 @@ const TEST_QUESTS := [
 		"combat_value": 50,
 		"required_skills": ["Heaven's Shield", "Arcane Arrow", "Behind You!", "Magic Bullet"],
 		"required_vibe": {"personality": "Cheerful", "style": "Distant"},
-		"quest_score": 75,
 		"description": "For reasons I can’t get into: I need to get across the border without being recognized. -Councilman Rich",
 		"reward": "500 GR, 500 GP, Item: Magic Amulet",
 		"success_note": "Thank the heavens! You have my gratitude!",
@@ -110,7 +129,6 @@ const TEST_QUESTS := [
 		"combat_value": 75,
 		"required_skills": ["Mistrunning", "Skyward Thrust", "Kobold Cleaver", "Magic Amulet"],
 		"required_vibe": {"personality": "Calm", "style": "Supportive"},
-		"quest_score": 100,
 		"description": "The temple only rises from the lake once every fifty years. I must explore it before it sinks again and I need protection. -Dr Enrd",
 		"reward": "800 GR, 850 GP, Item: Aquamarine Ring",
 		"success_note": "I may go back into the depths with it.",
@@ -123,7 +141,6 @@ const TEST_QUESTS := [
 		"combat_value": 100,
 		"required_skills": ["Skyward Thrust", "Rain of Healing", "Salamander", "Double Shot", "Glint of Steel"],
 		"required_vibe": {"personality": "Irritable", "style": "Cooperative"},
-		"quest_score": 130,
 		"description": "The capital is under attack. Hold the main gate until the reinforcements arrive.",
 		"reward": "1200 GR, 1050 GP, Title: \", the Friendly\"",
 		"success_note": "You lot might think of becoming knights! -Sir Issac Fiyeten",
@@ -136,7 +153,6 @@ const TEST_QUESTS := [
 		"combat_value": 250,
 		"required_skills": ["Aquamarine Ring", "Rain of Healing", "Salamander", "Kobold Cleaver", "Magic Amulet", "Explosion Bolt", "Maker's Point", "Heaven's Shield"],
 		"required_vibe": {"personality": "Calm", "style": "Supportive"},
-		"quest_score": 300,
 		"description": "The world-ender has spawned and is looking for a fight. Any who is brave enough",
 		"reward": "1500 GR, 2000 GP, Item: Aquamarine Ring, Title: \", the Brave\"",
 		"success_note": "Henceforth you all should be known as heroes!",
@@ -155,11 +171,14 @@ var current_page := 0
 var page_buttons: Array[Button] = []
 var _pending_pick_card: Control = null
 var _pending_pick_slot_index := -1
-var _test_quest_index := 0
+var _current_tab := "Request"
+var _pending_result_quest: Dictionary = {}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_setup_navigation()
+	_setup_tabs()
+	_setup_overlay()
 	_seed_unseen_quests()
 	_generate_daily_quests()
 	_hide_roster_pick_panel()
@@ -168,6 +187,25 @@ func _ready() -> void:
 	if roster_pick_panel != null and roster_pick_panel.has_signal("adventurer_selected"):
 		roster_pick_panel.adventurer_selected.connect(_on_roster_adventurer_selected)
 	set_process_unhandled_input(true)
+
+func _setup_overlay() -> void:
+	overlay_panel = _resolve_overlay_panel()
+	if overlay_panel == null:
+		return
+	overlay_result_label = overlay_panel.get_node_or_null("ResultsPanel/RESULT LABEL") as RichTextLabel
+	overlay_rewards_label = overlay_panel.get_node_or_null("ResultsPanel/REWARDS_PENALTY") as RichTextLabel
+	overlay_note_label = overlay_panel.get_node_or_null("ResultsPanel/NOTE") as RichTextLabel
+	overlay_button = overlay_panel.get_node_or_null("ResultsPanel/Button") as Button
+	overlay_panel.visible = false
+	if overlay_button != null:
+		overlay_button.pressed.connect(_on_overlay_collect_pressed)
+
+func _resolve_overlay_panel() -> Control:
+	var local_overlay = get_node_or_null("OVERLAY") as Control
+	if local_overlay != null:
+		return local_overlay
+	var root_overlay = get_tree().get_root().get_node_or_null("main/OVERLAY") as Control
+	return root_overlay
 
 func generate_quests(amount: int) -> void:
 	if card_scene == null:
@@ -223,27 +261,62 @@ func _setup_navigation() -> void:
 	nav_left.gui_input.connect(_on_nav_button_input.bind("left"))
 	nav_right.gui_input.connect(_on_nav_button_input.bind("right"))
 
+func _setup_tabs() -> void:
+	if tab_nav != null:
+		tab_nav.z_as_relative = false
+		tab_nav.z_index = 200
+		tab_nav.mouse_filter = Control.MOUSE_FILTER_STOP
+		tab_nav.move_to_front()
+	if request_button != null:
+		request_button.mouse_filter = Control.MOUSE_FILTER_STOP
+		for child in request_button.get_children():
+			if child is Control:
+				child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		request_button.pressed.connect(_set_tab.bind("Request"))
+	if active_button != null:
+		active_button.mouse_filter = Control.MOUSE_FILTER_STOP
+		for child in active_button.get_children():
+			if child is Control:
+				child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		active_button.pressed.connect(_set_tab.bind("Active"))
+	if completed_button != null:
+		completed_button.mouse_filter = Control.MOUSE_FILTER_STOP
+		for child in completed_button.get_children():
+			if child is Control:
+				child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		completed_button.pressed.connect(_set_tab.bind("Completed"))
+	_set_tab(_current_tab)
+
 func _render_page() -> void:
-	for child in quest_list.get_children():
+	var list_container = _get_active_list_container()
+	var quest_pool = _get_active_quest_pool()
+	if list_container == null:
+		return
+	for child in list_container.get_children():
 		child.queue_free()
 	var start = current_page * PAGE_SIZE
-	var end = min(start + PAGE_SIZE, GameData.quest_requested.size())
+	var end = min(start + PAGE_SIZE, quest_pool.size())
 	for i in range(start, end):
-		var entry = GameData.quest_requested[i]
+		var entry = quest_pool[i]
 		var card = card_scene.instantiate()
-		quest_list.add_child(card)
+		list_container.add_child(card)
 		if card.has_method("setup"):
 			card.setup(entry)
 			if card.has_signal("reject_requested"):
 				card.reject_requested.connect(_on_card_reject_requested.bind(card))
 			if card.has_signal("accept_requested"):
 				card.accept_requested.connect(_on_card_accept_requested.bind(card))
+			if card.has_signal("results_requested"):
+				card.results_requested.connect(_on_card_results_requested.bind(card))
+			if card.has_signal("quest_completed"):
+				card.quest_completed.connect(_on_card_quest_completed.bind(card))
 			if card.has_signal("roster_pick_requested"):
 				card.roster_pick_requested.connect(_on_roster_pick_requested)
 			if card.has_signal("adventurer_unassigned"):
 				card.adventurer_unassigned.connect(_on_adventurer_unassigned)
 		else:
 			push_error("Quest card scene is missing a setup() method.")
+	_bring_nav_to_front()
 
 func _refresh_pagination() -> void:
 	for button in page_buttons:
@@ -251,7 +324,7 @@ func _refresh_pagination() -> void:
 	page_buttons.clear()
 
 	var total_pages = _get_total_pages()
-	nav_container.visible = GameData.quest_requested.size() > PAGE_SIZE
+	nav_container.visible = _get_active_quest_pool().size() > PAGE_SIZE
 	nav_left.disabled = current_page <= 0
 	nav_right.disabled = current_page >= total_pages - 1
 
@@ -266,11 +339,13 @@ func _refresh_pagination() -> void:
 		nav_container.add_child(button)
 		nav_container.move_child(button, nav_right.get_index())
 		page_buttons.append(button)
+	_bring_nav_to_front()
 
 func _get_total_pages() -> int:
-	if GameData.quest_requested.is_empty():
+	var pool = _get_active_quest_pool()
+	if pool.is_empty():
 		return 0
-	return int(ceil(float(GameData.quest_requested.size()) / float(PAGE_SIZE)))
+	return int(ceil(float(pool.size()) / float(PAGE_SIZE)))
 
 func _set_page(page_index: int) -> void:
 	current_page = clamp(page_index, 0, _get_total_pages() - 1)
@@ -298,15 +373,46 @@ func _on_card_reject_requested(quest_data: Dictionary, card: Control) -> void:
 	GameData.notify_quests_changed()
 
 func _on_card_accept_requested(quest_data: Dictionary, card: Control) -> void:
-	if _move_requested_to(GameData.quest_accepted, quest_data):
+	if _move_requested_to(GameData.quest_accepted, quest_data, card):
 		GameData.active_quests.append(quest_data)
 	if card != null and card.has_method("get_selected_adventurers"):
 		for adventurer in card.get_selected_adventurers():
 			GameData.move_adventurer_to_on_quest(adventurer)
+	_show_accept_notification(quest_data)
 	if is_instance_valid(card):
 		card.queue_free()
 	_update_counts()
 	GameData.notify_quests_changed()
+
+func _on_card_quest_completed(quest_data: Dictionary, card: Control) -> void:
+	var completed = _move_active_to_completed(quest_data)
+	if completed.is_empty():
+		return
+	_show_complete_notification(completed)
+	if is_instance_valid(card):
+		card.queue_free()
+	_update_counts()
+	GameData.notify_quests_changed()
+
+func _on_card_results_requested(quest_data: Dictionary, _card: Control) -> void:
+	var entry = _find_completed_entry(str(quest_data.get("id", "")))
+	if entry.is_empty():
+		return
+	_show_results_overlay(entry)
+
+func _show_accept_notification(quest_data: Dictionary) -> void:
+	var panel = get_tree().get_root().get_node_or_null("main/NotifPanel")
+	if panel == null or not panel.has_method("show_notification"):
+		return
+	var quest_name = str(quest_data.get("name", "")).strip_edges()
+	if quest_name == "":
+		quest_name = str(quest_data.get("title", "")).strip_edges()
+	if quest_name == "":
+		quest_name = str(quest_data.get("description", "")).strip_edges()
+	if quest_name == "":
+		quest_name = "the quest"
+	var message = "You accepted %s" % quest_name
+	panel.show_notification(message)
 
 func _on_roster_pick_requested(card: Control, slot_index: int) -> void:
 	if roster_pick_panel != null:
@@ -330,15 +436,57 @@ func _on_roster_adventurer_selected(adventurer: Adventurer) -> void:
 	_pending_pick_slot_index = -1
 	_hide_roster_pick_panel()
 
+func _set_tab(tab_name: String) -> void:
+	_current_tab = tab_name
+	if request_list != null:
+		request_list.visible = tab_name == "Request"
+	if active_list != null:
+		active_list.visible = tab_name == "Active"
+	if completed_list != null:
+		completed_list.visible = tab_name == "Completed"
+	if request_indicator != null:
+		request_indicator.visible = tab_name == "Request"
+	if active_indicator != null:
+		active_indicator.visible = tab_name == "Active"
+	if completed_indicator != null:
+		completed_indicator.visible = tab_name == "Completed"
+	current_page = 0
+	_render_page()
+	_refresh_pagination()
+
+func _get_active_quest_pool() -> Array:
+	if _current_tab == "Active":
+		return GameData.quest_accepted
+	if _current_tab == "Completed":
+		return GameData.completed_quests
+	return GameData.quest_requested
+
+func _get_active_list_container() -> VBoxContainer:
+	if _current_tab == "Active":
+		return active_list
+	if _current_tab == "Completed":
+		return $Completed
+	return request_list
+
+func _bring_nav_to_front() -> void:
+	if tab_nav != null:
+		tab_nav.move_to_front()
+
 func _on_adventurer_unassigned(adventurer: Adventurer) -> void:
 	GameData.move_adventurer_to_active(adventurer)
 
-func _move_requested_to(target_list: Array, quest_data: Dictionary) -> bool:
+func _move_requested_to(target_list: Array, quest_data: Dictionary, card: Control = null) -> bool:
 	var quest_id = quest_data.get("id", "")
 	var removed := false
 	for i in range(GameData.quest_requested.size()):
 		if GameData.quest_requested[i].get("id", "") == quest_id:
 			var entry = GameData.quest_requested[i]
+			if card != null and card.has_method("get_selected_adventurers"):
+				entry["assigned_adventurers"] = card.get_selected_adventurers()
+				entry["accepted_at_ms"] = Time.get_ticks_msec()
+				entry["status"] = "active"
+				if card.has_method("get_success_chance"):
+					entry["success_chance"] = int(card.get_success_chance())
 			GameData.quest_requested.remove_at(i)
 			target_list.append(entry)
 			removed = true
@@ -346,6 +494,97 @@ func _move_requested_to(target_list: Array, quest_data: Dictionary) -> bool:
 	_render_page()
 	_refresh_pagination()
 	return removed
+
+func _move_active_to_completed(quest_data: Dictionary) -> Dictionary:
+	var quest_id = quest_data.get("id", "")
+	for i in range(GameData.quest_accepted.size()):
+		var entry = GameData.quest_accepted[i]
+		if entry.get("id", "") == quest_id:
+			GameData.quest_accepted.remove_at(i)
+			var success_chance = int(entry.get("success_chance", 0))
+			var success = randf() * 100.0 <= float(success_chance)
+			entry["status"] = "completed"
+			entry["completed_at_ms"] = Time.get_ticks_msec()
+			entry["result_success"] = success
+			entry["result_note"] = str(entry.get("success_note" if success else "failure_note", "")).strip_edges()
+			var reward_text = str(entry.get("reward", "")).strip_edges()
+			var penalty_text = str(entry.get("penalty", "")).strip_edges()
+			var reward_vals = _extract_currency(reward_text)
+			var penalty_vals = _extract_currency(penalty_text)
+			entry["reward_gp"] = reward_vals["gp"]
+			entry["reward_gr"] = reward_vals["gr"]
+			entry["penalty_gp"] = penalty_vals["gp"]
+			entry["penalty_gr"] = penalty_vals["gr"]
+			entry["result_text"] = reward_text if success else penalty_text
+			entry["rewards_collected"] = false
+			GameData.completed_quests.append(entry)
+			return entry
+	return {}
+
+func _extract_currency(text: String) -> Dictionary:
+	var gp_total = 0
+	var gr_total = 0
+	var gp_regex = RegEx.new()
+	gp_regex.compile("(\\d+)\\s*GP")
+	var gr_regex = RegEx.new()
+	gr_regex.compile("(\\d+)\\s*GR")
+	for match in gp_regex.search_all(text):
+		gp_total += int(match.get_string(1))
+	for match in gr_regex.search_all(text):
+		gr_total += int(match.get_string(1))
+	return {"gp": gp_total, "gr": gr_total}
+
+func _show_complete_notification(quest_data: Dictionary) -> void:
+	var panel = get_tree().get_root().get_node_or_null("main/NotifPanel")
+	if panel == null or not panel.has_method("show_notification"):
+		return
+	var quest_name = str(quest_data.get("name", "")).strip_edges()
+	if quest_name == "":
+		quest_name = str(quest_data.get("title", "")).strip_edges()
+	if quest_name == "":
+		quest_name = str(quest_data.get("description", "")).strip_edges()
+	if quest_name == "":
+		quest_name = "Quest"
+	panel.show_notification("%s complete" % quest_name, false, Callable(self, "_on_completed_notification_closed"), false)
+
+func _on_completed_notification_closed() -> void:
+	_set_tab("Completed")
+
+func _show_results_overlay(quest_data: Dictionary) -> void:
+	if overlay_panel == null:
+		return
+	_pending_result_quest = quest_data
+	if overlay_result_label != null:
+		overlay_result_label.text = "SUCCESS" if quest_data.get("result_success", false) else "FAILURE"
+	if overlay_rewards_label != null:
+		overlay_rewards_label.text = str(quest_data.get("result_text", "")).strip_edges()
+	if overlay_note_label != null:
+		overlay_note_label.text = str(quest_data.get("result_note", "")).strip_edges()
+	if overlay_button != null:
+		overlay_button.text = "Collect Rewards"
+	overlay_panel.visible = true
+	overlay_panel.move_to_front()
+
+func _find_completed_entry(quest_id: String) -> Dictionary:
+	for entry in GameData.completed_quests:
+		if entry.get("id", "") == quest_id:
+			return entry
+	return {}
+
+func _on_overlay_collect_pressed() -> void:
+	if _pending_result_quest.is_empty():
+		return
+	if not bool(_pending_result_quest.get("rewards_collected", false)):
+		var success = bool(_pending_result_quest.get("result_success", false))
+		if success:
+			GameData.add_gp(int(_pending_result_quest.get("reward_gp", 0)))
+			GameData.add_gr(int(_pending_result_quest.get("reward_gr", 0)))
+		else:
+			GameData.spend_gp(int(_pending_result_quest.get("penalty_gp", 0)))
+			GameData.spend_gr(int(_pending_result_quest.get("penalty_gr", 0)))
+		_pending_result_quest["rewards_collected"] = true
+	if overlay_panel != null:
+		overlay_panel.visible = false
 
 func _update_counts() -> void:
 	if request_count_label != null:
@@ -361,39 +600,6 @@ func _hide_roster_pick_panel() -> void:
 			roster_pick_panel.hide_with_slide()
 		else:
 			roster_pick_panel.visible = false
-
-func _build_quest_data() -> Dictionary:
-	var max_rank = GameData.get_max_rank_for_gr()
-	var max_rank_index = RANK_ORDER.find(max_rank)
-	if max_rank_index == -1:
-		max_rank_index = 0
-	while true:
-		if TEST_QUESTS.is_empty():
-			return {}
-		var entry = TEST_QUESTS[_test_quest_index % TEST_QUESTS.size()]
-		_test_quest_index += 1
-		var rank = str(entry.get("rank", "F"))
-		var rank_index = RANK_ORDER.find(rank)
-		if rank_index == -1 or rank_index > max_rank_index:
-			continue
-		var required_vibe = entry.get("required_vibe", {})
-		var required_slots = _required_slots_for_rank(rank)
-		return {
-			"id": str(entry.get("id", ResourceUID.create_id())),
-			"rank": rank,
-			"combat_value": int(entry.get("combat_value", 0)),
-			"required_skills": entry.get("required_skills", []),
-			"required_vibe": required_vibe,
-			"required_slots": required_slots,
-			"description": str(entry.get("description", "")),
-			"reward": str(entry.get("reward", "")),
-			"success_note": str(entry.get("success_note", "")),
-			"penalty": str(entry.get("penalty", "")),
-			"failure_note": str(entry.get("failure_note", "")),
-			"quest_score": int(entry.get("quest_score", 0)),
-			"duration_seconds": _duration_seconds_from_rank(rank)
-		}
-	return {}
 
 func _seed_unseen_quests() -> void:
 	if not GameData.quest_unseen.is_empty():
@@ -420,13 +626,12 @@ func _add_request_from_unseen() -> void:
 		"success_note": str(entry.get("success_note", "")),
 		"penalty": str(entry.get("penalty", "")),
 		"failure_note": str(entry.get("failure_note", "")),
-		"quest_score": int(entry.get("quest_score", 0)),
 		"duration_seconds": _duration_seconds_from_rank(rank)
 	}
 	GameData.quest_requested.append(data)
 
 func _duration_seconds_from_rank(rank: String) -> int:
-	var duration_label = str(Quests.QUEST_REWARDS.get(rank, {}).get("duration", "")).strip_edges()
+	var duration_label = str(rank_duration_labels.get(rank, "")).strip_edges()
 	if duration_label == "":
 		return 0
 	var unit = ""
@@ -448,48 +653,31 @@ func _duration_seconds_from_rank(rank: String) -> int:
 		return picked * 3600
 	return picked * 60
 
-func _random_rank_for_gr() -> String:
-	var max_rank = GameData.get_max_rank_for_gr()
-	var max_index = RANK_ORDER.find(max_rank)
-	if max_index == -1:
-		max_index = 0
-	var allowed_ranks = RANK_ORDER.slice(0, max_index + 1)
-	return allowed_ranks[randi_range(0, allowed_ranks.size() - 1)]
-
 func _required_slots_for_rank(rank: String) -> int:
 	var range_data = RANK_SLOT_RANGES.get(rank, {"min": 1, "max": 2})
 	var min_value = int(range_data.get("min", 1))
 	var max_value = int(range_data.get("max", 2))
 	return randi_range(min_value, max_value)
 
-
-func _build_modifier_fragment() -> String:
-	if not GameData.are_modifiers_enabled():
-		return ""
-	if randf() * 100.0 > float(Quests.DIFFICULTY_MODIFIER_PROBABILITY):
-		return ""
-	if Quests.DIFFICULTY_MODIFIER_EVENTS.is_empty():
-		return ""
-	var event = Quests.DIFFICULTY_MODIFIER_EVENTS[randi_range(0, Quests.DIFFICULTY_MODIFIER_EVENTS.size() - 1)]
-	return str(event.get("description", ""))
-
-
-
-func _random_quest_fragment() -> Dictionary:
-	return Quests.QUEST_FRAGMENTS[randi_range(0, Quests.QUEST_FRAGMENTS.size() - 1)]
-
-func _random_key_from_dict(values: Dictionary) -> String:
-	var keys = values.keys()
-	return keys[randi_range(0, keys.size() - 1)]
-
-func _random_key_from_array(values: Array) -> String:
-	return values[randi_range(0, values.size() - 1)]
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		var mouse_pos = get_viewport().get_mouse_position()
+		if request_button != null and request_button.get_global_rect().has_point(mouse_pos):
+			_set_tab("Request")
+			get_viewport().set_input_as_handled()
+			return
+		if active_button != null and active_button.get_global_rect().has_point(mouse_pos):
+			_set_tab("Active")
+			get_viewport().set_input_as_handled()
+			return
+		if completed_button != null and completed_button.get_global_rect().has_point(mouse_pos):
+			_set_tab("Completed")
+			get_viewport().set_input_as_handled()
+			return
 	if roster_pick_panel != null and roster_pick_panel.visible:
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			var rect = Rect2(roster_pick_panel.global_position, roster_pick_panel.size)

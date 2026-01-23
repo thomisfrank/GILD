@@ -1,9 +1,35 @@
-[gd_scene load_steps=5 format=3 uid="uid://3nwtec55imyi"]
+[gd_scene load_steps=9 format=3 uid="uid://3nwtec55imyi"]
 
 [ext_resource type="PackedScene" uid="uid://dke7dveclkcju" path="res://scenes/UI/side_panel.tscn" id="1_yd8kv"]
 [ext_resource type="PackedScene" uid="uid://d18lgcg63nnay" path="res://scenes/UI/quests.tscn" id="2_uaf1y"]
 [ext_resource type="PackedScene" uid="uid://cmkrtaq8t63lk" path="res://scenes/UI/dashboard.tscn" id="3_yd8kv"]
 [ext_resource type="PackedScene" uid="uid://d3yk3uqq626q1" path="res://scenes/UI/adventuers_recruitment.tscn" id="4_uaf1y"]
+[ext_resource type="Script" uid="uid://dpm8xet6liwck" path="res://scripts/UI/notif_panel.gd" id="5_notif"]
+[ext_resource type="PackedScene" uid="uid://crhixhoxv2cvw" path="res://scenes/UI/overlay.tscn" id="6_j7lav"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uaf1y"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98039216, 0.98039216, 0.98039216, 0.98039216)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iba00"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="main" type="Node2D"]
 
@@ -42,4 +68,40 @@ offset_bottom = 1440.0
 
 [node name="SidePanel" parent="." instance=ExtResource("1_yd8kv")]
 offset_right = 514.0
+offset_bottom = 1440.0
+
+[node name="NotifPanel" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(500, 200)
+offset_left = 1496.0
+offset_top = 131.0
+offset_right = 2484.0
+offset_bottom = 502.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_uaf1y")
+script = ExtResource("5_notif")
+
+[node name="Message" type="RichTextLabel" parent="NotifPanel"]
+texture_filter = 1
+custom_minimum_size = Vector2(940, 240)
+layout_mode = 0
+anchor_left = 0.02834008
+anchor_top = 0.07008086
+anchor_right = 0.9797571
+anchor_bottom = 0.7169811
+theme_override_font_sizes/normal_font_size = 32
+text = "Notification goes here."
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Button" parent="NotifPanel"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 295.0
+offset_right = 958.0
+offset_bottom = 329.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_iba00")
+text = "okay"
+
+[node name="OVERLAY" parent="." instance=ExtResource("6_j7lav")]
+visible = false
+offset_right = 2560.0
 offset_bottom = 1440.0

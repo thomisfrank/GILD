@@ -41,17 +41,17 @@ func generate_applicants(amount: int, clear_existing: bool = true) -> void:
 		adventurer.class_type = _random_key_from_array(Adventurer.CLASS_TYPES)
 		adventurer.rank = _random_rank_for_gr()
 		adventurer.level = _random_level_for_rank(adventurer.rank)
-		adventurer.personality = _random_key_from_dict(Adventurer.PERSONALITY_POWER_VALUES)
-		adventurer.style = _random_key_from_dict(Adventurer.STYLE_POWER_VALUES)
-		adventurer.motivation = _random_key_from_dict(Adventurer.MOTIVATION_POWER_VALUES)
+		adventurer.personality = _random_key_from_array(Adventurer.PERSONALITY_TYPES)
+		adventurer.style = _random_key_from_array(Adventurer.STYLE_TYPES)
+		adventurer.motivation = _random_key_from_array(Adventurer.MOTIVATION_TYPES)
 		adventurer.adventurer_name = _random_key_from_array(Adventurer.ADVENTURER_NAMES)
 		adventurer.surname = _random_key_from_array(Adventurer.ADVENTURER_SURNAMES)
 		adventurer.title = _random_title_for_rank(adventurer.rank)
 		var applicable_skills: Array[String] = []
 		_assign_skills_for_adventurer(adventurer, applicable_skills)
 		_assign_appearance(adventurer)
-		adventurer.retainer_fee = adventurer.get_retainer_fee(applicable_skills)
-		adventurer.recruitment_fee = adventurer.get_recruitment_fee(applicable_skills)
+		adventurer.retainer_fee = adventurer.get_retainer_fee()
+		adventurer.recruitment_fee = adventurer.get_recruitment_fee()
 		GameData.recruitment_pool.append(adventurer)
 	current_page = 0
 	_update_roster_count()
@@ -101,7 +101,7 @@ func _render_page() -> void:
 		var card = card_scene.instantiate()
 		adventurer_list.add_child(card)
 		if card.has_method("setup"):
-			card.setup(entry["adventurer"], entry["skills"])
+			card.setup(entry["adventurer"])
 			if card.has_signal("reject_requested"):
 				card.reject_requested.connect(_on_card_reject_requested.bind(card))
 			if card.has_signal("hire_requested"):
@@ -154,7 +154,7 @@ func _go_previous_page() -> void:
 func _go_next_page() -> void:
 	_set_page(current_page + 1)
 
-func _on_nav_button_input(event: InputEvent, label: String) -> void:
+func _on_nav_button_input(event: InputEvent, _label: String) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		return
 
@@ -185,10 +185,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.is_action_pressed("ui_right"):
 			_go_next_page()
 			get_viewport().set_input_as_handled()
-
-func _random_key_from_dict(values: Dictionary) -> String:
-	var keys = values.keys()
-	return keys[randi_range(0, keys.size() - 1)]
 
 func _random_rank_for_gr() -> String:
 	var max_rank = GameData.get_max_rank_for_gr()
@@ -320,6 +316,8 @@ func reject_applicant(adventurer: Adventurer):
 	pass
 
 func hire_applicant(adventurer: Adventurer, fee: int) -> void:
+	if GameData.gp <= 0 or fee > GameData.gp:
+		return
 	GameData.recruitment_pool.erase(adventurer)
 	if not GameData.active_roster.has(adventurer):
 		GameData.active_roster.append(adventurer)

@@ -1,0 +1,117 @@
+[gd_scene load_steps=4 format=3 uid="uid://crhixhoxv2cvw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6uwv4"]
+bg_color = Color(0, 0, 0, 0.5921569)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_khxrv"]
+bg_color = Color(0.15686275, 0.15686275, 0.15686275, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ukjf8"]
+bg_color = Color(0.07082722, 0.07082721, 0.07082724, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="OVERLAY" type="Panel"]
+custom_minimum_size = Vector2(2560, 1440)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6uwv4")
+metadata/_edit_vertical_guides_ = [600.0, 1449.0]
+metadata/_edit_horizontal_guides_ = [950.0]
+
+[node name="ResultsPanel" type="Panel" parent="."]
+custom_minimum_size = Vector2(1000, 1000)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 500.0
+offset_bottom = 500.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_khxrv")
+
+[node name="RESULT LABEL" type="RichTextLabel" parent="ResultsPanel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -173.0
+offset_top = -925.0
+offset_right = 173.0
+offset_bottom = -817.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/normal_font_size = 32
+text = "RESULTS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="REWARDS_PENALTY" type="RichTextLabel" parent="ResultsPanel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -173.0
+offset_top = -647.0
+offset_right = 173.0
+offset_bottom = -539.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/normal_font_size = 32
+text = "REWARDS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NOTE" type="RichTextLabel" parent="ResultsPanel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -448.0
+offset_top = -445.0
+offset_right = 399.0
+offset_bottom = -193.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/normal_font_size = 32
+text = "NOTE"
+
+[node name="Button" type="Button" parent="ResultsPanel"]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 0
+offset_left = 402.0
+offset_top = 829.0
+offset_right = 602.0
+offset_bottom = 929.0
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ukjf8")
+text = "Accept"

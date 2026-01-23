@@ -19,6 +19,10 @@ var _hidden_position := Vector2.ZERO
 var _is_animating := false
 
 func _ready() -> void:
+	z_as_relative = false
+	z_index = 1000
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	call_deferred("move_to_front")
 	_setup_navigation()
 	_cache_positions()
 	_hide_instant()
@@ -126,6 +130,7 @@ func show_with_slide() -> void:
 		return
 	_is_animating = true
 	visible = true
+	call_deferred("move_to_front")
 	position = _hidden_position
 	var tween = create_tween()
 	tween.tween_property(self, "position", _shown_position, 0.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)

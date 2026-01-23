@@ -50,6 +50,17 @@ offset_bottom = 1348.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_dc07n")
 script = ExtResource("5_quests")
 card_scene = ExtResource("4_fj501")
+rank_duration_labels = {
+"A": "1-2h",
+"B": "40m-1h",
+"C": "30-40m",
+"D": "10-20m",
+"E": "5-10m",
+"F": "1-5m",
+"S": "2-3h",
+"SS": "4-5h",
+"SSS": "5h"
+}
 metadata/_edit_vertical_guides_ = [100.0, 1950.0]
 
 [node name="Nav" type="HBoxContainer" parent="."]
@@ -169,10 +180,17 @@ horizontal_alignment = 1
 
 [node name="Indicator" type="ColorRect" parent="Nav/NavOption_Completed/Completed"]
 visible = false
-layout_mode = 0
-offset_top = 34.0
-offset_right = 169.0
-offset_bottom = 41.0
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -84.5
+offset_top = -7.0
+offset_right = 115.0
+grow_horizontal = 2
+grow_vertical = 0
 
 [node name="Counter" type="Panel" parent="Nav/NavOption_Completed/Completed"]
 layout_mode = 0
@@ -246,6 +264,7 @@ icon = ExtResource("3_76up5")
 icon_alignment = 1
 
 [node name="Request" type="VBoxContainer" parent="."]
+visible = false
 custom_minimum_size = Vector2(1850, 1100)
 layout_mode = 1
 anchors_preset = 8
@@ -262,10 +281,58 @@ grow_vertical = 2
 
 [node name="QuestCard" parent="Request" instance=ExtResource("4_fj501")]
 layout_mode = 2
-size_flags_horizontal = 0
 size_flags_vertical = 4
 
 [node name="VSeparator" type="VSeparator" parent="Request"]
+custom_minimum_size = Vector2(4, 21)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_p80k7")
+
+[node name="Active" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(1850, 1100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -925.0
+offset_top = -529.0
+offset_right = 925.0
+offset_bottom = 571.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="QuestCard" parent="Active" instance=ExtResource("4_fj501")]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="VSeparator" type="VSeparator" parent="Active"]
+custom_minimum_size = Vector2(4, 21)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_p80k7")
+
+[node name="Completed" type="VBoxContainer" parent="."]
+visible = false
+custom_minimum_size = Vector2(1850, 1100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -925.0
+offset_top = -529.0
+offset_right = 925.0
+offset_bottom = 571.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="QuestCard" parent="Completed" instance=ExtResource("4_fj501")]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="VSeparator" type="VSeparator" parent="Completed"]
 custom_minimum_size = Vector2(4, 21)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_p80k7")

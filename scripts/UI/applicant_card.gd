@@ -62,7 +62,7 @@ var _is_rejecting := false
 var _is_hiring := false
 var _recruitment_fee := 0
 
-func setup(adventurer: Adventurer, applicable_skills: Array[String] = []) -> void:
+func setup(adventurer: Adventurer, _applicable_skills: Array[String] = []) -> void:
 	adventurer_data = adventurer
 	if adventurer == null:
 		return

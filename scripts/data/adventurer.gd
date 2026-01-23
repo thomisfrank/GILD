@@ -34,6 +34,9 @@ const PALETTE_VARIANTS := 3
 const ADVENTURER_NAMES := ["Yoniq", "Billy", "Sam", "Ash"]
 const ADVENTURER_SURNAMES := ["Shortwood", "Wandwaver", "Stronghand", "Black"]
 const ADVENTURER_TITLES := [", The Brave", "Protector", ", The Loner", ", The Friendly"]
+const PERSONALITY_TYPES := ["Cheerful", "Irritable", "Melancholic", "Calm"]
+const STYLE_TYPES := ["Distant", "Inflexible", "Cooperative", "Supportive", "Coordinating"]
+const MOTIVATION_TYPES := ["Fame", "Greed", "Ego", "Benevolence"]
 const CLASS_SKILLS := {
 	"Warrior": [
 		{"name": "Skyward Thrust", "size": "Small"},
@@ -57,54 +60,6 @@ const CLASS_SKILLS := {
 	]
 }
 
-const RANK_POWER_VALUES := {
-	"F": 10,
-	"E": 20,
-	"D": 30,
-	"C": 40,
-	"B": 55,
-	"A": 70,
-	"S": 85,
-	"SS": 100,
-	"SSS": 120
-}
-
-const LEVEL_TIER_BONUSES := [
-	{"min": 1, "max": 10, "bonus": 15},
-	{"min": 11, "max": 20, "bonus": 10},
-	{"min": 21, "max": 30, "bonus": 15},
-	{"min": 31, "max": 40, "bonus": 20},
-	{"min": 41, "max": 50, "bonus": 25}
-]
-
-const PERSONALITY_POWER_VALUES := {
-	"Cheerful": 1,
-	"Irritable": 2,
-	"Melancholic": 3,
-	"Calm": 4
-}
-
-const STYLE_POWER_VALUES := {
-	"Distant": 1,
-	"Inflexible": 2,
-	"Cooperative": 3,
-	"Supportive": 4,
-	"Coordinating": 5
-}
-
-const MOTIVATION_POWER_VALUES := {
-	"Fame": 1,
-	"Greed": 2,
-	"Ego": 3,
-	"Benevolence": 4
-}
-
-const SKILL_IMPACT_MULTIPLIERS := {
-	"Small": 0.5,
-	"Big": 1.5,
-	"Large": 4.0
-}
-
 const RETAINER_RANK_GP_RANGES := {
 	"F": {"min": 50, "max": 50},
 	"E": {"min": 50, "max": 100},
@@ -116,14 +71,6 @@ const RETAINER_RANK_GP_RANGES := {
 	"SS": {"min": 1000, "max": 1000},
 	"SSS": {"min": 2500, "max": 2500}
 }
-
-func calculate_adventurer_power() -> int:
-	var rank_value = RANK_POWER_VALUES.get(rank, 0)
-	var level_value = int(level)
-	var personality_value = PERSONALITY_POWER_VALUES.get(personality, 0)
-	var style_value = STYLE_POWER_VALUES.get(style, 0)
-	var motivation_value = MOTIVATION_POWER_VALUES.get(motivation, 0)
-	return rank_value + (2 * level_value) + personality_value + style_value + motivation_value
 
 func record_quest_completed() -> void:
 	quests_completed += 1
@@ -142,7 +89,7 @@ func _get_level_up_threshold(current_level: int) -> int:
 		return 5
 	return 8
 
-func calculate_retainer_fee(applicable_skills: Array[String]) -> int:
+func calculate_retainer_fee() -> int:
 	var range_data = RETAINER_RANK_GP_RANGES.get(rank, {"min": 0, "max": 0})
 	var min_value = int(range_data.get("min", 0))
 	var max_value = int(range_data.get("max", 0))
@@ -150,14 +97,14 @@ func calculate_retainer_fee(applicable_skills: Array[String]) -> int:
 		return min_value
 	return randi_range(min_value, max_value)
 
-func get_retainer_fee(applicable_skills: Array[String]) -> int:
-	return calculate_retainer_fee(applicable_skills)
+func get_retainer_fee() -> int:
+	return calculate_retainer_fee()
 
-func calculate_recruitment_fee(applicable_skills: Array[String]) -> int:
-	return int(round(calculate_retainer_fee(applicable_skills) * 0.5))
+func calculate_recruitment_fee() -> int:
+	return int(round(calculate_retainer_fee() * 0.5))
 
-func get_recruitment_fee(applicable_skills: Array[String]) -> int:
-	return calculate_recruitment_fee(applicable_skills)
+func get_recruitment_fee() -> int:
+	return calculate_recruitment_fee()
 
 
 
