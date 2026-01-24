@@ -77,6 +77,8 @@ func _setup_rank_dropdown() -> void:
 	_sync_popup_width(rank_button, popup)
 
 	popup.id_pressed.connect(func(id):
+		if SoundManager != null and SoundManager.has_method("play_button_click"):
+			SoundManager.play_button_click()
 		rank_button.text = popup.get_item_text(id)
 		_rank_active = true
 		rank_button.button_pressed = true
@@ -102,6 +104,8 @@ func _setup_level_dropdown() -> void:
 	_sync_popup_width(level_button, popup)
 
 	popup.id_pressed.connect(func(id):
+		if SoundManager != null and SoundManager.has_method("play_button_click"):
+			SoundManager.play_button_click()
 		level_button.text = popup.get_item_text(id)
 		_level_active = true
 		level_button.button_pressed = true
@@ -115,6 +119,8 @@ func _setup_accordion_logic() -> void:
 		header.pressed.connect(_on_header_pressed.bind(header))
 
 func _on_header_pressed(clicked_header: Button) -> void:
+	if SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
 	for section_header in accordion_sections.keys():
 		var container = accordion_sections[section_header]
 		if container == null: continue
@@ -153,6 +159,8 @@ func get_filter_data() -> Dictionary:
 	return _collect_filter_data()
 
 func _on_rank_button_pressed() -> void:
+	if SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
 	if _rank_active:
 		_rank_active = false
 		rank_button.text = _rank_default_text
@@ -168,6 +176,8 @@ func _on_rank_button_pressed() -> void:
 		filter_changed.emit(_collect_filter_data())
 
 func _on_level_button_pressed() -> void:
+	if SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
 	if _level_active:
 		_level_active = false
 		level_button.text = _level_default_text
@@ -254,6 +264,8 @@ func _connect_toggle_group(buttons: Array) -> void:
 			button.toggled.connect(_on_filter_toggle.bind(button))
 
 func _on_filter_toggle(pressed: bool, button: Button) -> void:
+	if SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
 	if pressed:
 		_reset_buttons_in_group(button)
 	_set_header_selected_states()
@@ -290,6 +302,8 @@ func _has_any_pressed(buttons: Array) -> bool:
 	return false
 
 func _on_reset_pressed() -> void:
+	if SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
 	_rank_active = false
 	_level_active = false
 	rank_button.text = _rank_default_text

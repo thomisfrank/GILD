@@ -164,6 +164,15 @@ text = "This is the content of the message. Lorem ipsum dolor sit amet, consecte
 scroll_active = false
 autowrap_mode = 2
 
+[node name="Select" type="Button" parent="InboxPanel/Messages/Message"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
 [node name="Nav" type="HBoxContainer" parent="InboxPanel"]
 custom_minimum_size = Vector2(0.019, 55)
 layout_mode = 1

@@ -1,6 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://by2pap7e6pwgf"]
+[gd_scene load_steps=8 format=3 uid="uid://by2pap7e6pwgf"]
 
 [ext_resource type="PackedScene" uid="uid://dombpwyo11trd" path="res://scenes/characters/shine_the_slime.tscn" id="1_fdvvx"]
+[ext_resource type="Script" uid="uid://c61k88fg6rf2u" path="res://scripts/UI/onboarding.gd" id="2_5r58o"]
+[ext_resource type="Texture2D" uid="uid://cc04fesifmyy8" path="res://assets/UI/skip.png" id="3_bsop6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jc8po"]
 bg_color = Color(0, 0, 0, 1)
@@ -25,6 +27,12 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bsop6"]
+texture = ExtResource("3_bsop6")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_anb6d"]
+texture = ExtResource("3_bsop6")
+
 [node name="Onboarding" type="Panel"]
 custom_minimum_size = Vector2(2000, 535)
 anchors_preset = -1
@@ -32,6 +40,7 @@ anchor_right = 0.78208137
 anchor_bottom = 0.36944443
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_jc8po")
+script = ExtResource("2_5r58o")
 metadata/_edit_use_anchors_ = true
 
 [node name="Shine_the_Slime" parent="." instance=ExtResource("1_fdvvx")]
@@ -61,3 +70,13 @@ offset_bottom = 475.0
 theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("StyleBoxFlat_fdvvx")
 text = "Okay"
+
+[node name="SkipTextAnimation" type="Button" parent="."]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 0
+offset_left = 1831.5
+offset_top = 318.0
+offset_right = 1931.5
+offset_bottom = 368.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_bsop6")
+theme_override_styles/hover = SubResource("StyleBoxTexture_anb6d")

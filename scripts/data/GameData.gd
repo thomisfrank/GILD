@@ -61,6 +61,8 @@ var cycle: int = 1
 var _day_elapsed := 0.0
 var waiting_for_departure: Array[Adventurer] = []
 var on_quest: Array[Adventurer] = []
+var quit_adventurers: Array[Adventurer] = []
+var deceased_adventurers: Array[Adventurer] = []
 var messages_unsent: Array[MessageEntry] = []
 var messages_unread: Array[MessageEntry] = []
 var messages_read: Array[MessageEntry] = []
@@ -83,6 +85,33 @@ const INJURY_RECOVERY := {
 	"Minor": "Unavailable for 1 quest.",
 	"Major": "Unavailable for 2 quests.",
 	"Life-Threatening": "Unavailable for 4 quests."
+}
+const INJURY_QUEST_COUNTS := {
+	"Minor": 1,
+	"Major": 2,
+	"Life-Threatening": 4
+}
+const ITEM_DEFS := {
+	"Healing Potion": {
+		"type": "consumable",
+		"effect": "heal_minor_injury"
+	},
+	"Kobold Cleaver": {
+		"type": "equippable",
+		"classes": ["Warrior", "Ranger"]
+	},
+	"Aquamarine Ring": {
+		"type": "equippable",
+		"classes": ["Warrior", "Caster"]
+	},
+	"Magic Amulet": {
+		"type": "equippable",
+		"classes": ["Sneak", "Caster"]
+	},
+	"Dipped Daggers": {
+		"type": "equippable",
+		"classes": ["Ranger", "Sneak"]
+	}
 }
 
 # --- Party Management Functions ---
@@ -161,6 +190,8 @@ func reset_game() -> void:
 	active_quests.clear()
 	waiting_for_departure.clear()
 	on_quest.clear()
+	deceased_adventurers.clear()
+	quit_adventurers.clear()
 	messages_unsent.clear()
 	messages_unread.clear()
 	messages_read.clear()
@@ -264,7 +295,129 @@ func get_max_rank_for_gr() -> String:
 	return "F"
 
 func is_adventurer_available(adventurer: Adventurer) -> bool:
-	return active_roster.has(adventurer)
+	if not active_roster.has(adventurer):
+		return false
+	return int(adventurer.injury_quests_remaining) <= 0
+
+func apply_injury(adventurer: Adventurer, injury_type: String) -> void:
+	if adventurer == null:
+		return
+	if not INJURY_QUEST_COUNTS.has(injury_type):
+		return
+	var quests_to_recover = int(INJURY_QUEST_COUNTS[injury_type])
+	adventurer.injury_type = injury_type
+	adventurer.injury_quests_remaining = max(int(adventurer.injury_quests_remaining), quests_to_recover)
+
+func heal_minor_injury(adventurer: Adventurer) -> void:
+	if adventurer == null:
+		return
+	if adventurer.injury_type != "Minor":
+		return
+	if int(adventurer.injury_quests_remaining) <= 0:
+		adventurer.injury_type = ""
+		adventurer.injury_quests_remaining = 0
+		return
+	adventurer.injury_quests_remaining = max(int(adventurer.injury_quests_remaining) - 1, 0)
+	if int(adventurer.injury_quests_remaining) == 0:
+		adventurer.injury_type = ""
+
+func advance_injury_recovery() -> void:
+	for adventurer in active_roster:
+		if int(adventurer.injury_quests_remaining) > 0:
+			adventurer.injury_quests_remaining = max(int(adventurer.injury_quests_remaining) - 1, 0)
+			if int(adventurer.injury_quests_remaining) == 0:
+				adventurer.injury_type = ""
+	for adventurer in waiting_for_departure:
+		if int(adventurer.injury_quests_remaining) > 0:
+			adventurer.injury_quests_remaining = max(int(adventurer.injury_quests_remaining) - 1, 0)
+			if int(adventurer.injury_quests_remaining) == 0:
+				adventurer.injury_type = ""
+
+func grant_equippable_item(adventurer: Adventurer, item_name: String) -> bool:
+	if adventurer == null:
+		return false
+	var item_name_clean = item_name.strip_edges()
+	if item_name_clean == "":
+		return false
+	var def = ITEM_DEFS.get(item_name_clean, {})
+	if def.get("type", "") != "equippable":
+		return false
+	var allowed_classes: Array = def.get("classes", [])
+	if not allowed_classes.is_empty() and not allowed_classes.has(adventurer.class_type):
+		return false
+	if not adventurer.equipped_items.has(item_name_clean):
+		adventurer.equipped_items.append(item_name_clean)
+		return true
+	return false
+
+func grant_consumable(adventurer: Adventurer, item_name: String) -> void:
+	if adventurer == null:
+		return
+	var item_name_clean = item_name.strip_edges()
+	if item_name_clean == "":
+		return
+	adventurer.consumables.append(item_name_clean)
+
+func consume_item(adventurer: Adventurer, item_name: String) -> bool:
+	if adventurer == null:
+		return false
+	var item_name_clean = item_name.strip_edges()
+	if item_name_clean == "":
+		return false
+	if not adventurer.consumables.has(item_name_clean):
+		return false
+	var def = ITEM_DEFS.get(item_name_clean, {})
+	if def.get("type", "") != "consumable":
+		return false
+	adventurer.consumables.erase(item_name_clean)
+	var effect = str(def.get("effect", "")).strip_edges()
+	if effect == "heal_minor_injury":
+		heal_minor_injury(adventurer)
+	return true
+
+func return_adventurer_from_quest(adventurer: Adventurer) -> bool:
+	if not on_quest.has(adventurer):
+		return false
+	on_quest.erase(adventurer)
+	if deceased_adventurers.has(adventurer):
+		notify_on_quest_changed()
+		return true
+	if not active_roster.has(adventurer):
+		active_roster.append(adventurer)
+	notify_active_roster_changed()
+	notify_on_quest_changed()
+	return true
+
+func mark_adventurer_deceased(adventurer: Adventurer) -> void:
+	if adventurer == null:
+		return
+	if active_roster.has(adventurer):
+		active_roster.erase(adventurer)
+	if waiting_for_departure.has(adventurer):
+		waiting_for_departure.erase(adventurer)
+	if on_quest.has(adventurer):
+		on_quest.erase(adventurer)
+	if not deceased_adventurers.has(adventurer):
+		deceased_adventurers.append(adventurer)
+	notify_active_roster_changed()
+	notify_waiting_for_departure_changed()
+	notify_on_quest_changed()
+
+func mark_adventurer_quit(adventurer: Adventurer) -> void:
+	if adventurer == null:
+		return
+	if active_roster.has(adventurer):
+		active_roster.erase(adventurer)
+	if waiting_for_departure.has(adventurer):
+		waiting_for_departure.erase(adventurer)
+	if on_quest.has(adventurer):
+		on_quest.erase(adventurer)
+	if not quit_adventurers.has(adventurer):
+		quit_adventurers.append(adventurer)
+	rejected_pool.append(adventurer)
+	notify_active_roster_changed()
+	notify_waiting_for_departure_changed()
+	notify_on_quest_changed()
 
 func move_adventurer_to_waiting(adventurer: Adventurer) -> bool:
 	if not active_roster.has(adventurer):
@@ -364,7 +517,7 @@ func _show_game_over(message: String) -> void:
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_seed_messages()
-	_schedule_unsent_delivery(10.0)
+	_schedule_unsent_delivery(3.0)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

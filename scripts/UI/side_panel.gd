@@ -33,6 +33,7 @@ var _gain_start_position := Vector2.ZERO
 @onready var _applicant_badge = get_node_or_null("MenuList/ListItem_Adventurers/ApplicantCount")
 @onready var _applicant_count_label = get_node_or_null("MenuList/ListItem_Adventurers/ApplicantCount/CountLabel")
 @onready var _inbox_notif = get_node_or_null("Inbox/Notif")
+var _last_gr := -1
 
 
 # Called when the node enters the scene tree for the first time.
@@ -54,6 +55,7 @@ func _ready() -> void:
 		_activate_nav(initial_name)
 
 	_displayed_gp = GameData.gp
+	_last_gr = GameData.gr
 	_update_budget(GameData.gp)
 	GameData.gp_changed.connect(_update_budget)
 	GameData.gp_spent.connect(_on_gp_spent)
@@ -78,6 +80,10 @@ func _update_budget(value: int) -> void:
 func _update_reputation(value: int) -> void:
 	if _reputation_button != null:
 		_reputation_button.text = "%s | %d" % [GameData.get_max_rank_for_gr(), value]
+	if _last_gr != -1 and value != _last_gr:
+		if SoundManager != null and SoundManager.has_method("play_reputation"):
+			SoundManager.play_reputation()
+	_last_gr = value
 
 func _update_calendar(day: int, cycle: int) -> void:
 	if _calendar_button != null:
@@ -102,6 +108,8 @@ func _on_gp_spent(amount: int, new_gp: int) -> void:
 	_is_spending_animation = true
 	_animate_spending_label(amount)
 	_animate_budget_to(new_gp, 0.2)
+	if SoundManager != null and SoundManager.has_method("play_gold_pieces"):
+		SoundManager.play_gold_pieces()
 
 func _animate_budget_to(target: int, delay: float) -> void:
 	if _budget_button == null:
@@ -147,6 +155,8 @@ func _on_gp_gained(amount: int, new_gp: int) -> void:
 	_is_spending_animation = false
 	_animate_gaining_label(amount)
 	_animate_budget_to(new_gp, 0.2)
+	if SoundManager != null and SoundManager.has_method("play_gold_pieces"):
+		SoundManager.play_gold_pieces()
 
 func _animate_gaining_label(amount: int) -> void:
 	if _gaining_label == null:
@@ -184,6 +194,8 @@ func _update_inbox_notif() -> void:
 func _on_nav_pressed(nav_name: String) -> void:
 	if not _panels.has(nav_name) or _panels[nav_name] == null:
 		return
+	if SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
 	_activate_nav(nav_name)
 
 
@@ -199,4 +211,14 @@ func _activate_nav(nav_name: String) -> void:
 
 func open_inbox() -> void:
 	if _panels.has("Inbox") and _panels["Inbox"] != null:
+		if SoundManager != null and SoundManager.has_method("play_new_inbox"):
+			SoundManager.play_new_inbox()
 		_activate_nav("Inbox")
+
+func open_quests() -> void:
+	if _panels.has("Quests") and _panels["Quests"] != null:
+		_activate_nav("Quests")
+
+func open_adventurers() -> void:
+	if _panels.has("Adventurers") and _panels["Adventurers"] != null:
+		_activate_nav("Adventurers")

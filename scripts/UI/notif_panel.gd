@@ -52,6 +52,8 @@ func _show_notification_now(text: String, game_over: bool, on_close: Callable, a
 	_on_close = on_close
 	if message_label != null:
 		message_label.text = text
+	if SoundManager != null and SoundManager.has_method("play_new_notification"):
+		SoundManager.play_new_notification()
 	if _hide_timer != null:
 		_hide_timer = null
 	if _tween != null:
@@ -73,6 +75,8 @@ func _show_notification_now(text: String, game_over: bool, on_close: Callable, a
 		)
 
 func _on_ok_pressed() -> void:
+	if SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
 	_hide_now(true)
 
 func _hide_now(manual: bool) -> void:

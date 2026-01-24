@@ -142,6 +142,8 @@ func _ready() -> void:
 func _on_reject_pressed() -> void:
 	if _is_rejecting:
 		return
+	if SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
 	_is_rejecting = true
 	z_as_relative = false
 	z_index = 100
@@ -154,6 +156,8 @@ func _on_reject_pressed() -> void:
 func _on_hire_pressed() -> void:
 	if _is_hiring:
 		return
+	if SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
 	_is_hiring = true
 	z_as_relative = false
 	z_index = 100

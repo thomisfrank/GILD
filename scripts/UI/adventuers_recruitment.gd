@@ -29,6 +29,13 @@ func _ready() -> void:
 	GameData.day_changed.connect(_on_day_changed)
 	set_process_unhandled_input(true)
 
+func ensure_applicant_cards() -> void:
+	if GameData.recruitment_pool.is_empty():
+		_generate_daily_applicants()
+	if filter_menu != null and filter_menu.has_method("get_filter_data"):
+		current_filters = filter_menu.get_filter_data()
+	_apply_filters()
+
 func generate_applicants(amount: int, clear_existing: bool = true) -> void:
 	if card_scene == null:
 		push_error("Applicant card scene is not assigned.")
@@ -144,7 +151,10 @@ func _get_total_pages() -> int:
 	return int(ceil(float(applicants.size()) / float(PAGE_SIZE)))
 
 func _set_page(page_index: int) -> void:
+	var previous = current_page
 	current_page = clamp(page_index, 0, _get_total_pages() - 1)
+	if previous != current_page and SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
 	_render_page()
 	_refresh_pagination()
 

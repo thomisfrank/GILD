@@ -205,9 +205,13 @@ func get_success_chance() -> int:
 	return _last_success_chance
 
 func _on_reject_pressed() -> void:
+	if SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
 	reject_requested.emit(quest_data)
 
 func _on_accept_pressed() -> void:
+	if SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
 	if _state == "requested":
 		accept_requested.emit(quest_data)
 	elif _state == "completed":
@@ -234,6 +238,8 @@ func _connect_adventurer_slots() -> void:
 func _on_adventurer_slot_pressed(slot_index: int) -> void:
 	if _required_slots > 0 and slot_index >= _required_slots:
 		return
+	if SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
 	if _has_assigned_adventurer(slot_index):
 		var removed = _unassign_adventurer(slot_index)
 		if removed != null:
@@ -281,10 +287,15 @@ func _apply_success_chance() -> void:
 			continue
 		selected_count += 1
 		party_level += int(adventurer.level)
+		party_level += int(adventurer.get_happiness_modifier())
 		if adventurer.skill_one != "":
 			party_skills.append(adventurer.skill_one)
 		if adventurer.skill_two != "":
 			party_skills.append(adventurer.skill_two)
+		if adventurer.equipped_items.size() > 0:
+			for item_name in adventurer.equipped_items:
+				if item_name != "":
+					party_skills.append(item_name)
 		if quest_vibe.get("personality", "") == adventurer.personality:
 			has_personality = true
 		if quest_vibe.get("style", "") == adventurer.style:

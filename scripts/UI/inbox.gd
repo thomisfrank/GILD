@@ -119,16 +119,17 @@ func _on_message_child_entered(node: Node) -> void:
 
 
 func _wire_message_item(message_panel: Panel) -> void:
-	if message_panel == null or message_panel.is_connected("gui_input", Callable(self, "_on_message_gui_input")):
+	if message_panel == null:
 		return
-	message_panel.gui_input.connect(_on_message_gui_input.bind(message_panel))
+	var select_button: Button = message_panel.get_node_or_null("Select")
+	if select_button != null and not select_button.is_connected("pressed", Callable(self, "_on_message_selected_pressed")):
+		select_button.pressed.connect(_on_message_selected_pressed.bind(message_panel))
 	_apply_default_states(message_panel)
 
-
-func _on_message_gui_input(event: InputEvent, message_panel: Panel) -> void:
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		_open_message(message_panel)
-		get_viewport().set_input_as_handled()
+func _on_message_selected_pressed(message_panel: Panel) -> void:
+	if SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
+	_open_message(message_panel)
 
 
 func _set_selected_message(message_panel: Panel) -> void:
@@ -297,6 +298,8 @@ func _wire_message_box_buttons() -> void:
 func _on_message_box_button_pressed(button: Button) -> void:
 	if button == null:
 		return
+	if SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
 	var action_id = str(button.get_meta("action_id", ""))
 	if action_id == "start_onboarding":
 		_show_onboarding()
@@ -304,7 +307,10 @@ func _on_message_box_button_pressed(button: Button) -> void:
 func _show_onboarding() -> void:
 	var panel = get_tree().get_root().get_node_or_null("main/Onboarding")
 	if panel != null:
-		panel.visible = true
+		if panel.has_method("show_onboarding"):
+			panel.show_onboarding()
+		else:
+			panel.visible = true
 
 func _on_left_pressed() -> void:
 	_go_page(_current_page - 1)
@@ -322,7 +328,10 @@ func _on_page_button_pressed(button: Button) -> void:
 
 
 func _go_page(page: int) -> void:
+	var previous = _current_page
 	_current_page = page
+	if previous != _current_page and SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
 	_refresh_pagination()
 
 
@@ -372,11 +381,6 @@ func _get_message_items() -> Array[Panel]:
 		if child is Panel and child != message_template:
 			items.append(child)
 	return items
-
-
-func _hide_all_messages() -> void:
-	for item in _get_message_items():
-		item.visible = false
 
 
 func _get_total_pages(total_items: int) -> int:

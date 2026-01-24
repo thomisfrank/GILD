@@ -92,7 +92,10 @@ func _get_total_pages() -> int:
 	return int(ceil(float(GameData.active_roster.size()) / float(PAGE_SIZE)))
 
 func _set_page(page_index: int) -> void:
+	var previous = current_page
 	current_page = clamp(page_index, 0, _get_total_pages() - 1)
+	if previous != current_page and SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
 	_render_page()
 	_refresh_pagination()
 
@@ -119,10 +122,14 @@ func _connect_selection(card: Control, adventurer: Adventurer) -> void:
 	card.gui_input.connect(_on_card_input.bind(adventurer))
 
 func _on_selection_pressed(adventurer: Adventurer) -> void:
+	if SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
 	adventurer_selected.emit(adventurer)
 
 func _on_card_input(event: InputEvent, adventurer: Adventurer) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if SoundManager != null and SoundManager.has_method("play_button_click"):
+			SoundManager.play_button_click()
 		adventurer_selected.emit(adventurer)
 
 func show_with_slide() -> void:

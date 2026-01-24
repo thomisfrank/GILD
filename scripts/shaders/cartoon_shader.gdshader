@@ -20,7 +20,7 @@ void fragment() {
 	alpha += texture(TEXTURE, uv + vec2(outline_width, 0.0) * texture_pixel_size).a;
 	alpha += texture(TEXTURE, uv + vec2(-outline_width, 0.0) * texture_pixel_size).a;
 	
-	// --- 2. Dot Matrix Logic ---
+// --- 2. Dot Matrix Logic ---
 	vec2 grid_uv = FRAGCOORD.xy / dot_size;
 	// This creates the dot mask (0.0 for dot, 1.0 for space)
 	float dot_mask = step(0.5, distance(fract(grid_uv), vec2(0.5)));

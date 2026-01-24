@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://3nwtec55imyi"]
+[gd_scene load_steps=12 format=3 uid="uid://3nwtec55imyi"]
 
 [ext_resource type="PackedScene" uid="uid://dke7dveclkcju" path="res://scenes/UI/side_panel.tscn" id="1_yd8kv"]
 [ext_resource type="PackedScene" uid="uid://d18lgcg63nnay" path="res://scenes/UI/quests.tscn" id="2_uaf1y"]
@@ -32,6 +32,14 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5v64u"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.8, 0, 0, 1)
 
 [node name="main" type="Node2D"]
 
@@ -118,10 +126,18 @@ offset_bottom = 1440.0
 
 [node name="Onboarding" parent="." instance=ExtResource("7_g38uy")]
 visible = false
+anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 322.0
 offset_top = 760.0
 offset_right = 2322.0
 offset_bottom = 1295.0
-grow_vertical = 0
+grow_horizontal = 1
+
+[node name="OnboardingHighlight" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(50, 50)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5v64u")

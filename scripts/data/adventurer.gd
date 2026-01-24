@@ -23,6 +23,14 @@ var hair_index = 0
 var palette_index = 0
 var retainer_fee = "retainer_fee"
 var recruitment_fee = "recruitment_fee"
+var injury_type := ""
+var injury_quests_remaining := 0
+var equipped_items: Array[String] = []
+var consumables: Array[String] = []
+var happiness := "Happy"
+var _matched_quest_count := 0
+var _mismatched_quest_count := 0
+var has_quit := false
 
 const CLASS_TYPES := ["Warrior", "Ranger", "Sneak", "Caster"]
 const LEVEL_MIN := 1
@@ -37,6 +45,7 @@ const ADVENTURER_TITLES := [", The Brave", "Protector", ", The Loner", ", The Fr
 const PERSONALITY_TYPES := ["Cheerful", "Irritable", "Melancholic", "Calm"]
 const STYLE_TYPES := ["Distant", "Inflexible", "Cooperative", "Supportive", "Coordinating"]
 const MOTIVATION_TYPES := ["Fame", "Greed", "Ego", "Benevolence"]
+const HAPPINESS_ORDER := ["Burnt Out", "Upset", "Happy", "Ecstatic"]
 const CLASS_SKILLS := {
 	"Warrior": [
 		{"name": "Skyward Thrust", "size": "Small"},
@@ -71,6 +80,17 @@ const RETAINER_RANK_GP_RANGES := {
 	"SS": {"min": 1000, "max": 1000},
 	"SSS": {"min": 2500, "max": 2500}
 }
+const LEVEL_RANK_THRESHOLDS := [
+	{"min": 41, "rank": "SSS"},
+	{"min": 36, "rank": "SS"},
+	{"min": 31, "rank": "S"},
+	{"min": 26, "rank": "A"},
+	{"min": 21, "rank": "B"},
+	{"min": 16, "rank": "C"},
+	{"min": 11, "rank": "D"},
+	{"min": 6, "rank": "E"},
+	{"min": 1, "rank": "F"}
+]
 
 func record_quest_completed() -> void:
 	quests_completed += 1
@@ -81,6 +101,42 @@ func record_quest_completed() -> void:
 	if quests_completed_since_level >= threshold:
 		level = min(int(level) + 1, LEVEL_MAX)
 		quests_completed_since_level = 0
+		_update_rank_for_level()
+
+func record_motivation_match(is_match: bool) -> void:
+	if is_match:
+		_matched_quest_count += 1
+		if _matched_quest_count >= 3:
+			_shift_happiness(1)
+			_matched_quest_count = 0
+			_mismatched_quest_count = 0
+	else:
+		if happiness == "Burnt Out":
+			has_quit = true
+			return
+		_mismatched_quest_count += 1
+		if _mismatched_quest_count >= 5:
+			_shift_happiness(-1)
+			_mismatched_quest_count = 0
+			_matched_quest_count = 0
+
+func get_happiness_modifier() -> int:
+	match happiness:
+		"Ecstatic":
+			return 5
+		"Upset":
+			return -5
+		"Burnt Out":
+			return -10
+		_:
+			return 0
+
+func _shift_happiness(direction: int) -> void:
+	var current_index = HAPPINESS_ORDER.find(happiness)
+	if current_index == -1:
+		current_index = HAPPINESS_ORDER.find("Happy")
+	var next_index = clamp(current_index + direction, 0, HAPPINESS_ORDER.size() - 1)
+	happiness = HAPPINESS_ORDER[next_index]
 
 func _get_level_up_threshold(current_level: int) -> int:
 	if current_level <= 5:
@@ -88,6 +144,13 @@ func _get_level_up_threshold(current_level: int) -> int:
 	if current_level <= 39:
 		return 5
 	return 8
+
+func _update_rank_for_level() -> void:
+	var current_level = int(level)
+	for entry in LEVEL_RANK_THRESHOLDS:
+		if current_level >= int(entry["min"]):
+			rank = str(entry["rank"])
+			return
 
 func calculate_retainer_fee() -> int:
 	var range_data = RETAINER_RANK_GP_RANGES.get(rank, {"min": 0, "max": 0})
@@ -110,7 +173,7 @@ func get_recruitment_fee() -> int:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	_update_rank_for_level()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

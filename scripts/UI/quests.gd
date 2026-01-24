@@ -39,6 +39,28 @@ const RANK_SLOT_RANGES := {
 	"SS": {"min": 5, "max": 5},
 	"SSS": {"min": 5, "max": 5}
 }
+const RANK_COMBAT_VALUES := {
+	"F": 5,
+	"E": 10,
+	"D": 10,
+	"C": 15,
+	"B": 30,
+	"A": 50,
+	"S": 75,
+	"SS": 100,
+	"SSS": 250
+}
+const RANK_SKILL_LIMITS := {
+	"F": 0,
+	"E": 0,
+	"D": 0,
+	"C": 2,
+	"B": 2,
+	"A": 4,
+	"S": 4,
+	"SS": 10,
+	"SSS": 10
+}
 @export var rank_duration_labels := {
 	"F": "5-10m",
 	"E": "10-30m",
@@ -54,7 +76,7 @@ const TEST_QUESTS := [
 	{
 		"id": "quest_01",
 		"rank": "F",
-		"combat_value": 5,
+		"motivation": "Benevolence",
 		"required_skills": [],
 		"required_vibe": {"personality": "Irritable"},
 		"description": "Blasted, I’ve been blighted with rats. Exterminate them. -Jem the baker",
@@ -66,7 +88,7 @@ const TEST_QUESTS := [
 	{
 		"id": "quest_02",
 		"rank": "E",
-		"combat_value": 10,
+		"motivation": "Benevolence",
 		"required_skills": [],
 		"required_vibe": {"personality": "Cheerful", "style": "Cooperative"},
 		"description": "Please protect me from the slimes in the forest, I need to gather medicinal herbs. -Katrina",
@@ -78,7 +100,7 @@ const TEST_QUESTS := [
 	{
 		"id": "quest_03",
 		"rank": "D",
-		"combat_value": 10,
+		"motivation": "Fame",
 		"required_skills": [],
 		"required_vibe": {"personality": "Calm", "style": "Supportive"},
 		"description": "The goblin population is getting dangerously high, open call to reduce their numbers.",
@@ -90,7 +112,7 @@ const TEST_QUESTS := [
 	{
 		"id": "quest_04",
 		"rank": "C",
-		"combat_value": 15,
+		"motivation": "Ego",
 		"required_skills": ["Maker's Point", "Salamander"],
 		"required_vibe": {"personality": "Irritable", "style": "Inflexible"},
 		"description": "A Kobold prince will be crowned this blood moon and evolve into a Kobold King, it must be killed before then. - Jaur, The Wise",
@@ -102,7 +124,7 @@ const TEST_QUESTS := [
 	{
 		"id": "quest_05",
 		"rank": "B",
-		"combat_value": 30,
+		"motivation": "Benevolence",
 		"required_skills": ["Mistrunning", "Rain of Healing"],
 		"required_vibe": {"personality": "Melancholic", "style": "Coordinating"},
 		"description": "My boys went off exploring and now they're trapped in a cave filled with monsters -Mama Maam",
@@ -114,7 +136,7 @@ const TEST_QUESTS := [
 	{
 		"id": "quest_06",
 		"rank": "A",
-		"combat_value": 50,
+		"motivation": "Greed",
 		"required_skills": ["Heaven's Shield", "Arcane Arrow", "Behind You!", "Magic Bullet"],
 		"required_vibe": {"personality": "Cheerful", "style": "Distant"},
 		"description": "For reasons I can’t get into: I need to get across the border without being recognized. -Councilman Rich",
@@ -126,7 +148,7 @@ const TEST_QUESTS := [
 	{
 		"id": "quest_07",
 		"rank": "S",
-		"combat_value": 75,
+		"motivation": "Fame",
 		"required_skills": ["Mistrunning", "Skyward Thrust", "Kobold Cleaver", "Magic Amulet"],
 		"required_vibe": {"personality": "Calm", "style": "Supportive"},
 		"description": "The temple only rises from the lake once every fifty years. I must explore it before it sinks again and I need protection. -Dr Enrd",
@@ -138,7 +160,7 @@ const TEST_QUESTS := [
 	{
 		"id": "quest_08",
 		"rank": "SS",
-		"combat_value": 100,
+		"motivation": "Benevolence",
 		"required_skills": ["Skyward Thrust", "Rain of Healing", "Salamander", "Double Shot", "Glint of Steel"],
 		"required_vibe": {"personality": "Irritable", "style": "Cooperative"},
 		"description": "The capital is under attack. Hold the main gate until the reinforcements arrive.",
@@ -150,11 +172,11 @@ const TEST_QUESTS := [
 	{
 		"id": "quest_09",
 		"rank": "SSS",
-		"combat_value": 250,
+		"motivation": "Fame",
 		"required_skills": ["Aquamarine Ring", "Rain of Healing", "Salamander", "Kobold Cleaver", "Magic Amulet", "Explosion Bolt", "Maker's Point", "Heaven's Shield"],
 		"required_vibe": {"personality": "Calm", "style": "Supportive"},
 		"description": "The world-ender has spawned and is looking for a fight. Any who is brave enough",
-		"reward": "1500 GR, 2000 GP, Item: Aquamarine Ring, Title: \", the Brave\"",
+		"reward": "1500 GR, 2000 GP, Item: Dipped Daggers, Title: \", the Brave\"",
 		"success_note": "Henceforth you all should be known as heroes!",
 		"penalty": "-1200 GR, -1200 GP, 50% chance all adventurers die",
 		"failure_note": "We will remember your sacrifices."
@@ -187,6 +209,11 @@ func _ready() -> void:
 	if roster_pick_panel != null and roster_pick_panel.has_signal("adventurer_selected"):
 		roster_pick_panel.adventurer_selected.connect(_on_roster_adventurer_selected)
 	set_process_unhandled_input(true)
+
+func ensure_request_cards() -> void:
+	_set_tab("Request")
+	_render_page()
+	_refresh_pagination()
 
 func _setup_overlay() -> void:
 	overlay_panel = _resolve_overlay_panel()
@@ -348,7 +375,10 @@ func _get_total_pages() -> int:
 	return int(ceil(float(pool.size()) / float(PAGE_SIZE)))
 
 func _set_page(page_index: int) -> void:
+	var previous = current_page
 	current_page = clamp(page_index, 0, _get_total_pages() - 1)
+	if previous != current_page and SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
 	_render_page()
 	_refresh_pagination()
 
@@ -373,6 +403,8 @@ func _on_card_reject_requested(quest_data: Dictionary, card: Control) -> void:
 	GameData.notify_quests_changed()
 
 func _on_card_accept_requested(quest_data: Dictionary, card: Control) -> void:
+	if GameData != null:
+		GameData.advance_injury_recovery()
 	if _move_requested_to(GameData.quest_accepted, quest_data, card):
 		GameData.active_quests.append(quest_data)
 	if card != null and card.has_method("get_selected_adventurers"):
@@ -437,7 +469,10 @@ func _on_roster_adventurer_selected(adventurer: Adventurer) -> void:
 	_hide_roster_pick_panel()
 
 func _set_tab(tab_name: String) -> void:
+	var previous = _current_tab
 	_current_tab = tab_name
+	if previous != tab_name and SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
 	if request_list != null:
 		request_list.visible = tab_name == "Request"
 	if active_list != null:
@@ -517,6 +552,10 @@ func _move_active_to_completed(quest_data: Dictionary) -> Dictionary:
 			entry["penalty_gr"] = penalty_vals["gr"]
 			entry["result_text"] = reward_text if success else penalty_text
 			entry["rewards_collected"] = false
+			if not success:
+				_apply_injuries_for_failure(entry)
+			_apply_motivation_progress(entry)
+			_return_adventurers_from_quest(entry)
 			GameData.completed_quests.append(entry)
 			return entry
 	return {}
@@ -533,6 +572,67 @@ func _extract_currency(text: String) -> Dictionary:
 	for match in gr_regex.search_all(text):
 		gr_total += int(match.get_string(1))
 	return {"gp": gp_total, "gr": gr_total}
+
+func _apply_injuries_for_failure(entry: Dictionary) -> void:
+	if GameData == null:
+		return
+	var penalty = str(entry.get("penalty", "")).to_lower()
+	var assigned: Array = entry.get("assigned_adventurers", [])
+	if assigned.is_empty():
+		return
+	if penalty.find("all adventurers die") != -1:
+		if randf() <= 0.5:
+			for adventurer in assigned:
+				GameData.mark_adventurer_deceased(adventurer)
+		return
+	var injury_type = ""
+	if penalty.find("major injury") != -1:
+		injury_type = "Major"
+	elif penalty.find("minor injury") != -1:
+		injury_type = "Minor"
+	elif penalty.find("lethal injury") != -1:
+		injury_type = "Life-Threatening"
+	if injury_type == "":
+		return
+	var chance = 1.0
+	if penalty.find("50% chance") != -1:
+		chance = 0.5
+	var per_adventurer = penalty.find("per adventurer") != -1
+	var _single_target = penalty.find("for 1 adventurer") != -1
+	if per_adventurer:
+		for adventurer in assigned:
+			if randf() <= chance:
+				GameData.apply_injury(adventurer, injury_type)
+		return
+	if randf() > chance:
+		return
+	var target = _pick_random_adventurer(assigned)
+	if target != null:
+		GameData.apply_injury(target, injury_type)
+
+func _pick_random_adventurer(adventurers: Array) -> Adventurer:
+	if adventurers.is_empty():
+		return null
+	var idx = randi_range(0, adventurers.size() - 1)
+	return adventurers[idx]
+
+func _return_adventurers_from_quest(entry: Dictionary) -> void:
+	var assigned: Array = entry.get("assigned_adventurers", [])
+	for adventurer in assigned:
+		GameData.return_adventurer_from_quest(adventurer)
+
+func _apply_motivation_progress(entry: Dictionary) -> void:
+	var quest_motivation = str(entry.get("motivation", "")).strip_edges()
+	if quest_motivation == "":
+		return
+	var assigned: Array = entry.get("assigned_adventurers", [])
+	for adventurer in assigned:
+		if adventurer == null:
+			continue
+		var matched = quest_motivation == str(adventurer.motivation).strip_edges()
+		adventurer.record_motivation_match(matched)
+		if adventurer.has_quit and GameData != null:
+			GameData.mark_adventurer_quit(adventurer)
 
 func _show_complete_notification(quest_data: Dictionary) -> void:
 	var panel = get_tree().get_root().get_node_or_null("main/NotifPanel")
@@ -554,6 +654,11 @@ func _show_results_overlay(quest_data: Dictionary) -> void:
 	if overlay_panel == null:
 		return
 	_pending_result_quest = quest_data
+	if SoundManager != null:
+		if bool(quest_data.get("result_success", false)) and SoundManager.has_method("play_quest_success"):
+			SoundManager.play_quest_success()
+		elif SoundManager.has_method("play_quest_failed"):
+			SoundManager.play_quest_failed()
 	if overlay_result_label != null:
 		overlay_result_label.text = "SUCCESS" if quest_data.get("result_success", false) else "FAILURE"
 	if overlay_rewards_label != null:
@@ -574,17 +679,74 @@ func _find_completed_entry(quest_id: String) -> Dictionary:
 func _on_overlay_collect_pressed() -> void:
 	if _pending_result_quest.is_empty():
 		return
+	if SoundManager != null and SoundManager.has_method("play_button_click"):
+		SoundManager.play_button_click()
 	if not bool(_pending_result_quest.get("rewards_collected", false)):
 		var success = bool(_pending_result_quest.get("result_success", false))
 		if success:
 			GameData.add_gp(int(_pending_result_quest.get("reward_gp", 0)))
 			GameData.add_gr(int(_pending_result_quest.get("reward_gr", 0)))
+			_grant_reward_items(_pending_result_quest)
 		else:
 			GameData.spend_gp(int(_pending_result_quest.get("penalty_gp", 0)))
 			GameData.spend_gr(int(_pending_result_quest.get("penalty_gr", 0)))
 		_pending_result_quest["rewards_collected"] = true
 	if overlay_panel != null:
 		overlay_panel.visible = false
+
+func _grant_reward_items(entry: Dictionary) -> void:
+	if GameData == null:
+		return
+	var reward_text = str(entry.get("reward", ""))
+	var items = _extract_reward_items(reward_text)
+	if items.is_empty():
+		return
+	var assigned: Array = entry.get("assigned_adventurers", [])
+	var target: Adventurer = null
+	for adventurer in assigned:
+		if adventurer != null:
+			target = adventurer
+			break
+	if target == null:
+		return
+	for item_name in items:
+		var had_item = target.equipped_items.has(item_name)
+		GameData.grant_equippable_item(target, item_name)
+		if not had_item and target.equipped_items.has(item_name):
+			_show_item_received_notification(target, item_name)
+			_add_item_thank_you_message(target, item_name)
+
+func _extract_reward_items(text: String) -> Array[String]:
+	var items: Array[String] = []
+	var regex = RegEx.new()
+	regex.compile("Item:\\s*([^,]+)")
+	for match in regex.search_all(text):
+		var name = str(match.get_string(1)).strip_edges()
+		if name != "":
+			items.append(name)
+	return items
+
+func _show_item_received_notification(adventurer: Adventurer, item_name: String) -> void:
+	var panel = get_tree().get_root().get_node_or_null("main/NotifPanel")
+	if panel == null or not panel.has_method("show_notification"):
+		return
+	var name = adventurer.adventurer_name
+	if name == "":
+		name = "Adventurer"
+	var message = "%s received %s." % [name, item_name]
+	panel.show_notification(message)
+
+func _add_item_thank_you_message(adventurer: Adventurer, item_name: String) -> void:
+	if GameData == null:
+		return
+	var name = adventurer.adventurer_name
+	if name == "":
+		name = "Adventurer"
+	var subject = "Thanks for the %s" % item_name
+	var body = "Thanks for the %s — I’ll put it to good use.\n\n-%s" % [item_name, name]
+	var message = GameData.MessageEntry.new(name, subject, body)
+	GameData.messages_unread.append(message)
+	GameData.notify_messages_changed()
 
 func _update_counts() -> void:
 	if request_count_label != null:
@@ -613,13 +775,16 @@ func _add_request_from_unseen() -> void:
 	var entry = GameData.quest_unseen.pop_front()
 	var rank = str(entry.get("rank", "F"))
 	var required_vibe = entry.get("required_vibe", {})
+	var required_skills = _limit_required_skills(entry.get("required_skills", []), rank)
 	var required_slots = _required_slots_for_rank(rank)
+	var combat_value = _combat_value_for_rank(rank)
 	var data = {
 		"id": str(entry.get("id", ResourceUID.create_id())),
 		"rank": rank,
-		"combat_value": int(entry.get("combat_value", 0)),
-		"required_skills": entry.get("required_skills", []),
+		"combat_value": combat_value,
+		"required_skills": required_skills,
 		"required_vibe": required_vibe,
+		"motivation": str(entry.get("motivation", "")),
 		"required_slots": required_slots,
 		"description": str(entry.get("description", "")),
 		"reward": str(entry.get("reward", "")),
@@ -658,6 +823,20 @@ func _required_slots_for_rank(rank: String) -> int:
 	var min_value = int(range_data.get("min", 1))
 	var max_value = int(range_data.get("max", 2))
 	return randi_range(min_value, max_value)
+
+func _combat_value_for_rank(rank: String) -> int:
+	return int(RANK_COMBAT_VALUES.get(rank, 0))
+
+func _limit_required_skills(skills: Array, rank: String) -> Array:
+	var limit = int(RANK_SKILL_LIMITS.get(rank, 0))
+	if limit <= 0:
+		return []
+	if skills.size() <= limit:
+		return skills
+	var trimmed: Array = []
+	for i in range(limit):
+		trimmed.append(skills[i])
+	return trimmed
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
